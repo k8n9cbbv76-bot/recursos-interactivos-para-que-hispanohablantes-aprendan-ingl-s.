@@ -35,7 +35,7 @@ export const SECTIONS: Section[] = [
     href: '/phrasal-verbs/',
     description: 'Buscador por verbo, partícula y nivel, con ejemplos y ejercicios.',
     icon: '↗',
-    available: false,
+    available: true,
     inMainNav: true,
   },
   {
@@ -43,7 +43,7 @@ export const SECTIONS: Section[] = [
     href: '/gramatica/',
     description: 'Tiempos verbales, condicionales, pasiva… y los errores típicos en español.',
     icon: '¶',
-    available: false,
+    available: true,
     inMainNav: true,
   },
   {
@@ -51,7 +51,7 @@ export const SECTIONS: Section[] = [
     href: '/test-de-nivel/',
     description: '40 preguntas adaptativas para orientarte entre A1 y C2.',
     icon: '◎',
-    available: false,
+    available: true,
     inMainNav: true,
   },
   {

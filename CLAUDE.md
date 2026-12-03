@@ -32,7 +32,10 @@ Antes de hacer commit: `npm run format && npm run build && npm test && npm run c
   posteriores `ads.ts` y `analytics.ts`). Un único sitio para cada ajuste.
 - `src/data/*.json` · datos de ejercicios, separados del código para que se puedan ampliar sin
   programar. Cada archivo debe tener un test que valide su forma.
-- `src/content/` · artículos y temas de gramática en Markdown/MDX (content collections).
+- `src/content/` · artículos y temas de gramática en Markdown/MDX. Esquemas en
+  `src/content.config.ts` (loader `glob`, `z` de `astro/zod`). Cada tema
+  `src/content/grammar/<slug>.mdx` tiene su ejercicio en `src/data/grammar-exercises/<slug>.json`
+  (un test unitario lo comprueba). En el MDX, los errores típicos van con `<Mistake>`.
 - `src/lib/` · lógica pura en TypeScript, sin acceso al DOM, **siempre con tests unitarios**.
 - `src/components/`, `src/layouts/` · componentes `.astro`. Las herramientas usan `ToolLayout`
   (herramienta + texto explicativo + FAQ + enlaces relacionados) y los estilos comunes de

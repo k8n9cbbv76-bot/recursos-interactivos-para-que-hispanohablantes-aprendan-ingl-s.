@@ -1,0 +1,111 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import PhrasalQuiz from '../../components/phrasal-verbs/PhrasalQuiz.astro';
+import PhrasalList from '../../components/phrasal-verbs/PhrasalList.astro';
+import data from '../../data/phrasal-verbs.json';
+
+const total = data.length;
+const faq = [
+  {
+    q: '¿Qué es un phrasal verb?',
+    a: 'Es un verbo que va acompañado de una o dos partículas (preposiciones o adverbios como <em>up</em>, <em>off</em> o <em>out</em>) y que, juntos, forman un significado nuevo. Por ejemplo, <em>give</em> es «dar», pero <em>give up</em> es «dejar de» o «rendirse».',
+  },
+  {
+    q: '¿Cuántos phrasal verbs hay que saber?',
+    a: `Hay miles, pero con unos 150 de los más frecuentes entenderás la gran mayoría de conversaciones. Aquí tienes ${total}, ordenados por nivel para que empieces por los más útiles.`,
+  },
+  {
+    q: '¿Dónde pongo el complemento: «turn off the light» o «turn the light off»?',
+    a: 'Con los phrasal verbs <strong>separables</strong> valen las dos. Pero si el complemento es un pronombre (<em>it, him, them</em>…), va siempre en medio: «turn <strong>it</strong> off», nunca «turn off it». Cada ficha indica si el phrasal verb es separable.',
+  },
+  {
+    q: '¿Se pueden deducir los significados?',
+    a: 'A veces. La partícula suele aportar una idea: <em>up</em> indica a menudo «completar» (<em>eat up, clean up</em>), <em>off</em> «separarse» o «cancelar» (<em>take off, call off</em>) y <em>out</em> «hacia fuera» o «hasta el final» (<em>find out, run out</em>). Pero muchos son idiomáticos y hay que aprenderlos con ejemplos.',
+  },
+];
+---
+
+<ToolLayout
+  title="Phrasal verbs en inglés: lista con significado, ejemplos y ejercicios"
+  description={`Los ${total} phrasal verbs más usados en inglés con su significado en español, ejemplos y ejercicios. Busca por verbo, partícula o nivel y practica gratis.`}
+  heading="Phrasal verbs en inglés"
+  lead={`${total} phrasal verbs con su significado, un ejemplo real y su traducción. Búscalos por verbo, partícula o nivel y ponte a prueba con los ejercicios.`}
+  breadcrumbs={[{ label: 'Phrasal verbs', href: '/phrasal-verbs/' }]}
+  section="/phrasal-verbs/"
+  faq={faq}
+  learning={{ teaches: 'Phrasal verbs del inglés', levels: ['A1', 'A2', 'B1', 'B2', 'C1'] }}
+>
+  <PhrasalQuiz />
+  <PhrasalList />
+
+  <Fragment slot="content">
+    <h2>Por qué cuestan tanto a los hispanohablantes</h2>
+    <p>
+      En español solemos usar un verbo distinto para cada idea: «cancelar», «posponer», «descubrir».
+      El inglés, en cambio, combina verbos muy básicos (<em lang="en">get, put, take, go</em>) con
+      partículas: <em lang="en">call off, put off, find out</em>. Además, en el inglés hablado los
+      phrasal verbs son mucho más frecuentes que sus equivalentes «cultos» (
+      <em lang="en">postpone, discover</em>), así que no basta con evitarlos.
+    </p>
+
+    <h2>Los tres tipos de phrasal verbs</h2>
+    <ul>
+      <li>
+        <strong>Sin complemento</strong> (intransitivos): <em lang="en">The plane took off.</em>
+        <em lang="en">My car broke down.</em>
+      </li>
+      <li>
+        <strong>Separables</strong>: el complemento puede ir en medio o detrás.{' '}
+        <em lang="en">Turn the music down</em> / <em lang="en">Turn down the music</em>. Con
+        pronombres, siempre en medio:
+        <em lang="en">Turn it down</em>.
+      </li>
+      <li>
+        <strong>Inseparables</strong>: el complemento va siempre al final.{' '}
+        <em lang="en">I look after my sister</em>, nunca{' '}
+        <span lang="en">
+          <s>I look my sister after</s>
+        </span>
+        . Los de tres palabras (<em lang="en">put up with, look forward to</em>) son siempre
+        inseparables.
+      </li>
+    </ul>
+
+    <h2>Errores típicos</h2>
+    <ul>
+      <li>
+        <span lang="en">
+          <s>Turn off it</s>
+        </span>{' '}
+        → <em lang="en">Turn it off</em>: el pronombre va en medio.
+      </li>
+      <li>
+        <span lang="en">
+          <s>I'm looking forward to see you</s>
+        </span>{' '}
+        →<em lang="en">I'm looking forward to seeing you</em>: después de <em lang="en">to</em> en
+        este caso va el gerundio, porque <em lang="en">to</em> es preposición.
+      </li>
+      <li>
+        <span lang="en">
+          <s>I have to look up my little brother</s>
+        </span>{' '}
+        (buscarlo en el diccionario) → <em lang="en">I have to look after my little brother</em>{' '}
+        (cuidarlo).
+      </li>
+    </ul>
+
+    <h2>Cómo aprenderlos sin morir en el intento</h2>
+    <ol>
+      <li>Apréndelos con un ejemplo completo, nunca como una lista de traducciones sueltas.</li>
+      <li>
+        Agrúpalos por verbo (todos los de <em lang="en">get</em>) o por partícula (todos los de{' '}
+        <em lang="en">up</em>) con los filtros del buscador.
+      </li>
+      <li>
+        Haz una ronda de ejercicios al día: los que falles volverán a salir hasta que los domines.
+      </li>
+      <li>Cuando leas o veas series en inglés, apunta los que encuentres y búscalos aquí.</li>
+    </ol>
+  </Fragment>
+</ToolLayout>

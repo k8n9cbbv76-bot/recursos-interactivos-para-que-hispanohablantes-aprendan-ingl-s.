@@ -1,0 +1,70 @@
+{
+  "title": "Ejercicio: present simple o present continuous",
+  "instructions": "Escribe la forma correcta del verbo entre paréntesis o elige la opción correcta.",
+  "items": [
+    {
+      "type": "gap",
+      "prompt": "My sister ___ (work) in a hospital.",
+      "answers": ["works"],
+      "explanation": "Situación permanente con «she»: present simple con -s."
+    },
+    {
+      "type": "gap",
+      "prompt": "Be quiet! The baby ___ (sleep).",
+      "answers": ["is sleeping", "'s sleeping"],
+      "explanation": "Está pasando en este momento: present continuous."
+    },
+    {
+      "type": "gap",
+      "prompt": "We ___ (not / go) to school on Saturdays.",
+      "answers": ["don't go", "do not go"],
+      "explanation": "Hábito en negativa: don't + infinitivo."
+    },
+    {
+      "type": "choice",
+      "prompt": "Look! It ___ .",
+      "options": ["snows", "is snowing", "snow"],
+      "answer": "is snowing",
+      "explanation": "«Look!» indica que está pasando ahora."
+    },
+    {
+      "type": "choice",
+      "prompt": "I ___ what you mean.",
+      "options": ["understand", "am understanding"],
+      "answer": "understand",
+      "explanation": "«Understand» es un verbo de estado: no va en continuo."
+    },
+    {
+      "type": "gap",
+      "prompt": "___ your brother play football every weekend?",
+      "answers": ["does"],
+      "explanation": "Pregunta sobre un hábito con «he»: Does + sujeto + infinitivo."
+    },
+    {
+      "type": "gap",
+      "prompt": "I ___ (stay) with my aunt until I find a flat.",
+      "answers": ["am staying", "'m staying"],
+      "explanation": "Situación temporal: present continuous."
+    },
+    {
+      "type": "choice",
+      "prompt": "Water ___ at 100 °C.",
+      "options": ["boils", "is boiling", "boil"],
+      "answer": "boils",
+      "explanation": "Verdad general: present simple."
+    },
+    {
+      "type": "gap",
+      "prompt": "She ___ (watch) TV every evening.",
+      "answers": ["watches"],
+      "explanation": "Verbos terminados en -ch añaden -es en la tercera persona."
+    },
+    {
+      "type": "choice",
+      "prompt": "What ___ right now?",
+      "options": ["do you do", "are you doing", "you are doing"],
+      "answer": "are you doing",
+      "explanation": "«Right now»: present continuous, con el auxiliar antes del sujeto en la pregunta."
+    }
+  ]
+}

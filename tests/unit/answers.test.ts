@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { checkAnswer, levenshtein, normalize } from '../../src/lib/answers';
+import {
+  checkAnswer,
+  checkPhrase,
+  expandContractions,
+  levenshtein,
+  normalize,
+} from '../../src/lib/answers';
 
 describe('normalize', () => {
   it('ignora mayúsculas, espacios y apóstrofos tipográficos', () => {
@@ -44,5 +50,32 @@ describe('checkAnswer', () => {
   });
   it('detecta el error típico de regularizar', () => {
     expect(checkAnswer('goed', ['went'])).toBe('wrong');
+  });
+});
+
+describe('expandContractions', () => {
+  it('desarrolla las contracciones habituales', () => {
+    expect(expandContractions("I've lived")).toBe('i have lived');
+    expect(expandContractions("She won't come.")).toBe('she will not come');
+    expect(expandContractions("They aren't")).toBe('they are not');
+    expect(expandContractions("I can't")).toBe('i cannot');
+    expect(expandContractions('I can not')).toBe('i cannot');
+  });
+});
+
+describe('checkPhrase', () => {
+  it('acepta formas contraídas y completas indistintamente', () => {
+    expect(checkPhrase("haven't seen", ['have not seen'])).toBe('correct');
+    expect(checkPhrase('will not', ["won't"])).toBe('correct');
+  });
+  it('no divide la respuesta por comas', () => {
+    expect(checkPhrase('Yes, I have', ['yes, i have'])).toBe('correct');
+  });
+  it('detecta erratas de una letra', () => {
+    expect(checkPhrase('has livd', ['has lived'])).toBe('almost');
+  });
+  it('rechaza respuestas incorrectas o vacías', () => {
+    expect(checkPhrase('lived', ['has lived'])).toBe('wrong');
+    expect(checkPhrase('', ['has lived'])).toBe('wrong');
   });
 });

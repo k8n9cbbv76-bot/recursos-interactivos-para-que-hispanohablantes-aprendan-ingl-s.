@@ -1,0 +1,207 @@
+---
+/** Buscador de phrasal verbs con filtros por verbo, partícula y nivel. */
+import SpeakButton from '../SpeakButton.astro';
+import data from '../../data/phrasal-verbs.json';
+import { LEVEL_GROUPS } from '../../lib/levels';
+import { parseExample, phrase, TYPE_LABELS, type PhrasalVerb } from '../../lib/phrasal-verbs';
+
+const items = [...(data as PhrasalVerb[])].sort((a, b) => phrase(a).localeCompare(phrase(b)));
+const verbs = [...new Set(items.map((i) => i.verb))].sort();
+const particles = [...new Set(items.map((i) => i.particle))].sort();
+const searchText = (p: PhrasalVerb) => `${phrase(p)} ${p.meaning}`.toLowerCase();
+---
+
+<section class="pv-list" id="buscador" aria-labelledby="pvl-title" data-pv-list>
+  <h2 id="pvl-title">Buscador: {items.length} phrasal verbs con significado y ejemplo</h2>
+  <div class="filters" role="search" aria-label="Filtrar phrasal verbs">
+    <div class="control">
+      <label for="pvl-search">Buscar en inglés o en español</label>
+      <input
+        id="pvl-search"
+        type="search"
+        placeholder="Ej.: give up, cancelar…"
+        autocomplete="off"
+      />
+    </div>
+    <div class="control">
+      <label for="pvl-verb">Verbo</label>
+      <select id="pvl-verb">
+        <option value="">Todos</option>
+        {verbs.map((v) => (
+          <option value={v} lang="en">
+            {v}
+          </option>
+        ))}
+      </select>
+    </div>
+    <div class="control">
+      <label for="pvl-particle">Partícula</label>
+      <select id="pvl-particle">
+        <option value="">Todas</option>
+        {particles.map((p) => (
+          <option value={p} lang="en">
+            {p}
+          </option>
+        ))}
+      </select>
+    </div>
+    <div class="control">
+      <label for="pvl-level">Nivel</label>
+      <select id="pvl-level">
+        {Object.entries(LEVEL_GROUPS).map(([value, g]) => (
+          <option value={value}>{g.label}</option>
+        ))}
+      </select>
+    </div>
+  </div>
+  <p class="filter-count" aria-live="polite" data-count>
+    {items.length} phrasal verbs
+  </p>
+
+  <ul class="cards">
+    {items.map((p) => (
+      <li
+        class="card"
+        id={`pv-${p.id}`}
+        data-search={searchText(p)}
+        data-verb={p.verb}
+        data-particle={p.particle}
+        data-level={p.level}
+      >
+        <div class="card-head">
+          <h3 lang="en">{phrase(p)}</h3>
+          <SpeakButton text={phrase(p)} size="sm" />
+          <span class="level-tag">{p.level}</span>
+        </div>
+        <p class="meaning">{p.meaning}</p>
+        <p class="example" lang="en">
+          {parseExample(p.example).map((s) => (s.highlight ? <mark>{s.text}</mark> : s.text))}
+        </p>
+        <p class="es">{p.exampleEs}</p>
+        <p class="type" title={TYPE_LABELS[p.type].help}>
+          {TYPE_LABELS[p.type].label}
+        </p>
+      </li>
+    ))}
+  </ul>
+  <p class="empty" data-empty hidden>
+    No hay ningún phrasal verb que coincida. Prueba con otra palabra o quita algún filtro.
+  </p>
+</section>
+
+<script>
+  import { inLevelGroup, type LevelGroup } from '../../lib/levels';
+
+  const root = document.querySelector<HTMLElement>('[data-pv-list]');
+  if (root) {
+    const q = root.querySelector<HTMLInputElement>('#pvl-search')!;
+    const verb = root.querySelector<HTMLSelectElement>('#pvl-verb')!;
+    const particle = root.querySelector<HTMLSelectElement>('#pvl-particle')!;
+    const level = root.querySelector<HTMLSelectElement>('#pvl-level')!;
+    const cards = [...root.querySelectorAll<HTMLElement>('.card')];
+    const count = root.querySelector<HTMLElement>('[data-count]')!;
+    const empty = root.querySelector<HTMLElement>('[data-empty]')!;
+    const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+
+    // Permite enlazar a un filtro: /phrasal-verbs/?verbo=get o ?particula=up
+    const params = new URLSearchParams(location.search);
+    if (params.get('verbo')) verb.value = params.get('verbo')!;
+    if (params.get('particula')) particle.value = params.get('particula')!;
+
+    const apply = () => {
+      const text = norm(q.value.trim());
+      let visible = 0;
+      for (const c of cards) {
+        const show =
+          (!text || norm(c.dataset.search!).includes(text)) &&
+          (!verb.value || c.dataset.verb === verb.value) &&
+          (!particle.value || c.dataset.particle === particle.value) &&
+          inLevelGroup(c.dataset.level!, level.value as LevelGroup);
+        c.hidden = !show;
+        if (show) visible++;
+      }
+      count.textContent = `${visible} phrasal verb${visible === 1 ? '' : 's'}`;
+      empty.hidden = visible > 0;
+    };
+    for (const el of [q, verb, particle, level]) el.addEventListener('input', apply);
+    apply();
+  }
+</script>
+
+<style>
+  .pv-list {
+    margin-bottom: var(--space-xl);
+  }
+  .pv-list h2 {
+    font-size: var(--step-2);
+  }
+  .cards {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: var(--space-m);
+    grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  }
+  .card {
+    display: flex;
+    flex-direction: column;
+    padding: var(--space-m) var(--space-l);
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    font-size: var(--step--1);
+  }
+  .card[hidden] {
+    display: none;
+  }
+  .card:target {
+    box-shadow: 0 0 0 3px var(--highlight);
+  }
+  .card-head {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    margin-bottom: var(--space-xs);
+  }
+  .card-head h3 {
+    font-size: var(--step-1);
+    margin: 0 auto 0 0;
+  }
+  .card p {
+    margin-bottom: var(--space-2xs);
+  }
+  .meaning {
+    font-weight: 700;
+    font-size: var(--step-0);
+  }
+  .example {
+    font-style: italic;
+  }
+  mark {
+    background: color-mix(in srgb, var(--highlight) 55%, transparent);
+    color: inherit;
+    font-weight: 700;
+    padding-inline: 0.1em;
+    border-radius: 2px;
+  }
+  @media (prefers-color-scheme: dark) {
+    mark {
+      background: color-mix(in srgb, var(--highlight) 25%, transparent);
+    }
+  }
+  .es {
+    color: var(--ink-muted);
+  }
+  .type {
+    margin-top: auto;
+    padding-top: var(--space-xs);
+    font-size: 0.8rem;
+    color: var(--ink-muted);
+  }
+  .empty {
+    text-align: center;
+    color: var(--ink-muted);
+  }
+</style>

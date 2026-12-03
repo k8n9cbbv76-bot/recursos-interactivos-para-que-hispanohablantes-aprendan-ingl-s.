@@ -1,0 +1,72 @@
+{
+  "title": "Ejercicio: will, going to o present continuous",
+  "instructions": "Elige la opción más natural o completa con la forma correcta.",
+  "items": [
+    {
+      "type": "choice",
+      "prompt": "The phone's ringing. — I ___ get it!",
+      "options": ["'ll", "'m going to", "get"],
+      "answer": "'ll",
+      "explanation": "Decisión tomada en el momento: will."
+    },
+    {
+      "type": "choice",
+      "prompt": "Look at those black clouds! It ___ rain.",
+      "options": ["will", "is going to", "rains"],
+      "answer": "is going to",
+      "explanation": "Predicción basada en lo que vemos ahora: going to."
+    },
+    {
+      "type": "choice",
+      "prompt": "I ___ my grandparents on Sunday. I've already bought the tickets.",
+      "options": ["visit", "will visit", "am visiting"],
+      "answer": "am visiting",
+      "explanation": "Plan organizado: present continuous."
+    },
+    {
+      "type": "gap",
+      "prompt": "When I ___ (finish) university, I'll travel around the world.",
+      "answers": ["finish"],
+      "explanation": "Después de «when», presente aunque hable del futuro."
+    },
+    {
+      "type": "choice",
+      "prompt": "The train ___ at 7.45 tomorrow morning.",
+      "options": ["leaves", "will leave", "is going to leave"],
+      "answer": "leaves",
+      "explanation": "Horario fijo: present simple."
+    },
+    {
+      "type": "gap",
+      "prompt": "Don't worry, I ___ (not / tell) anyone. I promise.",
+      "answers": ["won't tell", "will not tell"],
+      "explanation": "Promesa: will (negativa: won't)."
+    },
+    {
+      "type": "choice",
+      "prompt": "I've decided: I ___ learn to play the guitar.",
+      "options": ["will", "am going to", "learn"],
+      "answer": "am going to",
+      "explanation": "Plan ya decidido: going to."
+    },
+    {
+      "type": "gap",
+      "prompt": "I think Spain ___ (win) the match.",
+      "answers": ["will win", "'ll win"],
+      "explanation": "Predicción basada en opinión (I think): will."
+    },
+    {
+      "type": "choice",
+      "prompt": "___ I open the window? It's hot in here.",
+      "options": ["Shall", "Will", "Am"],
+      "answer": "Shall",
+      "explanation": "Ofrecimiento con «I»: Shall I…?"
+    },
+    {
+      "type": "gap",
+      "prompt": "Will you ___ (come) to my party?",
+      "answers": ["come"],
+      "explanation": "Después de will, infinitivo sin «to»."
+    }
+  ]
+}

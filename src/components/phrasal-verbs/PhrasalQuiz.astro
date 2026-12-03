@@ -1,0 +1,315 @@
+---
+/**
+ * Ejercicio de phrasal verbs: 10 preguntas que alternan
+ * «completa la partícula» y «¿qué significa?».
+ */
+import { LEVEL_GROUPS } from '../../lib/levels';
+---
+
+<section class="tool pv-quiz" id="ejercicios" aria-labelledby="pvq-title" data-pv-quiz>
+  <div data-view="setup">
+    <h2 id="pvq-title">Ejercicios de phrasal verbs</h2>
+    <p>
+      10 preguntas: completa la partícula que falta en una frase real o elige el significado
+      correcto. Los que falles volverán a salir en la siguiente ronda.
+    </p>
+    <div class="control-row">
+      <div class="control">
+        <label for="pvq-level">Nivel</label>
+        <select id="pvq-level">
+          {Object.entries(LEVEL_GROUPS).map(([value, g]) => (
+            <option value={value}>{g.label}</option>
+          ))}
+        </select>
+      </div>
+      <button type="button" class="btn" data-start>
+        Empezar
+      </button>
+    </div>
+    <p class="info-text" data-setup-info aria-live="polite"></p>
+    <dl class="stats compact">
+      <div class="stat">
+        <dt>Rondas hechas</dt>
+        <dd data-stat="rounds">0</dd>
+      </div>
+      <div class="stat">
+        <dt>Mejor resultado</dt>
+        <dd data-stat="best">–</dd>
+      </div>
+      <div class="stat">
+        <dt>Dominados</dt>
+        <dd data-stat="mastered">0</dd>
+      </div>
+    </dl>
+    <button type="button" class="link-btn" data-reset>
+      Borrar mi progreso
+    </button>
+  </div>
+
+  <div data-view="question" hidden>
+    <div class="topbar">
+      <span>
+        Pregunta <strong data-progress></strong>
+      </span>
+      <span>
+        Aciertos: <strong data-score>0</strong>
+      </span>
+      <button type="button" class="link-btn" data-quit>
+        Terminar
+      </button>
+    </div>
+    <div class="progress-bar" aria-hidden="true">
+      <span data-progress-bar></span>
+    </div>
+    <div class="question-card" data-card>
+      <p class="question-sub" data-prompt id="pvq-prompt"></p>
+      <p class="pv-text" data-text></p>
+      <p class="info-text" data-hint></p>
+      <div class="options" role="group" aria-labelledby="pvq-prompt" data-options></div>
+      <div class="feedback" data-feedback role="status" aria-live="polite"></div>
+    </div>
+    <div class="actions center">
+      <button type="button" class="btn" data-next hidden>
+        Siguiente
+      </button>
+    </div>
+  </div>
+
+  <div data-view="results" hidden>
+    <h2 data-results-title tabindex="-1"></h2>
+    <p data-results-summary></p>
+    <ul class="results-list" data-results-list></ul>
+    <div class="actions">
+      <button type="button" class="btn" data-again>
+        Otra ronda
+      </button>
+      <a class="btn btn--ghost" href="#buscador">
+        Ver todos los phrasal verbs
+      </a>
+    </div>
+  </div>
+</section>
+
+<script>
+  import allData from '../../data/phrasal-verbs.json';
+  import { inLevelGroup, type LevelGroup } from '../../lib/levels';
+  import {
+    buildPvQuiz,
+    phrase,
+    plainExample,
+    type PhrasalVerb,
+    type PvQuestion,
+  } from '../../lib/phrasal-verbs';
+  import { failedIds, review, summarize, type SrsMap } from '../../lib/srs';
+  import { createStore } from '../../lib/storage';
+  import { animate, emitAnswer } from '../../scripts/feedback';
+
+  const QUIZ_SIZE = 10;
+  const items = allData as PhrasalVerb[];
+  const allIds = items.map((i) => i.id);
+  const store = createStore('phrasal-verbs', () => ({
+    srs: {} as SrsMap,
+    rounds: 0,
+    bestScore: -1,
+  }));
+  let data = store.load();
+
+  const root = document.querySelector<HTMLElement>('[data-pv-quiz]')!;
+  const $ = <T extends Element = HTMLElement>(sel: string) => root.querySelector<T>(sel)!;
+  const views = {
+    setup: $('[data-view="setup"]'),
+    question: $('[data-view="question"]'),
+    results: $('[data-view="results"]'),
+  };
+  const levelSelect = $<HTMLSelectElement>('#pvq-level');
+
+  let quiz: PvQuestion[] = [];
+  let index = 0;
+  let results: { q: PvQuestion; ok: boolean }[] = [];
+
+  const show = (view: keyof typeof views) => {
+    for (const [name, el] of Object.entries(views)) el.hidden = name !== view;
+  };
+  const levelItems = () =>
+    items.filter((i) => inLevelGroup(i.level, levelSelect.value as LevelGroup));
+
+  function renderSetup() {
+    const s = summarize(allIds, data.srs, Date.now());
+    $('[data-stat="rounds"]').textContent = String(data.rounds);
+    $('[data-stat="best"]').textContent =
+      data.bestScore < 0 ? '–' : `${data.bestScore} / ${QUIZ_SIZE}`;
+    $('[data-stat="mastered"]').textContent = `${s.mastered} / ${s.total}`;
+    const pool = levelItems();
+    const failed = failedIds(
+      pool.map((i) => i.id),
+      data.srs,
+    ).length;
+    $('[data-setup-info]').textContent =
+      failed > 0
+        ? `Saldrán primero ${failed === 1 ? 'el phrasal verb que fallaste' : `los ${Math.min(failed, QUIZ_SIZE)} phrasal verbs que fallaste`}.`
+        : `${pool.length} phrasal verbs en este nivel.`;
+  }
+
+  function start() {
+    const pool = levelItems();
+    quiz = buildPvQuiz(
+      pool,
+      QUIZ_SIZE,
+      Math.random,
+      failedIds(
+        pool.map((i) => i.id),
+        data.srs,
+      ),
+      items,
+    );
+    index = 0;
+    results = [];
+    $('[data-score]').textContent = '0';
+    show('question');
+    renderQuestion();
+  }
+
+  function renderQuestion() {
+    const q = quiz[index]!;
+    $('[data-progress]').textContent = `${index + 1} de ${quiz.length}`;
+    $('[data-progress-bar]').style.width = `${(index / quiz.length) * 100}%`;
+    const isParticle = q.kind === 'particle';
+    $('[data-prompt]').textContent = isParticle
+      ? 'Completa con la partícula correcta:'
+      : '¿Qué significa este phrasal verb?';
+    const text = $('[data-text]');
+    text.textContent = q.text;
+    text.lang = 'en';
+    text.classList.toggle('big', !isParticle);
+    const hint = $('[data-hint]');
+    hint.textContent = isParticle ? `Pista: ${q.hint}` : `Ejemplo: ${q.hint}`;
+    hint.lang = isParticle ? 'es' : 'en';
+    $('[data-options]').replaceChildren(
+      ...q.options.map((opt) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'option';
+        btn.textContent = opt;
+        if (isParticle) btn.lang = 'en';
+        btn.addEventListener('click', () => answer(opt, btn));
+        return btn;
+      }),
+    );
+    const fb = $('[data-feedback]');
+    fb.textContent = '';
+    fb.className = 'feedback';
+    $('[data-next]').hidden = true;
+    $<HTMLButtonElement>('[data-options] button').focus();
+  }
+
+  function answer(chosen: string, btn: HTMLButtonElement) {
+    const q = quiz[index]!;
+    const ok = chosen === q.answer;
+    results.push({ q, ok });
+    data.srs[q.id] = review(data.srs[q.id], ok, Date.now());
+    store.save(data);
+    emitAnswer('phrasal-verbs', ok);
+
+    for (const b of $('[data-options]').querySelectorAll<HTMLButtonElement>('button')) {
+      b.disabled = true;
+      if (b.textContent === q.answer) b.classList.add('is-correct');
+    }
+    if (!ok) btn.classList.add('is-wrong');
+    $('[data-score]').textContent = String(results.filter((r) => r.ok).length);
+
+    const it = q.item;
+    const p = (text: string, cls?: string, lang?: string) => {
+      const el = document.createElement('p');
+      el.textContent = text;
+      if (cls) el.className = cls;
+      if (lang) el.lang = lang;
+      return el;
+    };
+    const fb = $('[data-feedback]');
+    fb.className = `feedback ${ok ? 'ok' : 'ko'}`;
+    fb.replaceChildren(
+      p(ok ? '¡Correcto!' : 'No es correcto.', 'verdict'),
+      p(`«${phrase(it)}»: ${it.meaning}.`),
+      p(plainExample(it.example), 'example', 'en'),
+      p(it.exampleEs, 'info-text'),
+    );
+    animate($('[data-card]'), ok ? 'correct' : 'wrong');
+    const nextBtn = $<HTMLButtonElement>('[data-next]');
+    nextBtn.hidden = false;
+    nextBtn.textContent = index + 1 >= quiz.length ? 'Ver resultados' : 'Siguiente';
+    nextBtn.focus();
+  }
+
+  function next() {
+    index++;
+    if (index >= quiz.length) finish();
+    else renderQuestion();
+  }
+
+  function finish() {
+    const score = results.filter((r) => r.ok).length;
+    data.rounds++;
+    if (results.length === quiz.length && score > data.bestScore) data.bestScore = score;
+    store.save(data);
+    const total = results.length;
+    $('[data-results-title]').textContent =
+      score === total && total > 0
+        ? '¡Perfecto!'
+        : score / Math.max(total, 1) >= 0.7
+          ? '¡Muy bien!'
+          : 'Sigue practicando';
+    $('[data-results-summary]').textContent = `${score} de ${total} correctas.`;
+    $('[data-results-list]').replaceChildren(
+      ...results.map(({ q, ok }) => {
+        const li = document.createElement('li');
+        li.className = ok ? 'ok' : 'ko';
+        const mark = Object.assign(document.createElement('span'), {
+          className: 'mark',
+          textContent: ok ? '✓' : '✗',
+        });
+        mark.setAttribute('aria-label', ok ? 'Acierto' : 'Fallo');
+        const pv = Object.assign(document.createElement('strong'), {
+          lang: 'en',
+          textContent: phrase(q.item),
+        });
+        const meaning = Object.assign(document.createElement('span'), {
+          textContent: `= ${q.item.meaning}`,
+        });
+        li.append(mark, pv, meaning);
+        return li;
+      }),
+    );
+    show('results');
+    $('[data-results-title]').focus();
+    renderSetup();
+  }
+
+  $('[data-start]').addEventListener('click', start);
+  $('[data-again]').addEventListener('click', start);
+  $('[data-next]').addEventListener('click', next);
+  $('[data-quit]').addEventListener('click', () => (results.length ? finish() : show('setup')));
+  levelSelect.addEventListener('change', renderSetup);
+  $('[data-reset]').addEventListener('click', () => {
+    if (!window.confirm('¿Seguro que quieres borrar tu progreso con los phrasal verbs?')) return;
+    store.clear();
+    data = store.load();
+    renderSetup();
+  });
+  renderSetup();
+</script>
+
+<style>
+  .pv-text {
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    font-weight: 600;
+    margin-bottom: var(--space-2xs);
+  }
+  .pv-text.big {
+    font-size: var(--step-4);
+    font-weight: 700;
+  }
+  [data-results-title]:focus {
+    outline: none;
+  }
+</style>

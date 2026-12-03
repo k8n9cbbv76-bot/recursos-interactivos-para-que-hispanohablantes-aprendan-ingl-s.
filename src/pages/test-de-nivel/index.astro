@@ -1,0 +1,79 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import LevelTest from '../../components/level-test/LevelTest.astro';
+import { LEVEL_INFO } from '../../lib/level-info';
+import { LEVELS } from '../../lib/level-test';
+
+const faq = [
+  {
+    q: '¿Este test es oficial?',
+    a: 'No. Es un test orientativo y gratuito para que sepas por dónde empezar a estudiar. Para acreditar tu nivel necesitas un examen oficial, como los de Cambridge, Trinity, IELTS o las Escuelas Oficiales de Idiomas.',
+  },
+  {
+    q: '¿Qué significa que el test sea adaptativo?',
+    a: 'Que las preguntas cambian según tus respuestas: si aciertas, la siguiente es más difícil; si fallas, más fácil. Así el test se centra rápidamente en tu nivel real y no pierdes tiempo con preguntas demasiado fáciles o imposibles.',
+  },
+  {
+    q: '¿Qué evalúa exactamente?',
+    a: 'Gramática y vocabulario. No evalúa la comprensión oral, la expresión oral ni la escritura, que también cuentan en un examen oficial, así que tu nivel real puede variar en esas destrezas.',
+  },
+  {
+    q: '¿Puedo repetirlo?',
+    a: 'Sí, todas las veces que quieras. Las preguntas cambian en cada intento y guardamos tu último resultado en tu navegador para que veas tu evolución.',
+  },
+];
+---
+
+<ToolLayout
+  title="Test de nivel de inglés gratis (A1–C2) con resultado al momento"
+  description="Test de nivel de inglés gratuito y adaptativo: 40 preguntas para saber si tienes un A1, A2, B1, B2, C1 o C2, con recomendaciones para seguir aprendiendo."
+  heading="Test de nivel de inglés"
+  lead="40 preguntas que se adaptan a tus respuestas para estimar tu nivel del MCER, del A1 al C2. Al terminar, te diremos qué estudiar a continuación."
+  breadcrumbs={[{ label: 'Test de nivel', href: '/test-de-nivel/' }]}
+  section="/test-de-nivel/"
+  faq={faq}
+  learning={{ teaches: 'Evaluación orientativa del nivel de inglés (MCER)', levels: [...LEVELS] }}
+>
+  <LevelTest />
+
+  <Fragment slot="content">
+    <h2>Los niveles del MCER</h2>
+    <p>
+      El <strong>Marco Común Europeo de Referencia para las Lenguas</strong> (MCER) divide el
+      aprendizaje en seis niveles. Son los que usan los exámenes oficiales y las ofertas de empleo
+      cuando piden «un B2 de inglés».
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Nivel</th>
+          <th scope="col">Nombre</th>
+          <th scope="col">Qué puedes hacer</th>
+        </tr>
+      </thead>
+      <tbody>
+        {LEVELS.map((l) => (
+          <tr>
+            <td>
+              <strong>{l}</strong>
+            </td>
+            <td>{LEVEL_INFO[l].name}</td>
+            <td>{LEVEL_INFO[l].description}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+
+    <h2>Cómo interpretar tu resultado</h2>
+    <p>
+      El resultado indica el nivel más alto en el que has acertado al menos el 60 % de las
+      preguntas. Tómalo como una orientación: si estás entre dos niveles, empieza por repasar los
+      temas del más bajo y avanza en cuanto te resulten fáciles.
+    </p>
+    <p>
+      Ten en cuenta que el test mide gramática y vocabulario. Muchos hispanohablantes tienen un
+      nivel de lectura más alto que el de comprensión oral o expresión, así que conviene practicar
+      también escuchando y hablando.
+    </p>
+  </Fragment>
+</ToolLayout>

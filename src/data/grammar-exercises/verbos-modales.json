@@ -1,0 +1,75 @@
+{
+  "title": "Ejercicio: verbos modales",
+  "instructions": "Elige el modal correcto o completa el hueco.",
+  "items": [
+    {
+      "type": "choice",
+      "prompt": "You ___ use your phone during the exam. It's forbidden.",
+      "options": ["mustn't", "don't have to", "shouldn't"],
+      "answer": "mustn't",
+      "explanation": "Prohibición: mustn't."
+    },
+    {
+      "type": "choice",
+      "prompt": "You ___ come to the meeting. It's optional.",
+      "options": ["mustn't", "don't have to", "can't"],
+      "answer": "don't have to",
+      "explanation": "Falta de obligación: don't have to."
+    },
+    {
+      "type": "choice",
+      "prompt": "You look ill. You ___ see a doctor.",
+      "options": ["should", "may", "can"],
+      "answer": "should",
+      "explanation": "Consejo: should."
+    },
+    {
+      "type": "choice",
+      "prompt": "She ___ four languages.",
+      "explanation": "Modal sin -s y seguido de infinitivo sin «to».",
+      "options": ["can speak", "cans speak", "can to speak"],
+      "answer": "can speak"
+    },
+    {
+      "type": "choice",
+      "prompt": "When I was five, I ___ ride a bike.",
+      "options": ["can", "could", "must"],
+      "answer": "could",
+      "explanation": "Capacidad en el pasado: could."
+    },
+    {
+      "type": "choice",
+      "prompt": "Take an umbrella. It ___ rain later.",
+      "options": ["might", "must", "should"],
+      "answer": "might",
+      "explanation": "Posibilidad: might / may."
+    },
+    {
+      "type": "choice",
+      "prompt": "You've been running for two hours. You ___ be exhausted!",
+      "options": ["must", "can't", "should"],
+      "answer": "must",
+      "explanation": "Deducción lógica (estoy casi seguro): must."
+    },
+    {
+      "type": "choice",
+      "prompt": "That ___ be Peter. He's on holiday in Japan.",
+      "options": ["mustn't", "can't", "doesn't have to"],
+      "answer": "can't",
+      "explanation": "Deducción negativa: can't."
+    },
+    {
+      "type": "gap",
+      "prompt": "In my job, I ___ wear a uniform. It's a company rule.",
+      "answers": ["have to", "must"],
+      "explanation": "Obligación externa (una norma de la empresa): have to (también se acepta must)."
+    },
+    {
+      "type": "choice",
+      "prompt": "___ you help me with this box, please?",
+      "options": ["Could", "Must", "Do"],
+      "answer": "Could",
+      "explanation": "Petición educada: Could you…?"
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "title": "Ejercicio: past simple o past continuous",
+  "instructions": "Escribe la forma correcta del verbo entre paréntesis o elige la opción correcta.",
+  "items": [
+    {
+      "type": "gap",
+      "prompt": "I ___ (have) a shower when the phone rang.",
+      "answers": ["was having"],
+      "explanation": "Acción larga interrumpida: past continuous."
+    },
+    {
+      "type": "gap",
+      "prompt": "We ___ (visit) Rome last summer.",
+      "answers": ["visited"],
+      "explanation": "Acción terminada con un momento concreto (last summer): past simple."
+    },
+    {
+      "type": "choice",
+      "prompt": "Did you ___ the match yesterday?",
+      "options": ["watch", "watched", "watching"],
+      "answer": "watch",
+      "explanation": "Después de «did», infinitivo."
+    },
+    {
+      "type": "gap",
+      "prompt": "While my dad ___ (cook), my mum was reading.",
+      "answers": ["was cooking"],
+      "explanation": "Dos acciones simultáneas en desarrollo: past continuous."
+    },
+    {
+      "type": "gap",
+      "prompt": "She ___ (not / see) the sign.",
+      "answers": ["didn't see", "did not see"],
+      "explanation": "Negativa del past simple: didn't + infinitivo."
+    },
+    {
+      "type": "choice",
+      "prompt": "When I was a child, I ___ to school every day.",
+      "options": ["walked", "was walking", "have walked"],
+      "answer": "walked",
+      "explanation": "Hábito del pasado: past simple (o «used to walk»)."
+    },
+    {
+      "type": "gap",
+      "prompt": "At nine o'clock last night they ___ (play) cards.",
+      "answers": ["were playing"],
+      "explanation": "Acción en marcha en un momento concreto del pasado."
+    },
+    {
+      "type": "choice",
+      "prompt": "I ___ the answer, but I didn't say anything.",
+      "options": ["knew", "was knowing"],
+      "answer": "knew",
+      "explanation": "«Know» es un verbo de estado: no va en continuo."
+    },
+    {
+      "type": "gap",
+      "prompt": "He ___ (fall) while he was skiing.",
+      "answers": ["fell"],
+      "explanation": "Acción corta que interrumpe: past simple. «Fall» es irregular: fell."
+    },
+    {
+      "type": "choice",
+      "prompt": "What ___ when I called you?",
+      "options": ["did you do", "were you doing", "you were doing"],
+      "answer": "were you doing",
+      "explanation": "Preguntamos por la acción en marcha cuando ocurrió otra: past continuous."
+    }
+  ]
+}

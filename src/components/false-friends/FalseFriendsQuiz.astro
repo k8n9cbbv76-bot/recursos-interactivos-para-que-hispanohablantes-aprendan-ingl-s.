@@ -294,47 +294,6 @@ import { LEVEL_GROUPS } from '../../lib/levels';
 </script>
 
 <style>
-  .center {
-    justify-content: center;
-  }
-  .options {
-    display: grid;
-    gap: var(--space-s);
-    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
-    margin-top: var(--space-m);
-  }
-  .options :global(.option) {
-    min-height: 3rem;
-    padding: var(--space-s) var(--space-m);
-    border: 2px solid var(--rule);
-    border-radius: var(--radius);
-    background: var(--surface);
-    color: var(--ink);
-    font: inherit;
-    font-weight: 700;
-    text-align: left;
-    cursor: pointer;
-    transition:
-      border-color 0.15s ease,
-      transform 0.15s ease;
-  }
-  .options :global(.option:hover:not(:disabled)) {
-    border-color: var(--ink);
-    transform: translateY(-1px);
-  }
-  .options :global(.option:disabled) {
-    cursor: default;
-    color: var(--ink);
-  }
-  .feedback :global(.example) {
-    font-style: italic;
-  }
-  .stats.compact {
-    margin-top: var(--space-l);
-  }
-  .stats.compact dd {
-    font-size: var(--step-1);
-  }
   [data-results-title]:focus {
     outline: none;
   }

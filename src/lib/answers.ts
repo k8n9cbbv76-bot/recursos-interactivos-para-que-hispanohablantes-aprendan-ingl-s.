@@ -49,3 +49,36 @@ export function checkAnswer(input: string, accepted: readonly string[]): AnswerR
   }
   return 'wrong';
 }
+
+/**
+ * Desarrolla las contracciones inequívocas para comparar respuestas:
+ * «won't» → «will not», «I've» → «i have», «can't» → «cannot».
+ * («'s» y «'d» no se tocan porque tienen varios significados.)
+ */
+export function expandContractions(text: string): string {
+  return normalize(text)
+    .replace(/\bwon't\b/g, 'will not')
+    .replace(/\bshan't\b/g, 'shall not')
+    .replace(/\bcan't\b/g, 'cannot')
+    .replace(/\bcan not\b/g, 'cannot')
+    .replace(/n't\b/g, ' not')
+    .replace(/'m\b/g, ' am')
+    .replace(/'re\b/g, ' are')
+    .replace(/'ve\b/g, ' have')
+    .replace(/'ll\b/g, ' will')
+    .replace(/[.!?]+$/, '')
+    .trim();
+}
+
+/**
+ * Corrige una respuesta de varias palabras (ejercicios de gramática): sin dividir por
+ * comas, aceptando contracciones y sin tener en cuenta el punto final.
+ */
+export function checkPhrase(input: string, accepted: readonly string[]): AnswerResult {
+  const given = expandContractions(input);
+  if (!given) return 'wrong';
+  const valid = accepted.map(expandContractions);
+  if (valid.includes(given)) return 'correct';
+  if (valid.some((v) => v.length >= 4 && levenshtein(given, v) === 1)) return 'almost';
+  return 'wrong';
+}

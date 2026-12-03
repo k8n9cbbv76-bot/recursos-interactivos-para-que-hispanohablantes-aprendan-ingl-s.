@@ -6,6 +6,12 @@ const PAGES = [
   '/verbos-irregulares/',
   '/verbos-irregulares/lista/',
   '/false-friends/',
+  '/phrasal-verbs/',
+  '/gramatica/',
+  '/gramatica/present-perfect/',
+  '/gramatica/condicionales/',
+  '/gramatica/verbos-modales/',
+  '/test-de-nivel/',
   '/sobre-mi/',
   '/contacto/',
   '/aviso-legal/',
@@ -48,7 +54,14 @@ for (const path of PAGES) {
 
 test.describe('modo oscuro', () => {
   test.use({ colorScheme: 'dark' });
-  for (const path of ['/', '/verbos-irregulares/', '/false-friends/']) {
+  for (const path of [
+    '/',
+    '/verbos-irregulares/',
+    '/false-friends/',
+    '/phrasal-verbs/',
+    '/gramatica/condicionales/',
+    '/test-de-nivel/',
+  ]) {
     test(`${path} cumple el contraste en modo oscuro`, async ({ page }) => {
       await page.goto(path);
       const results = await new AxeBuilder({ page }).withTags(['wcag2aa']).analyze();

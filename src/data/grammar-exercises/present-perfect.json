@@ -1,0 +1,70 @@
+{
+  "title": "Ejercicio: present perfect, past simple, for y since",
+  "instructions": "Escribe la forma correcta del verbo entre paréntesis o elige la opción correcta.",
+  "items": [
+    {
+      "type": "gap",
+      "prompt": "I ___ (live) in Seville since 2018.",
+      "answers": ["have lived", "have been living"],
+      "explanation": "Empezó en el pasado y continúa: present perfect."
+    },
+    {
+      "type": "gap",
+      "prompt": "We ___ (see) that film last weekend.",
+      "answers": ["saw"],
+      "explanation": "«Last weekend» es un momento terminado: past simple."
+    },
+    {
+      "type": "choice",
+      "prompt": "She has worked here ___ ten years.",
+      "options": ["for", "since", "during"],
+      "answer": "for",
+      "explanation": "Duración: for."
+    },
+    {
+      "type": "choice",
+      "prompt": "They've been married ___ 2010.",
+      "options": ["for", "since", "ago"],
+      "answer": "since",
+      "explanation": "Punto de inicio: since."
+    },
+    {
+      "type": "gap",
+      "prompt": "Have you ever ___ (be) to London?",
+      "answers": ["been"],
+      "explanation": "Experiencias: Have you ever + participio. El participio de «be» es «been»."
+    },
+    {
+      "type": "gap",
+      "prompt": "Oh no! I ___ (lose) my keys.",
+      "answers": ["have lost"],
+      "explanation": "Resultado en el presente (no puedo entrar): present perfect."
+    },
+    {
+      "type": "choice",
+      "prompt": "Have you done your homework ___?",
+      "options": ["yet", "already", "just"],
+      "answer": "yet",
+      "explanation": "En preguntas, «yet»."
+    },
+    {
+      "type": "gap",
+      "prompt": "He ___ (not / call) me yet.",
+      "answers": ["hasn't called", "has not called"],
+      "explanation": "Negativa con yet: hasn't + participio."
+    },
+    {
+      "type": "choice",
+      "prompt": "I ___ to Paris in 2019.",
+      "options": ["have been", "went", "have gone"],
+      "answer": "went",
+      "explanation": "Fecha concreta (in 2019): past simple."
+    },
+    {
+      "type": "gap",
+      "prompt": "Don't worry, I've just ___ (finish) the report.",
+      "answers": ["finished"],
+      "explanation": "«Just» va entre have y el participio: I've just finished (acabo de terminar)."
+    }
+  ]
+}

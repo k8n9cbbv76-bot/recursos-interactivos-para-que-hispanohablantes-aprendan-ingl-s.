@@ -376,3 +376,46 @@
   color: var(--ink-muted);
   white-space: nowrap;
 }
+
+/* ---------- Opciones de respuesta (preguntas tipo test) ---------- */
+.options {
+  display: grid;
+  gap: var(--space-s);
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  margin-top: var(--space-m);
+}
+.option {
+  min-height: 3rem;
+  padding: var(--space-s) var(--space-m);
+  border: 2px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    transform 0.15s ease;
+}
+.option:hover:not(:disabled) {
+  border-color: var(--ink);
+  transform: translateY(-1px);
+}
+.option:disabled {
+  cursor: default;
+  color: var(--ink);
+}
+.feedback .example {
+  font-style: italic;
+}
+.stats.compact {
+  margin-top: var(--space-l);
+}
+.stats.compact dd {
+  font-size: var(--step-1);
+}
+.center {
+  justify-content: center;
+}

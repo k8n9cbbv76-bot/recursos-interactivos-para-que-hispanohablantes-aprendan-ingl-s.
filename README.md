@@ -34,6 +34,10 @@ npm run preview  # la sirve en http://localhost:4321
 | Palabras del día                             | `src/data/words-of-the-day.json`    |
 | Verbos irregulares                           | `src/data/irregular-verbs.json`     |
 | False friends                                | `src/data/false-friends.json`       |
+| Phrasal verbs                                | `src/data/phrasal-verbs.json`       |
+| Temas de gramática (explicación)             | `src/content/grammar/*.mdx`         |
+| Ejercicios de cada tema de gramática         | `src/data/grammar-exercises/*.json` |
+| Preguntas del test de nivel                  | `src/data/level-test.json`          |
 | Colores, tipografías y tamaños               | `src/styles/global.css`             |
 | Textos legales                               | `src/pages/aviso-legal.astro`, etc. |
 | Página «Sobre mí»                            | `src/pages/sobre-mi.astro`          |
@@ -89,7 +93,70 @@ Archivo: `src/data/false-friends.json`. Cada ficha tiene estos campos:
 Después de editar cualquier JSON, ejecuta `npm test`: si falta una coma o un campo, te dirá
 exactamente dónde.
 
-> En próximas fases se añadirán aquí las instrucciones para phrasal verbs y artículos del blog.
+### Añadir phrasal verbs
+
+Archivo: `src/data/phrasal-verbs.json`. Ejemplo de ficha:
+
+```json
+{
+  "id": "ask-out",
+  "verb": "ask",
+  "particle": "out",
+  "meaning": "invitar a salir",
+  "example": "He [asked] her [out] to dinner.",
+  "exampleEs": "La invitó a cenar.",
+  "level": "B1",
+  "type": "separable"
+}
+```
+
+- `id`: verbo y partícula unidos por guiones, sin repetir (`"look-forward-to"`).
+- En `example`, **pon entre corchetes** las palabras del phrasal verb tal como aparecen en la
+  frase (`[gave] it [up]`, `[looking] [forward] [to]`). Así la web las resalta y sabe qué hueco
+  dejar en el ejercicio. La partícula tiene que aparecer entre corchetes.
+- `type` puede ser `separable`, `inseparable` o `intransitive` (sin complemento).
+
+### Añadir o editar un tema de gramática
+
+Cada tema tiene **dos archivos con el mismo nombre**:
+
+1. `src/content/grammar/nombre-del-tema.mdx`: la explicación. Arriba, entre las dos líneas
+   `---`, van los datos del tema (título para Google, título visible, descripción de 70 a 160
+   caracteres, niveles, bloque, orden y preguntas frecuentes). Debajo, el texto en Markdown:
+   `## Título de sección`, `**negrita**`, `_cursiva_` y tablas. Para un error típico usa:
+
+   ```mdx
+   <Mistake wrong="I am living here since 2018." right="I have lived here since 2018.">
+     Explicación breve del error.
+   </Mistake>
+   ```
+
+2. `src/data/grammar-exercises/nombre-del-tema.json`: el ejercicio. Hay dos tipos de pregunta:
+   - Hueco: `{"type": "gap", "prompt": "She ___ (live) here.", "answers": ["lives"], "explanation": "…"}`.
+     Pon `___` (tres guiones bajos) donde va el hueco y todas las respuestas válidas en `answers`
+     (las contracciones como `'d` o `won't` se aceptan solas).
+   - Opción múltiple: `{"type": "choice", "prompt": "…___…", "options": ["a", "b", "c"], "answer": "b", "explanation": "…"}`.
+
+El nombre del archivo es la dirección de la página: `voz-pasiva.mdx` → `/gramatica/voz-pasiva/`
+(minúsculas, sin acentos, palabras separadas por guiones). Si falta un campo o la descripción es
+demasiado larga, `npm run build` te dirá qué archivo y qué campo corregir.
+
+### Añadir preguntas al test de nivel
+
+Archivo: `src/data/level-test.json`. Cada pregunta:
+
+```json
+{
+  "id": "b1-13",
+  "level": "B1",
+  "prompt": "If I ___ you, I'd tell her.",
+  "options": ["were", "am", "be"],
+  "answer": "were"
+}
+```
+
+- La respuesta correcta debe estar también en `options` (la web baraja el orden).
+- Hay 12 preguntas por nivel; conviene tener al menos 10 en cada uno.
 
 ### Activar una sección nueva en el menú
 
@@ -148,7 +215,7 @@ npm run build && npm test && npm run check:links && npm run test:e2e
 
 - [x] **Fase 1** · Estructura, diseño base, portada, páginas legales, tests y CI.
 - [x] **Fase 2** · Verbos irregulares (192) y false friends (82).
-- [ ] **Fase 3** · Phrasal verbs, gramática y test de nivel.
+- [x] **Fase 3** · Phrasal verbs (155), gramática (8 temas con ejercicios) y test de nivel (72 preguntas).
 - [ ] **Fase 4** · Blog, SEO completo y datos estructurados.
 - [ ] **Fase 5** · Gamificación, «Mi progreso» y compartir resultados.
 - [ ] **Fase 6** · Anuncios, consentimiento (CMP de Google + Consent Mode v2) y analítica.
