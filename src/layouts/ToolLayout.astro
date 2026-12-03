@@ -10,6 +10,7 @@ import BaseLayout from './BaseLayout.astro';
 import Breadcrumbs, { type Crumb } from '../components/Breadcrumbs.astro';
 import FAQ, { type FaqItem } from '../components/FAQ.astro';
 import RelatedTools from '../components/RelatedTools.astro';
+import RelatedPosts from '../components/blog/RelatedPosts.astro';
 import JsonLd from '../components/JsonLd.astro';
 import type { SEOProps } from '../components/SEO.astro';
 import { SITE } from '../config/site';
@@ -62,6 +63,7 @@ const learningSchema = learning && {
         <FAQ items={faq} />
       </div>
     )}
+    <RelatedPosts path={Astro.url.pathname} />
     <RelatedTools current={section} />
   </div>
 </BaseLayout>

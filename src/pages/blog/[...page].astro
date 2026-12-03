@@ -1,0 +1,33 @@
+---
+/** Portada del blog, paginada: /blog/, /blog/2/, /blog/3/… */
+import type { GetStaticPaths, Page } from 'astro';
+import BlogListLayout from '../../layouts/BlogListLayout.astro';
+import { POSTS_PER_PAGE } from '../../config/blog';
+import { getListedPosts, type Post } from '../../utils/content';
+
+export const getStaticPaths = (async ({ paginate }) => {
+  return paginate(await getListedPosts(), { pageSize: POSTS_PER_PAGE });
+}) satisfies GetStaticPaths;
+
+interface Props {
+  page: Page<Post>;
+}
+const { page } = Astro.props;
+const first = page.currentPage === 1;
+const suffix = first ? '' : ` (página ${page.currentPage})`;
+---
+
+<BlogListLayout
+  title={`Blog para aprender inglés en español${suffix}`}
+  description={`Artículos para hispanohablantes que aprenden inglés: gramática, vocabulario, pronunciación, exámenes oficiales y consejos para estudiar por tu cuenta${suffix}.`}
+  heading={first ? 'Blog' : `Blog · página ${page.currentPage}`}
+  lead="Explicaciones claras, trucos y respuestas a las dudas que más nos cuestan a los hispanohablantes."
+  breadcrumbs={[
+    { label: 'Blog', href: '/blog/' },
+    ...(first ? [] : [{ label: `Página ${page.currentPage}`, href: page.url.current }]),
+  ]}
+  posts={page.data}
+  prevUrl={page.url.prev}
+  nextUrl={page.url.next}
+  noindex={page.total === 0}
+/>

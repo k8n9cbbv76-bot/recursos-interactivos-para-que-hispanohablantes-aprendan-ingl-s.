@@ -1,0 +1,292 @@
+---
+/**
+ * Página de cada artículo del blog (src/content/blog/<slug>.mdx).
+ * Los borradores también se generan, pero con «noindex», un aviso visible
+ * y sin aparecer en listados ni en el sitemap.
+ */
+import type { GetStaticPaths } from 'astro';
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import TableOfContents from '../../components/TableOfContents.astro';
+import FAQ from '../../components/FAQ.astro';
+import JsonLd from '../../components/JsonLd.astro';
+import PostList from '../../components/blog/PostList.astro';
+import Mistake from '../../components/grammar/Mistake.astro';
+import { WORDS_PER_MINUTE } from '../../config/blog';
+import { OWNER, SITE } from '../../config/site';
+import {
+  collectTags,
+  formatDate,
+  isoDate,
+  readingTime,
+  relatedPosts,
+  slugify,
+} from '../../lib/blog';
+import {
+  categoryOf,
+  getAllPosts,
+  getListedPosts,
+  ogImagePath,
+  pageTitle,
+  type Post,
+} from '../../utils/content';
+
+export const getStaticPaths = (async () => {
+  return (await getAllPosts()).map((post) => ({ params: { slug: post.id }, props: { post } }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  post: Post;
+}
+const { post } = Astro.props;
+const { data } = post;
+const { Content, headings } = await render(post);
+const heading = data.heading ?? data.title;
+const minutes = readingTime(post.body ?? '', WORDS_PER_MINUTE);
+const category = categoryOf(data.category);
+
+// Solo enlazamos a categorías y etiquetas que tienen página (con artículos publicados).
+const listed = await getListedPosts();
+const categoryLinked = listed.some((p) => p.data.category === data.category);
+const tagSlugs = new Set(collectTags(listed).map((t) => t.slug));
+const related = relatedPosts(post, listed, 3);
+const practice = (
+  await Promise.all(data.related.map(async (href) => ({ href, title: await pageTitle(href) })))
+).filter((p): p is { href: string; title: string } => Boolean(p.title));
+
+const site = Astro.site ?? new URL(SITE.url);
+const url = new URL(Astro.url.pathname, site).href;
+const ownerNamed = !OWNER.name.includes('[');
+const author = ownerNamed
+  ? { '@type': 'Person', name: OWNER.name, url: new URL('/sobre-mi/', site).href }
+  : { '@type': 'Organization', name: SITE.name, url: new URL('/', site).href };
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: heading,
+  description: data.description,
+  image: new URL(ogImagePath(Astro.url.pathname), site).href,
+  datePublished: isoDate(data.pubDate),
+  dateModified: isoDate(data.updated ?? data.pubDate),
+  author,
+  publisher: {
+    '@type': 'Organization',
+    name: SITE.name,
+    url: new URL('/', site).href,
+    logo: { '@type': 'ImageObject', url: new URL('/apple-touch-icon.png', site).href },
+  },
+  mainEntityOfPage: url,
+  inLanguage: 'es',
+  articleSection: category.name,
+  keywords: data.tags.join(', '),
+};
+
+const extraToc = data.faq.length ? [{ slug: 'faq-title', text: 'Preguntas frecuentes' }] : [];
+---
+
+<BaseLayout
+  title={data.title}
+  description={data.description}
+  type="article"
+  publishedTime={data.pubDate.toISOString()}
+  modifiedTime={(data.updated ?? data.pubDate).toISOString()}
+  noindex={data.draft}
+>
+  {!data.draft && <JsonLd slot="head" data={schema} />}
+  <article class="container post">
+    <Breadcrumbs
+      items={[
+        { label: 'Blog', href: '/blog/' },
+        ...(categoryLinked
+          ? [{ label: category.name, href: `/blog/categoria/${category.slug}/` }]
+          : []),
+        { label: heading, href: `/blog/${post.id}/` },
+      ]}
+    />
+
+    {data.draft && (
+      <p class="draft-banner" role="note">
+        <strong>Borrador.</strong> Esta página no aparece en el blog ni en Google. Para publicarla,
+        cambia <code>draft: true</code> por <code>draft: false</code> en su archivo.
+      </p>
+    )}
+
+    <header class="post-header">
+      <p class="kicker">
+        {categoryLinked ? (
+          <a href={`/blog/categoria/${category.slug}/`}>{category.name}</a>
+        ) : (
+          category.name
+        )}
+        {data.levels.map((l) => (
+          <span class="level-tag">{l}</span>
+        ))}
+      </p>
+      <h1>{heading}</h1>
+      <p class="lead">{data.description}</p>
+      <p class="meta">
+        Publicado el <time datetime={isoDate(data.pubDate)}>{formatDate(data.pubDate)}</time>
+        {data.updated && (
+          <>
+            {' '}
+            · Actualizado el{' '}
+            <time datetime={isoDate(data.updated)}>{formatDate(data.updated)}</time>
+          </>
+        )}{' '}
+        · {minutes} min de lectura
+      </p>
+    </header>
+
+    <div class="prose">
+      <TableOfContents headings={headings} extra={extraToc} />
+      <Content components={{ Mistake }} />
+
+      {practice.length > 0 && (
+        <aside class="practice" aria-labelledby="practice-title">
+          <h2 id="practice-title">Practica lo que has aprendido</h2>
+          <ul>
+            {practice.map((p) => (
+              <li>
+                <a href={p.href}>{p.title}</a>
+              </li>
+            ))}
+          </ul>
+        </aside>
+      )}
+
+      {data.faq.length > 0 && <FAQ items={data.faq} />}
+
+      <footer class="post-footer">
+        <p class="tags">
+          <span class="tags-label">Etiquetas:</span>
+          {data.tags.map((t) =>
+            tagSlugs.has(slugify(t)) ? (
+              <a class="tag" href={`/blog/etiqueta/${slugify(t)}/`}>
+                {t}
+              </a>
+            ) : (
+              <span class="tag">{t}</span>
+            ),
+          )}
+        </p>
+        <p class="author">
+          {ownerNamed ? (
+            <>
+              Escrito por <a href="/sobre-mi/">{OWNER.name}</a>. {OWNER.shortBio}
+            </>
+          ) : (
+            <>
+              Escrito por el equipo de {SITE.name}. <a href="/sobre-mi/">Quiénes somos</a>.
+            </>
+          )}
+        </p>
+      </footer>
+    </div>
+
+    {related.length > 0 && (
+      <section class="related" aria-labelledby="related-title">
+        <h2 id="related-title">Artículos relacionados</h2>
+        <PostList posts={related} level="h3" />
+      </section>
+    )}
+  </article>
+</BaseLayout>
+
+<style>
+  .post {
+    padding-top: var(--space-l);
+    padding-bottom: var(--space-2xl);
+  }
+  .draft-banner {
+    max-width: var(--content-width);
+    padding: var(--space-s) var(--space-m);
+    border: 2px dashed var(--error);
+    border-radius: var(--radius-s);
+    color: var(--error);
+    background: var(--error-bg);
+  }
+  .post-header {
+    max-width: var(--content-width);
+    margin-bottom: var(--space-l);
+    padding-left: var(--space-m);
+    border-left: 3px solid var(--margin-line);
+  }
+  .post-header h1 {
+    font-size: var(--step-3);
+  }
+  .kicker {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+    align-items: center;
+    margin-bottom: var(--space-xs);
+    font-weight: 700;
+    color: var(--error);
+  }
+  .kicker a {
+    color: var(--error);
+  }
+  .lead {
+    font-size: var(--step-1);
+    color: var(--ink-muted);
+  }
+  .meta {
+    margin: 0;
+    font-size: var(--step--1);
+    color: var(--ink-muted);
+  }
+  .practice {
+    margin-block: var(--space-xl);
+    padding: var(--space-m) var(--space-l);
+    background: var(--paper-2);
+    border-left: 4px solid var(--highlight);
+    border-radius: var(--radius-s);
+  }
+  .practice h2 {
+    margin-top: 0;
+    font-size: var(--step-1);
+  }
+  .practice ul {
+    margin-bottom: 0;
+  }
+  .post-footer {
+    margin-top: var(--space-xl);
+    padding-top: var(--space-m);
+    border-top: 1px solid var(--rule);
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+    align-items: center;
+  }
+  .tags-label {
+    font-weight: 700;
+  }
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2rem;
+    padding: 0 var(--space-s);
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    font-size: var(--step--1);
+    color: var(--ink);
+    background: var(--surface);
+  }
+  a.tag {
+    min-height: 44px;
+    text-decoration: none;
+  }
+  .author {
+    font-size: var(--step--1);
+    color: var(--ink-muted);
+  }
+  .related {
+    margin-top: var(--space-xl);
+  }
+  .related h2 {
+    font-size: var(--step-2);
+  }
+</style>

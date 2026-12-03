@@ -1,0 +1,37 @@
+---
+/**
+ * Una página por etiqueta: /blog/etiqueta/<slug>/
+ * Llevan «noindex» (Google suele ver las páginas de etiquetas como contenido repetido),
+ * pero sus enlaces sí se siguen. También se excluyen del sitemap.
+ */
+import type { GetStaticPaths } from 'astro';
+import BlogListLayout from '../../../layouts/BlogListLayout.astro';
+import { collectTags, slugify } from '../../../lib/blog';
+import { getListedPosts } from '../../../utils/content';
+
+export const getStaticPaths = (async () => {
+  const posts = await getListedPosts();
+  return collectTags(posts).map((tag) => ({
+    params: { tag: tag.slug },
+    props: {
+      tag,
+      posts: posts.filter((p) => p.data.tags.some((t) => slugify(t) === tag.slug)),
+    },
+  }));
+}) satisfies GetStaticPaths;
+
+const { tag, posts } = Astro.props;
+---
+
+<BlogListLayout
+  title={`Artículos sobre «${tag.name}»`}
+  description={`Todos los artículos del blog de Inglés Claro sobre ${tag.name}, explicados en español para hispanohablantes que aprenden inglés.`}
+  heading={`Artículos sobre «${tag.name}»`}
+  lead={`${posts.length} ${posts.length === 1 ? 'artículo' : 'artículos'} con esta etiqueta.`}
+  breadcrumbs={[
+    { label: 'Blog', href: '/blog/' },
+    { label: tag.name, href: `/blog/etiqueta/${tag.slug}/` },
+  ]}
+  posts={posts}
+  noindex
+/>

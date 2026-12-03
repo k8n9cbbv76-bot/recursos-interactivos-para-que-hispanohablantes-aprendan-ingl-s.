@@ -5,6 +5,7 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { CATEGORIES } from './config/blog';
 
 const level = z.enum(['A1', 'A2', 'B1', 'B2', 'C1', 'C2']);
 const faqItem = z.object({ q: z.string(), a: z.string() });
@@ -59,4 +60,32 @@ const grammarExercises = defineCollection({
     }),
 });
 
-export const collections = { grammar, grammarExercises };
+const categorySlugs = CATEGORIES.map((c) => c.slug) as [string, ...string[]];
+
+/** Artículos del blog: src/content/blog/<url-del-articulo>.mdx */
+const blog = defineCollection({
+  loader: glob({ pattern: '**/*.{md,mdx}', base: './src/content/blog' }),
+  schema: z.object({
+    /** Título para Google (pestaña del navegador). Máximo recomendable: 60 caracteres. */
+    title: z.string().max(70),
+    /** Título visible (h1). Si no lo pones, se usa `title`. */
+    heading: z.string().optional(),
+    description: z.string().min(70).max(160),
+    pubDate: z.coerce.date(),
+    updated: z.coerce.date().optional(),
+    category: z.enum(categorySlugs),
+    tags: z.array(z.string()).min(1).max(6),
+    levels: z.array(level).default([]),
+    /** Páginas de la web donde practicar lo que explica el artículo (p. ej. «/false-friends/»). */
+    related: z
+      .array(
+        z.string().regex(/^\/[a-z0-9/-]*\/$/, 'Ruta interna con barra al principio y al final'),
+      )
+      .default([]),
+    faq: z.array(faqItem).default([]),
+    /** true = borrador: no sale en listados ni en el sitemap y Google no lo indexa. */
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { grammar, grammarExercises, blog };

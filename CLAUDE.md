@@ -37,6 +37,9 @@ Antes de hacer commit: `npm run format && npm run build && npm test && npm run c
   `src/content/grammar/<slug>.mdx` tiene su ejercicio en `src/data/grammar-exercises/<slug>.json`
   (un test unitario lo comprueba). En el MDX, los errores típicos van con `<Mistake>`.
 - `src/lib/` · lógica pura en TypeScript, sin acceso al DOM, **siempre con tests unitarios**.
+- `src/utils/` · código que depende de Astro (lectura de colecciones en `content.ts`, imágenes OG
+  en `og-image.ts`). Se prueba con los tests e2e.
+- `docs/` · documentos para la propietaria (p. ej. `ideas-para-el-blog.md`).
 - `src/components/`, `src/layouts/` · componentes `.astro`. Las herramientas usan `ToolLayout`
   (herramienta + texto explicativo + FAQ + enlaces relacionados) y los estilos comunes de
   `src/styles/tools.css`. JavaScript de cliente solo en
@@ -55,6 +58,15 @@ Antes de hacer commit: `npm run format && npm run build && npm test && npm run c
 - Datos estructurados con el componente `JsonLd`; `Breadcrumbs` y `FAQ` generan los suyos.
 - Cada herramienta lleva texto explicativo útil y una sección `FAQ`, no solo el ejercicio.
 - Un solo `<h1>` por página.
+- Imágenes OG automáticas: `BaseLayout` usa `/og/<ruta>.png` si la página está en
+  `getOgEntries()` (`src/utils/content.ts`); si añades una sección o tipo de página nuevo, añádela
+  allí. Se generan con satori + resvg en `src/pages/og/[...slug].png.ts`.
+- Blog: los borradores (`draft: true`) se generan con `noindex` y aviso, pero no salen en
+  listados, RSS ni sitemap (`astro.config.mjs` lee los archivos). En `npm run dev` sí se listan.
+  Las páginas de etiquetas llevan `noindex` y están fuera del sitemap. Solo se enlaza a
+  categorías y etiquetas que tienen página.
+- Enlazado interno: el campo `related` de cada artículo enlaza a herramientas o temas, y esas
+  páginas muestran a su vez los artículos que las citan (`RelatedPosts`).
 
 ## Diseño y accesibilidad (WCAG 2.2 AA)
 

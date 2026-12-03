@@ -1,0 +1,30 @@
+---
+/**
+ * Enlazado interno inverso: en una herramienta o tema de gramática, muestra los
+ * artículos del blog que la mencionan en su campo `related`.
+ */
+import PostList from './PostList.astro';
+import { postsLinkingTo } from '../../utils/content';
+interface Props {
+  path: string;
+  title?: string;
+}
+const { path, title = 'Del blog' } = Astro.props;
+const posts = (await postsLinkingTo(path)).slice(0, 3);
+---
+
+{posts.length > 0 && (
+  <section class="related-posts" aria-labelledby="related-posts-title">
+    <h2 id="related-posts-title">{title}</h2>
+    <PostList posts={posts} level="h3" />
+  </section>
+)}
+
+<style>
+  .related-posts {
+    margin-block: var(--space-xl);
+  }
+  .related-posts h2 {
+    font-size: var(--step-2);
+  }
+</style>

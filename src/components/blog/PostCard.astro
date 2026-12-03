@@ -1,0 +1,97 @@
+---
+/** Tarjeta de un artículo en los listados del blog. */
+import { WORDS_PER_MINUTE } from '../../config/blog';
+import { formatDate, isoDate, readingTime } from '../../lib/blog';
+import { categoryOf, type Post } from '../../utils/content';
+interface Props {
+  post: Post;
+  /** Nivel del título de la tarjeta (h2 en los listados, h3 dentro de otra sección). */
+  level?: 'h2' | 'h3';
+}
+const { post, level = 'h2' } = Astro.props;
+const { data } = post;
+const Heading = level;
+const minutes = readingTime(post.body ?? '', WORDS_PER_MINUTE);
+---
+
+<article class="post-card">
+  <p class="kicker">
+    {data.draft && <span class="draft-tag">Borrador</span>}
+    {categoryOf(data.category).name}
+  </p>
+  <Heading class="title">
+    <a href={`/blog/${post.id}/`}>{data.heading ?? data.title}</a>
+  </Heading>
+  <p class="excerpt">{data.description}</p>
+  <p class="meta">
+    <time datetime={isoDate(data.pubDate)}>{formatDate(data.pubDate)}</time>· {minutes} min de
+    lectura
+  </p>
+</article>
+
+<style>
+  .post-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    height: 100%;
+    padding: var(--space-l);
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    transition: box-shadow 0.15s ease;
+  }
+  .post-card:hover,
+  .post-card:focus-within {
+    box-shadow: 5px 5px 0 var(--highlight);
+  }
+  .kicker {
+    margin: 0;
+    font-size: var(--step--1);
+    font-weight: 700;
+    color: var(--error);
+    display: flex;
+    gap: var(--space-xs);
+    align-items: center;
+  }
+  .draft-tag {
+    padding: 0 var(--space-xs);
+    border: 1px dashed currentColor;
+    border-radius: var(--radius-s);
+  }
+  .title {
+    margin: 0;
+    font-size: var(--step-1);
+    line-height: 1.25;
+  }
+  .title a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+  /* Toda la tarjeta es clicable sin anidar enlaces */
+  .title a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius);
+  }
+  .title a:focus-visible {
+    outline: none;
+  }
+  .post-card:has(a:focus-visible) {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+  }
+  .excerpt {
+    margin: 0;
+    color: var(--ink-muted);
+    flex-grow: 1;
+  }
+  .meta {
+    margin: 0;
+    font-size: var(--step--1);
+    color: var(--ink-muted);
+  }
+</style>

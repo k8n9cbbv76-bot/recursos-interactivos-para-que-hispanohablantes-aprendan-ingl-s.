@@ -6,6 +6,10 @@ import FAQ from '../components/FAQ.astro';
 import JsonLd from '../components/JsonLd.astro';
 import { SITE } from '../config/site';
 import { SECTIONS } from '../config/navigation';
+import PostList from '../components/blog/PostList.astro';
+import { getListedPosts } from '../utils/content';
+
+const latestPosts = (await getListedPosts()).slice(0, 3);
 
 const websiteSchema = {
   '@context': 'https://schema.org',
@@ -14,6 +18,17 @@ const websiteSchema = {
   url: SITE.url + '/',
   description: SITE.description,
   inLanguage: 'es',
+  publisher: { '@id': `${SITE.url}/#organizacion` },
+};
+
+const organizationSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': `${SITE.url}/#organizacion`,
+  name: SITE.name,
+  url: SITE.url + '/',
+  logo: `${SITE.url}/apple-touch-icon.png`,
+  description: SITE.description,
 };
 
 const faq = [
@@ -27,7 +42,7 @@ const faq = [
   },
   {
     q: '¿Para qué nivel de inglés es?',
-    a: 'Para todos, del A1 al C2. Cada recurso indica su nivel y pronto tendrás un test orientativo para saber por dónde empezar.',
+    a: 'Para todos, del A1 al C2. Cada recurso indica su nivel y, si no sabes por dónde empezar, tienes un test de nivel orientativo.',
   },
   {
     q: '¿En qué se diferencia de otras webs para aprender inglés?',
@@ -40,7 +55,7 @@ const faq = [
   title="Inglés Claro: aprende inglés gratis con ejercicios explicados en español"
   description="Aprende inglés gratis con ejercicios interactivos explicados en español: verbos irregulares, false friends, phrasal verbs, gramática, test de nivel y Cambridge."
 >
-  <JsonLd slot="head" data={websiteSchema} />
+  <JsonLd slot="head" data={[websiteSchema, organizationSchema]} />
 
   <section class="hero">
     <div class="container hero-grid">
@@ -101,6 +116,16 @@ const faq = [
       <WordOfTheDay />
     </aside>
   </div>
+
+  {latestPosts.length > 0 && (
+    <section class="container latest" aria-labelledby="latest-title">
+      <h2 id="latest-title">Últimos artículos</h2>
+      <PostList posts={latestPosts} level="h3" />
+      <p>
+        <a href="/blog/">Ver todos los artículos del blog</a>
+      </p>
+    </section>
+  )}
 
   <section class="container why" aria-labelledby="why-title">
     <h2 id="why-title">Por qué Inglés Claro</h2>
@@ -240,7 +265,8 @@ const faq = [
     grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
   }
 
-  .why {
+  .why,
+  .latest {
     padding-top: var(--space-2xl);
   }
   .why-list {

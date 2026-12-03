@@ -12,6 +12,10 @@ const PAGES = [
   '/gramatica/condicionales/',
   '/gramatica/verbos-modales/',
   '/test-de-nivel/',
+  '/blog/',
+  '/blog/diferencia-entre-make-y-do/',
+  '/blog/errores-comunes-hispanohablantes-ingles/',
+  '/blog/como-aprender-los-verbos-irregulares/',
   '/sobre-mi/',
   '/contacto/',
   '/aviso-legal/',
@@ -61,6 +65,7 @@ test.describe('modo oscuro', () => {
     '/phrasal-verbs/',
     '/gramatica/condicionales/',
     '/test-de-nivel/',
+    '/blog/diferencia-entre-make-y-do/',
   ]) {
     test(`${path} cumple el contraste en modo oscuro`, async ({ page }) => {
       await page.goto(path);

@@ -10,6 +10,7 @@ import TableOfContents from '../../components/TableOfContents.astro';
 import FAQ from '../../components/FAQ.astro';
 import JsonLd from '../../components/JsonLd.astro';
 import RelatedTools from '../../components/RelatedTools.astro';
+import RelatedPosts from '../../components/blog/RelatedPosts.astro';
 import Mistake from '../../components/grammar/Mistake.astro';
 import GrammarExercise from '../../components/grammar/GrammarExercise.astro';
 import { SITE } from '../../config/site';
@@ -97,6 +98,7 @@ const extraToc = [
         ))}
       </ul>
     </nav>
+    <RelatedPosts path={`/gramatica/${topic.id}/`} title="Artículos relacionados" />
     <RelatedTools current="/gramatica/" />
   </article>
 </BaseLayout>

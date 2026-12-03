@@ -38,6 +38,9 @@ npm run preview  # la sirve en http://localhost:4321
 | Temas de gramática (explicación)             | `src/content/grammar/*.mdx`         |
 | Ejercicios de cada tema de gramática         | `src/data/grammar-exercises/*.json` |
 | Preguntas del test de nivel                  | `src/data/level-test.json`          |
+| Artículos del blog                           | `src/content/blog/*.mdx`            |
+| Categorías del blog                          | `src/config/blog.ts`                |
+| Ideas para nuevos artículos                  | `docs/ideas-para-el-blog.md`        |
 | Colores, tipografías y tamaños               | `src/styles/global.css`             |
 | Textos legales                               | `src/pages/aviso-legal.astro`, etc. |
 | Página «Sobre mí»                            | `src/pages/sobre-mi.astro`          |
@@ -158,6 +161,53 @@ Archivo: `src/data/level-test.json`. Cada pregunta:
 - La respuesta correcta debe estar también en `options` (la web baraja el orden).
 - Hay 12 preguntas por nivel; conviene tener al menos 10 en cada uno.
 
+### Escribir un artículo del blog
+
+1. Crea un archivo en `src/content/blog/`. Su nombre será la dirección del artículo:
+   `diferencia-entre-say-y-tell.mdx` → `/blog/diferencia-entre-say-y-tell/` (minúsculas, sin
+   acentos, palabras separadas por guiones). Lo más fácil es **copiar un artículo existente** y
+   cambiarlo.
+2. Rellena los datos de arriba (entre las dos líneas `---`):
+
+   | Campo         | Qué poner                                                                                         |
+   | ------------- | ------------------------------------------------------------------------------------------------- |
+   | `title`       | Título para Google, de menos de 60 caracteres                                                     |
+   | `heading`     | (Opcional) Título visible, puede ser más largo                                                    |
+   | `description` | Resumen de 70 a 160 caracteres (sale en Google y en las tarjetas)                                 |
+   | `pubDate`     | Fecha de publicación, `AAAA-MM-DD`                                                                |
+   | `updated`     | (Opcional) Fecha de la última revisión                                                            |
+   | `category`    | Una de `src/config/blog.ts`: `gramatica`, `vocabulario`, `pronunciacion`, `examenes` o `consejos` |
+   | `tags`        | De 1 a 6 etiquetas, por ejemplo `['verbos', 'errores típicos']`                                   |
+   | `levels`      | (Opcional) Niveles, por ejemplo `['A2', 'B1']`                                                    |
+   | `related`     | Páginas de la web para practicar, por ejemplo `['/false-friends/']`                               |
+   | `faq`         | (Opcional) Preguntas frecuentes, con `q:` y `a:`                                                  |
+   | `draft`       | `true` mientras sea borrador                                                                      |
+
+3. Escribe el texto debajo en Markdown (`## Subtítulo`, `**negrita**`, `_cursiva_`, tablas,
+   `[enlace](/verbos-irregulares/)`). Puedes usar `<Mistake wrong="…" right="…">` para los errores
+   típicos, igual que en gramática.
+
+El tiempo de lectura, el índice, los artículos relacionados, la imagen para redes sociales y los
+datos para Google se generan solos.
+
+### Borradores y publicación
+
+- Con `draft: true`, el artículo **existe** (puedes verlo en su dirección y con `npm run dev`
+  aparece en el blog con la etiqueta «Borrador»), pero en la web publicada no sale en ningún
+  listado, no está en el sitemap y lleva `noindex` para que Google no lo indexe.
+- Para publicarlo, cambia `draft: true` por `draft: false` y pon la fecha del día en `pubDate`.
+- **Cuando publiques el primer artículo**, activa el blog en el menú: en
+  `src/config/navigation.ts`, pon `available: true` en la sección «Blog».
+
+Hay **50 ideas de artículos** con su búsqueda principal y prioridad en
+`docs/ideas-para-el-blog.md`. Los tres primeros borradores ya están escritos.
+
+### Imágenes para redes sociales
+
+Cada herramienta, tema de gramática y artículo tiene su propia imagen (la que aparece al compartir
+el enlace en WhatsApp, X o LinkedIn). Se dibujan solas al generar la web, con el título de la
+página, en la carpeta `/og/`. Las demás páginas usan `public/og-default.png`.
+
 ### Activar una sección nueva en el menú
 
 En `src/config/navigation.ts`, cambia `available: false` por `available: true` en la sección
@@ -200,6 +250,7 @@ Cada commit pasa automáticamente por GitHub Actions (`.github/workflows/ci.yml`
 - compila la web,
 - ejecuta los tests unitarios (Vitest),
 - busca enlaces rotos,
+- busca enlaces rotos también en los borradores del blog,
 - abre la web en Chrome de escritorio y móvil y comprueba SEO básico, accesibilidad
   (axe-core, WCAG 2.2 AA), el menú y la palabra del día (Playwright).
 
@@ -216,7 +267,7 @@ npm run build && npm test && npm run check:links && npm run test:e2e
 - [x] **Fase 1** · Estructura, diseño base, portada, páginas legales, tests y CI.
 - [x] **Fase 2** · Verbos irregulares (192) y false friends (82).
 - [x] **Fase 3** · Phrasal verbs (155), gramática (8 temas con ejercicios) y test de nivel (72 preguntas).
-- [ ] **Fase 4** · Blog, SEO completo y datos estructurados.
+- [x] **Fase 4** · Blog (3 borradores y 50 ideas), imágenes para redes automáticas, RSS y SEO completo.
 - [ ] **Fase 5** · Gamificación, «Mi progreso» y compartir resultados.
 - [ ] **Fase 6** · Anuncios, consentimiento (CMP de Google + Consent Mode v2) y analítica.
 - [ ] **Fase 7** · Cambridge, pronunciación y fichas imprimibles.
