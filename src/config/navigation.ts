@@ -19,7 +19,7 @@ export const SECTIONS: Section[] = [
     href: '/verbos-irregulares/',
     description: 'Más de 150 verbos con modo estudio, test, contrarreloj y repaso de fallos.',
     icon: '✎',
-    available: false,
+    available: true,
     inMainNav: true,
   },
   {
@@ -27,7 +27,7 @@ export const SECTIONS: Section[] = [
     href: '/false-friends/',
     description: '«Actually» no es «actualmente». Fichas y quiz para no volver a caer.',
     icon: '⚠',
-    available: false,
+    available: true,
     inMainNav: true,
   },
   {

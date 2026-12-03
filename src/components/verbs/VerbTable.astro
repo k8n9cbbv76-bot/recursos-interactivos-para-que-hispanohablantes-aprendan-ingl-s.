@@ -1,0 +1,183 @@
+---
+/** Tabla completa de verbos irregulares con buscador y filtros (funciona también sin JavaScript). */
+import SpeakButton from '../SpeakButton.astro';
+import verbsData from '../../data/irregular-verbs.json';
+import { LEVEL_GROUPS } from '../../lib/levels';
+import {
+  formatForms,
+  spokenForms,
+  verbPattern,
+  PATTERN_LABELS,
+  type IrregularVerb,
+} from '../../lib/verbs';
+
+const verbs = verbsData as IrregularVerb[];
+const searchText = (v: IrregularVerb) =>
+  [v.base, ...v.past, ...v.participle, v.es].join(' ').toLowerCase();
+---
+
+<div class="verb-table" data-verb-table>
+  <div class="filters" role="search" aria-label="Filtrar verbos">
+    <div class="control">
+      <label for="vl-search">Buscar</label>
+      <input id="vl-search" type="search" placeholder="Ej.: went, comprar…" autocomplete="off" />
+    </div>
+    <div class="control">
+      <label for="vl-level">Nivel</label>
+      <select id="vl-level">
+        {Object.entries(LEVEL_GROUPS).map(([value, g]) => (
+          <option value={value}>{g.label}</option>
+        ))}
+      </select>
+    </div>
+    <div class="control">
+      <label for="vl-pattern">Patrón</label>
+      <select id="vl-pattern">
+        <option value="">Todos los patrones</option>
+        {Object.entries(PATTERN_LABELS).map(([value, label]) => (
+          <option value={value}>{label}</option>
+        ))}
+      </select>
+    </div>
+  </div>
+  <p class="filter-count" aria-live="polite" data-count>
+    {verbs.length} verbos
+  </p>
+
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Lista de verbos irregulares">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Infinitive</th>
+          <th scope="col">Past simple</th>
+          <th scope="col">Past participle</th>
+          <th scope="col">Español</th>
+          <th scope="col">Nivel</th>
+        </tr>
+      </thead>
+      <tbody>
+        {verbs.map((v) => (
+          <tr
+            data-search={searchText(v)}
+            data-level={v.level}
+            data-pattern={verbPattern(v)}
+            id={`verbo-${v.base}`}
+          >
+            <th scope="row" lang="en">
+              <span class="base-cell">
+                {v.base}
+                <SpeakButton text={spokenForms(v)} label={`Escuchar ${spokenForms(v)}`} size="sm" />
+              </span>
+            </th>
+            <td lang="en">{formatForms(v.past)}</td>
+            <td lang="en">{formatForms(v.participle)}</td>
+            <td>
+              {v.es}
+              {v.note && <span class="note">{v.note}</span>}
+            </td>
+            <td>
+              <span class="level-tag">{v.level}</span>
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="empty" data-empty hidden>
+    No hay ningún verbo que coincida. Prueba con otra palabra o quita los filtros.
+  </p>
+</div>
+
+<script>
+  import { inLevelGroup, type LevelGroup } from '../../lib/levels';
+
+  const root = document.querySelector<HTMLElement>('[data-verb-table]');
+  if (root) {
+    const search = root.querySelector<HTMLInputElement>('#vl-search')!;
+    const level = root.querySelector<HTMLSelectElement>('#vl-level')!;
+    const pattern = root.querySelector<HTMLSelectElement>('#vl-pattern')!;
+    const rows = [...root.querySelectorAll<HTMLTableRowElement>('tbody tr')];
+    const count = root.querySelector<HTMLElement>('[data-count]')!;
+    const empty = root.querySelector<HTMLElement>('[data-empty]')!;
+
+    const apply = () => {
+      const q = search.value.trim().toLowerCase();
+      let visible = 0;
+      for (const row of rows) {
+        const show =
+          (!q || row.dataset.search!.includes(q)) &&
+          inLevelGroup(row.dataset.level!, level.value as LevelGroup) &&
+          (!pattern.value || row.dataset.pattern === pattern.value);
+        row.hidden = !show;
+        if (show) visible++;
+      }
+      count.textContent = `${visible} verbo${visible === 1 ? '' : 's'}`;
+      empty.hidden = visible > 0;
+    };
+    for (const el of [search, level, pattern]) el.addEventListener('input', apply);
+  }
+</script>
+
+<style>
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--step--1);
+  }
+  th,
+  td {
+    padding: var(--space-xs) var(--space-s);
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--rule);
+  }
+  thead th {
+    position: sticky;
+    top: 0;
+    background: var(--paper-2);
+    white-space: nowrap;
+  }
+  tbody th {
+    font-weight: 700;
+  }
+  tbody td[lang='en'],
+  tbody th[lang='en'] {
+    font-size: var(--step-0);
+  }
+  tbody tr:nth-child(even) {
+    background: color-mix(in srgb, var(--paper) 60%, transparent);
+  }
+  tbody tr:target {
+    background: color-mix(in srgb, var(--highlight) 45%, transparent);
+  }
+  .base-cell {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+  }
+  .note {
+    display: block;
+    color: var(--ink-muted);
+    font-size: 0.8rem;
+  }
+  .empty {
+    padding: var(--space-m);
+    text-align: center;
+    color: var(--ink-muted);
+  }
+  @media (max-width: 40rem) {
+    th:nth-child(5),
+    td:nth-child(5) {
+      display: none;
+    }
+    table {
+      min-width: 32rem;
+    }
+  }
+</style>

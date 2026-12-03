@@ -1,0 +1,341 @@
+---
+/**
+ * Quiz de false friends: 10 preguntas de opción múltiple que alternan
+ * «¿Qué significa…?» y «¿Cómo se dice…?». Siempre hay una opción trampa.
+ */
+import { LEVEL_GROUPS } from '../../lib/levels';
+---
+
+<section class="tool ff-quiz" id="quiz" aria-labelledby="ffq-title" data-ff-quiz>
+  <div data-view="setup">
+    <h2 id="ffq-title">Quiz: ¿caerás en la trampa?</h2>
+    <p>
+      10 preguntas rápidas. En cada una hay una opción trampa: la palabra que <em>parece</em>{' '}
+      correcta por su parecido con el español.
+    </p>
+    <div class="control-row">
+      <div class="control">
+        <label for="ffq-level">Nivel</label>
+        <select id="ffq-level">
+          {Object.entries(LEVEL_GROUPS).map(([value, g]) => (
+            <option value={value}>{g.label}</option>
+          ))}
+        </select>
+      </div>
+      <button type="button" class="btn" data-start>
+        Empezar el quiz
+      </button>
+    </div>
+    <p class="info-text" data-setup-info aria-live="polite"></p>
+    <dl class="stats compact">
+      <div class="stat">
+        <dt>Quizzes hechos</dt>
+        <dd data-stat="quizzes">0</dd>
+      </div>
+      <div class="stat">
+        <dt>Mejor resultado</dt>
+        <dd data-stat="best">–</dd>
+      </div>
+      <div class="stat">
+        <dt>Dominados</dt>
+        <dd data-stat="mastered">0</dd>
+      </div>
+    </dl>
+    <button type="button" class="link-btn" data-reset>
+      Borrar mi progreso
+    </button>
+  </div>
+
+  <div data-view="question" hidden>
+    <div class="topbar">
+      <span>
+        Pregunta <strong data-progress></strong>
+      </span>
+      <span>
+        Aciertos: <strong data-score>0</strong>
+      </span>
+      <button type="button" class="link-btn" data-quit>
+        Terminar
+      </button>
+    </div>
+    <div class="progress-bar" aria-hidden="true">
+      <span data-progress-bar></span>
+    </div>
+    <div class="question-card" data-card>
+      <p class="question-sub" data-prompt id="ffq-prompt"></p>
+      <p class="question-word">
+        <span data-word></span>
+      </p>
+      <div class="options" role="group" aria-labelledby="ffq-prompt" data-options></div>
+      <div class="feedback" data-feedback role="status" aria-live="polite"></div>
+    </div>
+    <div class="actions center">
+      <button type="button" class="btn" data-next hidden>
+        Siguiente
+      </button>
+    </div>
+  </div>
+
+  <div data-view="results" hidden>
+    <h2 data-results-title tabindex="-1"></h2>
+    <p data-results-summary></p>
+    <ul class="results-list" data-results-list></ul>
+    <div class="actions">
+      <button type="button" class="btn" data-again>
+        Otro quiz
+      </button>
+      <a class="btn btn--ghost" href="#fichas">
+        Repasar las fichas
+      </a>
+    </div>
+  </div>
+</section>
+
+<script>
+  import allData from '../../data/false-friends.json';
+  import { buildQuiz, type FalseFriend, type QuizQuestion } from '../../lib/false-friends';
+  import { inLevelGroup, type LevelGroup } from '../../lib/levels';
+  import { failedIds, review, summarize, type SrsMap } from '../../lib/srs';
+  import { createStore } from '../../lib/storage';
+  import { animate, emitAnswer } from '../../scripts/feedback';
+
+  const QUIZ_SIZE = 10;
+  const items = allData as FalseFriend[];
+  const allIds = items.map((i) => i.id);
+  const store = createStore('false-friends', () => ({
+    srs: {} as SrsMap,
+    quizzes: 0,
+    bestScore: -1,
+  }));
+  let data = store.load();
+
+  const root = document.querySelector<HTMLElement>('[data-ff-quiz]')!;
+  const $ = <T extends Element = HTMLElement>(sel: string) => root.querySelector<T>(sel)!;
+  const views = {
+    setup: $('[data-view="setup"]'),
+    question: $('[data-view="question"]'),
+    results: $('[data-view="results"]'),
+  };
+  const levelSelect = $<HTMLSelectElement>('#ffq-level');
+
+  let quiz: QuizQuestion[] = [];
+  let index = 0;
+  let results: { q: QuizQuestion; ok: boolean; chosen: string }[] = [];
+
+  function show(view: keyof typeof views) {
+    for (const [name, el] of Object.entries(views)) el.hidden = name !== view;
+  }
+
+  function levelItems(): FalseFriend[] {
+    return items.filter((i) => inLevelGroup(i.level, levelSelect.value as LevelGroup));
+  }
+
+  function renderSetup() {
+    const s = summarize(allIds, data.srs, Date.now());
+    $('[data-stat="quizzes"]').textContent = String(data.quizzes);
+    $('[data-stat="best"]').textContent =
+      data.bestScore < 0 ? '–' : `${data.bestScore} / ${QUIZ_SIZE}`;
+    $('[data-stat="mastered"]').textContent = `${s.mastered} / ${s.total}`;
+    const failed = failedIds(
+      levelItems().map((i) => i.id),
+      data.srs,
+    ).length;
+    $('[data-setup-info]').textContent =
+      failed > 0
+        ? `Incluirá primero ${failed === 1 ? 'el false friend' : `los ${Math.min(failed, QUIZ_SIZE)} false friends`} que fallaste la última vez.`
+        : `${levelItems().length} false friends en este nivel.`;
+  }
+
+  function start() {
+    const pool = levelItems();
+    const failed = failedIds(
+      pool.map((i) => i.id),
+      data.srs,
+    );
+    quiz = buildQuiz(pool, QUIZ_SIZE, Math.random, failed, items);
+    index = 0;
+    results = [];
+    $('[data-score]').textContent = '0';
+    show('question');
+    renderQuestion();
+  }
+
+  function renderQuestion() {
+    const q = quiz[index]!;
+    $('[data-progress]').textContent = `${index + 1} de ${quiz.length}`;
+    $('[data-progress-bar]').style.width = `${(index / quiz.length) * 100}%`;
+    $('[data-prompt]').textContent = q.prompt;
+    const word = $('[data-word]');
+    word.textContent = `«${q.word}»?`;
+    word.lang = q.wordLang;
+    const optionsBox = $('[data-options]');
+    optionsBox.replaceChildren(
+      ...q.options.map((text) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'option';
+        btn.textContent = text;
+        if (q.kind === 'translate') btn.lang = 'en';
+        btn.addEventListener('click', () => answer(text, btn));
+        return btn;
+      }),
+    );
+    const fb = $('[data-feedback]');
+    fb.textContent = '';
+    fb.className = 'feedback';
+    $('[data-next]').hidden = true;
+    optionsBox.querySelector<HTMLButtonElement>('button')?.focus();
+  }
+
+  function answer(chosen: string, btn: HTMLButtonElement) {
+    const q = quiz[index]!;
+    const ok = chosen === q.answer;
+    results.push({ q, ok, chosen });
+    data.srs[q.id] = review(data.srs[q.id], ok, Date.now());
+    store.save(data);
+    emitAnswer('false-friends', ok);
+
+    for (const b of $('[data-options]').querySelectorAll<HTMLButtonElement>('button')) {
+      b.disabled = true;
+      if (b.textContent === q.answer) b.classList.add('is-correct');
+    }
+    if (!ok) btn.classList.add('is-wrong');
+    btn.setAttribute('aria-pressed', 'true');
+    $('[data-score]').textContent = String(results.filter((r) => r.ok).length);
+
+    const it = q.item;
+    const fb = $('[data-feedback]');
+    fb.className = `feedback ${ok ? 'ok' : 'ko'}`;
+    const verdict = ok
+      ? '¡Correcto!'
+      : chosen === q.trap
+        ? '¡Has caído en la trampa!'
+        : 'No es correcto.';
+    const p = (text: string, lang?: string, cls?: string) => {
+      const el = document.createElement('p');
+      el.textContent = text;
+      if (lang) el.lang = lang;
+      if (cls) el.className = cls;
+      return el;
+    };
+    fb.replaceChildren(
+      p(verdict, undefined, 'verdict'),
+      p(
+        `«${it.en}» significa «${it.meaning}», no «${it.looksLike}». Para decir «${it.looksLike}» en inglés: ${it.toSay}.`,
+      ),
+      p(it.example, 'en', 'example'),
+      p(it.exampleEs, undefined, 'info-text'),
+    );
+    animate($('[data-card]'), ok ? 'correct' : 'wrong');
+
+    const nextBtn = $<HTMLButtonElement>('[data-next]');
+    nextBtn.hidden = false;
+    nextBtn.textContent = index + 1 >= quiz.length ? 'Ver resultados' : 'Siguiente';
+    nextBtn.focus();
+  }
+
+  function next() {
+    index++;
+    if (index >= quiz.length) finish();
+    else renderQuestion();
+  }
+
+  function finish() {
+    const score = results.filter((r) => r.ok).length;
+    data.quizzes++;
+    if (results.length === quiz.length && score > data.bestScore) data.bestScore = score;
+    store.save(data);
+    const total = results.length;
+    const title =
+      score === total && total > 0
+        ? '¡Perfecto! No has caído en ninguna trampa'
+        : score / Math.max(total, 1) >= 0.7
+          ? '¡Muy bien!'
+          : 'Las trampas son traicioneras… ¡sigue practicando!';
+    $('[data-results-title]').textContent = title;
+    $('[data-results-summary]').textContent = `${score} de ${total} correctas.`;
+    $('[data-results-list]').replaceChildren(
+      ...results.map(({ q, ok }) => {
+        const li = document.createElement('li');
+        li.className = ok ? 'ok' : 'ko';
+        const mark = Object.assign(document.createElement('span'), {
+          className: 'mark',
+          textContent: ok ? '✓' : '✗',
+        });
+        mark.setAttribute('aria-label', ok ? 'Acierto' : 'Fallo');
+        const en = Object.assign(document.createElement('strong'), {
+          lang: 'en',
+          textContent: q.item.en,
+        });
+        const meaning = document.createElement('span');
+        meaning.textContent = `= ${q.item.meaning} (no «${q.item.looksLike}»)`;
+        li.append(mark, en, meaning);
+        return li;
+      }),
+    );
+    show('results');
+    $('[data-results-title]').focus();
+    renderSetup();
+  }
+
+  $('[data-start]').addEventListener('click', start);
+  $('[data-again]').addEventListener('click', start);
+  $('[data-next]').addEventListener('click', next);
+  $('[data-quit]').addEventListener('click', () => (results.length ? finish() : show('setup')));
+  levelSelect.addEventListener('change', renderSetup);
+  $('[data-reset]').addEventListener('click', () => {
+    if (!window.confirm('¿Seguro que quieres borrar tu progreso con los false friends?')) return;
+    store.clear();
+    data = store.load();
+    renderSetup();
+  });
+
+  renderSetup();
+</script>
+
+<style>
+  .center {
+    justify-content: center;
+  }
+  .options {
+    display: grid;
+    gap: var(--space-s);
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    margin-top: var(--space-m);
+  }
+  .options :global(.option) {
+    min-height: 3rem;
+    padding: var(--space-s) var(--space-m);
+    border: 2px solid var(--rule);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+    transition:
+      border-color 0.15s ease,
+      transform 0.15s ease;
+  }
+  .options :global(.option:hover:not(:disabled)) {
+    border-color: var(--ink);
+    transform: translateY(-1px);
+  }
+  .options :global(.option:disabled) {
+    cursor: default;
+    color: var(--ink);
+  }
+  .feedback :global(.example) {
+    font-style: italic;
+  }
+  .stats.compact {
+    margin-top: var(--space-l);
+  }
+  .stats.compact dd {
+    font-size: var(--step-1);
+  }
+  [data-results-title]:focus {
+    outline: none;
+  }
+</style>

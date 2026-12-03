@@ -32,6 +32,8 @@ npm run preview  # la sirve en http://localhost:4321
 | Nombre de la web, dominio, mis datos legales | `src/config/site.ts`                |
 | Secciones del menú y de la portada           | `src/config/navigation.ts`          |
 | Palabras del día                             | `src/data/words-of-the-day.json`    |
+| Verbos irregulares                           | `src/data/irregular-verbs.json`     |
+| False friends                                | `src/data/false-friends.json`       |
 | Colores, tipografías y tamaños               | `src/styles/global.css`             |
 | Textos legales                               | `src/pages/aviso-legal.astro`, etc. |
 | Página «Sobre mí»                            | `src/pages/sobre-mi.astro`          |
@@ -56,8 +58,38 @@ Copia un bloque `{ ... }` de `src/data/words-of-the-day.json`, pégalo detrás d
 por una coma) y cambia los textos. El nivel debe ser `A1`, `A2`, `B1`, `B2`, `C1` o `C2`.
 Si te equivocas con el formato, los tests te avisarán.
 
-> En próximas fases se añadirán aquí las instrucciones para verbos, false friends, phrasal
-> verbs y artículos del blog.
+### Añadir verbos irregulares
+
+Archivo: `src/data/irregular-verbs.json`. Cada verbo ocupa una línea:
+
+```json
+{ "base": "begin", "past": ["began"], "participle": ["begun"], "es": "empezar", "level": "A2" },
+```
+
+- Si un verbo tiene dos formas válidas, ponlas las dos entre los corchetes:
+  `"past": ["learnt", "learned"]`.
+- Puedes añadir una aclaración opcional con `"note": "texto"`.
+- Mantén el **orden alfabético** y no repitas verbos (los tests lo comprueban).
+
+### Añadir false friends
+
+Archivo: `src/data/false-friends.json`. Cada ficha tiene estos campos:
+
+| Campo       | Qué poner                                          | Ejemplo                          |
+| ----------- | -------------------------------------------------- | -------------------------------- |
+| `id`        | La palabra inglesa en minúsculas y sin espacios    | `"actually"`                     |
+| `en`        | La palabra en inglés                               | `"actually"`                     |
+| `looksLike` | La palabra española a la que se parece (la trampa) | `"actualmente"`                  |
+| `meaning`   | Lo que significa de verdad                         | `"en realidad, de hecho"`        |
+| `toSay`     | Cómo se dice en inglés la palabra española         | `"currently, nowadays"`          |
+| `example`   | Frase de ejemplo en inglés                         | `"Actually, I've never been..."` |
+| `exampleEs` | Su traducción                                      | `"En realidad, nunca he..."`     |
+| `level`     | Nivel MCER                                         | `"A2"`                           |
+
+Después de editar cualquier JSON, ejecuta `npm test`: si falta una coma o un campo, te dirá
+exactamente dónde.
+
+> En próximas fases se añadirán aquí las instrucciones para phrasal verbs y artículos del blog.
 
 ### Activar una sección nueva en el menú
 
@@ -115,7 +147,7 @@ npm run build && npm test && npm run check:links && npm run test:e2e
 ## 5. Hoja de ruta
 
 - [x] **Fase 1** · Estructura, diseño base, portada, páginas legales, tests y CI.
-- [ ] **Fase 2** · Verbos irregulares y false friends.
+- [x] **Fase 2** · Verbos irregulares (192) y false friends (82).
 - [ ] **Fase 3** · Phrasal verbs, gramática y test de nivel.
 - [ ] **Fase 4** · Blog, SEO completo y datos estructurados.
 - [ ] **Fase 5** · Gamificación, «Mi progreso» y compartir resultados.

@@ -1,0 +1,1027 @@
+[
+  {
+    "base": "arise",
+    "past": ["arose"],
+    "participle": ["arisen"],
+    "es": "surgir, plantearse",
+    "level": "C1"
+  },
+  {
+    "base": "awake",
+    "past": ["awoke"],
+    "participle": ["awoken"],
+    "es": "despertar(se)",
+    "level": "B2"
+  },
+  {
+    "base": "be",
+    "past": ["was", "were"],
+    "participle": ["been"],
+    "es": "ser, estar",
+    "level": "A1",
+    "note": "«Was» con I/he/she/it; «were» con you/we/they."
+  },
+  {
+    "base": "bear",
+    "past": ["bore"],
+    "participle": ["borne", "born"],
+    "es": "soportar; dar a luz",
+    "level": "C1",
+    "note": "«Born» solo se usa para nacer: «I was born in 2001»."
+  },
+  {
+    "base": "beat",
+    "past": ["beat"],
+    "participle": ["beaten"],
+    "es": "vencer, golpear",
+    "level": "B1"
+  },
+  {
+    "base": "become",
+    "past": ["became"],
+    "participle": ["become"],
+    "es": "llegar a ser, convertirse en",
+    "level": "A2"
+  },
+  {
+    "base": "begin",
+    "past": ["began"],
+    "participle": ["begun"],
+    "es": "empezar, comenzar",
+    "level": "A2"
+  },
+  { "base": "bend", "past": ["bent"], "participle": ["bent"], "es": "doblar(se)", "level": "B1" },
+  { "base": "bet", "past": ["bet"], "participle": ["bet"], "es": "apostar", "level": "B1" },
+  { "base": "bid", "past": ["bid"], "participle": ["bid"], "es": "pujar, ofrecer", "level": "C1" },
+  {
+    "base": "bind",
+    "past": ["bound"],
+    "participle": ["bound"],
+    "es": "atar, unir; encuadernar",
+    "level": "C1"
+  },
+  { "base": "bite", "past": ["bit"], "participle": ["bitten"], "es": "morder", "level": "B1" },
+  { "base": "bleed", "past": ["bled"], "participle": ["bled"], "es": "sangrar", "level": "B2" },
+  { "base": "blow", "past": ["blew"], "participle": ["blown"], "es": "soplar", "level": "B1" },
+  { "base": "break", "past": ["broke"], "participle": ["broken"], "es": "romper", "level": "A2" },
+  {
+    "base": "breed",
+    "past": ["bred"],
+    "participle": ["bred"],
+    "es": "criar, reproducirse",
+    "level": "C1"
+  },
+  { "base": "bring", "past": ["brought"], "participle": ["brought"], "es": "traer", "level": "A2" },
+  {
+    "base": "broadcast",
+    "past": ["broadcast"],
+    "participle": ["broadcast"],
+    "es": "emitir, retransmitir",
+    "level": "B2"
+  },
+  { "base": "build", "past": ["built"], "participle": ["built"], "es": "construir", "level": "A2" },
+  {
+    "base": "burn",
+    "past": ["burnt", "burned"],
+    "participle": ["burnt", "burned"],
+    "es": "quemar(se)",
+    "level": "B1",
+    "note": "En inglés americano es más común «burned»."
+  },
+  {
+    "base": "burst",
+    "past": ["burst"],
+    "participle": ["burst"],
+    "es": "reventar, estallar",
+    "level": "B2"
+  },
+  { "base": "buy", "past": ["bought"], "participle": ["bought"], "es": "comprar", "level": "A1" },
+  {
+    "base": "cast",
+    "past": ["cast"],
+    "participle": ["cast"],
+    "es": "lanzar; dar un papel (en una película)",
+    "level": "C1"
+  },
+  {
+    "base": "catch",
+    "past": ["caught"],
+    "participle": ["caught"],
+    "es": "atrapar, coger",
+    "level": "A2"
+  },
+  {
+    "base": "choose",
+    "past": ["chose"],
+    "participle": ["chosen"],
+    "es": "elegir, escoger",
+    "level": "A2"
+  },
+  { "base": "cling", "past": ["clung"], "participle": ["clung"], "es": "aferrarse", "level": "C1" },
+  { "base": "come", "past": ["came"], "participle": ["come"], "es": "venir", "level": "A1" },
+  { "base": "cost", "past": ["cost"], "participle": ["cost"], "es": "costar", "level": "A2" },
+  {
+    "base": "creep",
+    "past": ["crept"],
+    "participle": ["crept"],
+    "es": "arrastrarse, moverse sigilosamente",
+    "level": "C1"
+  },
+  { "base": "cut", "past": ["cut"], "participle": ["cut"], "es": "cortar", "level": "A2" },
+  {
+    "base": "deal",
+    "past": ["dealt"],
+    "participle": ["dealt"],
+    "es": "tratar, ocuparse de; repartir",
+    "level": "B2",
+    "note": "Ojo a la pronunciación: «dealt» /delt/."
+  },
+  { "base": "dig", "past": ["dug"], "participle": ["dug"], "es": "cavar", "level": "B1" },
+  {
+    "base": "dive",
+    "past": ["dived", "dove"],
+    "participle": ["dived"],
+    "es": "bucear, zambullirse",
+    "level": "B1",
+    "note": "«Dove» es la forma habitual en inglés americano."
+  },
+  { "base": "do", "past": ["did"], "participle": ["done"], "es": "hacer", "level": "A1" },
+  {
+    "base": "draw",
+    "past": ["drew"],
+    "participle": ["drawn"],
+    "es": "dibujar; sacar",
+    "level": "A2"
+  },
+  {
+    "base": "dream",
+    "past": ["dreamt", "dreamed"],
+    "participle": ["dreamt", "dreamed"],
+    "es": "soñar",
+    "level": "A2"
+  },
+  { "base": "drink", "past": ["drank"], "participle": ["drunk"], "es": "beber", "level": "A1" },
+  { "base": "drive", "past": ["drove"], "participle": ["driven"], "es": "conducir", "level": "A2" },
+  {
+    "base": "dwell",
+    "past": ["dwelt", "dwelled"],
+    "participle": ["dwelt", "dwelled"],
+    "es": "morar; darle vueltas a algo",
+    "level": "C1"
+  },
+  { "base": "eat", "past": ["ate"], "participle": ["eaten"], "es": "comer", "level": "A1" },
+  { "base": "fall", "past": ["fell"], "participle": ["fallen"], "es": "caer(se)", "level": "A2" },
+  {
+    "base": "feed",
+    "past": ["fed"],
+    "participle": ["fed"],
+    "es": "alimentar, dar de comer",
+    "level": "B1"
+  },
+  { "base": "feel", "past": ["felt"], "participle": ["felt"], "es": "sentir(se)", "level": "A2" },
+  {
+    "base": "fight",
+    "past": ["fought"],
+    "participle": ["fought"],
+    "es": "luchar, pelear",
+    "level": "B1"
+  },
+  { "base": "find", "past": ["found"], "participle": ["found"], "es": "encontrar", "level": "A2" },
+  { "base": "flee", "past": ["fled"], "participle": ["fled"], "es": "huir", "level": "C1" },
+  {
+    "base": "fling",
+    "past": ["flung"],
+    "participle": ["flung"],
+    "es": "arrojar, lanzar",
+    "level": "C1"
+  },
+  { "base": "fly", "past": ["flew"], "participle": ["flown"], "es": "volar", "level": "A2" },
+  {
+    "base": "forbid",
+    "past": ["forbade"],
+    "participle": ["forbidden"],
+    "es": "prohibir",
+    "level": "B2"
+  },
+  {
+    "base": "forecast",
+    "past": ["forecast"],
+    "participle": ["forecast"],
+    "es": "pronosticar",
+    "level": "B2"
+  },
+  {
+    "base": "foresee",
+    "past": ["foresaw"],
+    "participle": ["foreseen"],
+    "es": "prever",
+    "level": "C1"
+  },
+  {
+    "base": "forget",
+    "past": ["forgot"],
+    "participle": ["forgotten"],
+    "es": "olvidar",
+    "level": "A2"
+  },
+  {
+    "base": "forgive",
+    "past": ["forgave"],
+    "participle": ["forgiven"],
+    "es": "perdonar",
+    "level": "B1"
+  },
+  {
+    "base": "forsake",
+    "past": ["forsook"],
+    "participle": ["forsaken"],
+    "es": "abandonar, renunciar a",
+    "level": "C1"
+  },
+  {
+    "base": "freeze",
+    "past": ["froze"],
+    "participle": ["frozen"],
+    "es": "congelar(se)",
+    "level": "B1"
+  },
+  {
+    "base": "get",
+    "past": ["got"],
+    "participle": ["got", "gotten"],
+    "es": "conseguir, obtener; llegar",
+    "level": "A1",
+    "note": "«Gotten» es la forma americana del participio."
+  },
+  { "base": "give", "past": ["gave"], "participle": ["given"], "es": "dar", "level": "A1" },
+  {
+    "base": "go",
+    "past": ["went"],
+    "participle": ["gone"],
+    "es": "ir",
+    "level": "A1",
+    "note": "«Been» también funciona como participio de «go» cuando ya has vuelto: «I've been to Paris»."
+  },
+  { "base": "grind", "past": ["ground"], "participle": ["ground"], "es": "moler", "level": "C1" },
+  {
+    "base": "grow",
+    "past": ["grew"],
+    "participle": ["grown"],
+    "es": "crecer; cultivar",
+    "level": "A2"
+  },
+  {
+    "base": "hang",
+    "past": ["hung"],
+    "participle": ["hung"],
+    "es": "colgar",
+    "level": "B1",
+    "note": "Cuando significa «ahorcar» es regular: hanged, hanged."
+  },
+  { "base": "have", "past": ["had"], "participle": ["had"], "es": "tener; haber", "level": "A1" },
+  { "base": "hear", "past": ["heard"], "participle": ["heard"], "es": "oír", "level": "A2" },
+  {
+    "base": "hide",
+    "past": ["hid"],
+    "participle": ["hidden"],
+    "es": "esconder(se)",
+    "level": "B1"
+  },
+  { "base": "hit", "past": ["hit"], "participle": ["hit"], "es": "golpear", "level": "A2" },
+  {
+    "base": "hold",
+    "past": ["held"],
+    "participle": ["held"],
+    "es": "sostener; celebrar (una reunión)",
+    "level": "B1"
+  },
+  {
+    "base": "hurt",
+    "past": ["hurt"],
+    "participle": ["hurt"],
+    "es": "herir, hacer daño; doler",
+    "level": "A2"
+  },
+  {
+    "base": "keep",
+    "past": ["kept"],
+    "participle": ["kept"],
+    "es": "guardar, mantener",
+    "level": "A2"
+  },
+  {
+    "base": "kneel",
+    "past": ["knelt", "kneeled"],
+    "participle": ["knelt", "kneeled"],
+    "es": "arrodillarse",
+    "level": "C1"
+  },
+  {
+    "base": "knit",
+    "past": ["knitted", "knit"],
+    "participle": ["knitted", "knit"],
+    "es": "tejer (con agujas)",
+    "level": "B2"
+  },
+  {
+    "base": "know",
+    "past": ["knew"],
+    "participle": ["known"],
+    "es": "saber, conocer",
+    "level": "A1"
+  },
+  {
+    "base": "lay",
+    "past": ["laid"],
+    "participle": ["laid"],
+    "es": "poner, colocar; poner (huevos)",
+    "level": "B2",
+    "note": "No lo confundas con «lie» (tumbarse), cuyo pasado es precisamente «lay»."
+  },
+  {
+    "base": "lead",
+    "past": ["led"],
+    "participle": ["led"],
+    "es": "guiar, dirigir, liderar",
+    "level": "B1"
+  },
+  {
+    "base": "lean",
+    "past": ["leant", "leaned"],
+    "participle": ["leant", "leaned"],
+    "es": "inclinarse, apoyarse",
+    "level": "B2"
+  },
+  {
+    "base": "leap",
+    "past": ["leapt", "leaped"],
+    "participle": ["leapt", "leaped"],
+    "es": "saltar",
+    "level": "C1"
+  },
+  {
+    "base": "learn",
+    "past": ["learnt", "learned"],
+    "participle": ["learnt", "learned"],
+    "es": "aprender",
+    "level": "A1",
+    "note": "En inglés americano es más común «learned»."
+  },
+  {
+    "base": "leave",
+    "past": ["left"],
+    "participle": ["left"],
+    "es": "dejar; irse, salir",
+    "level": "A2"
+  },
+  { "base": "lend", "past": ["lent"], "participle": ["lent"], "es": "prestar", "level": "B1" },
+  { "base": "let", "past": ["let"], "participle": ["let"], "es": "dejar, permitir", "level": "B1" },
+  {
+    "base": "lie",
+    "past": ["lay"],
+    "participle": ["lain"],
+    "es": "tumbarse, estar tumbado",
+    "level": "B2",
+    "note": "«Lie» con el significado de «mentir» es regular: lied, lied."
+  },
+  {
+    "base": "light",
+    "past": ["lit", "lighted"],
+    "participle": ["lit", "lighted"],
+    "es": "encender, iluminar",
+    "level": "B1"
+  },
+  { "base": "lose", "past": ["lost"], "participle": ["lost"], "es": "perder", "level": "A2" },
+  {
+    "base": "make",
+    "past": ["made"],
+    "participle": ["made"],
+    "es": "hacer, fabricar",
+    "level": "A1"
+  },
+  {
+    "base": "mean",
+    "past": ["meant"],
+    "participle": ["meant"],
+    "es": "significar, querer decir",
+    "level": "A2",
+    "note": "Ojo a la pronunciación: «meant» /ment/."
+  },
+  {
+    "base": "meet",
+    "past": ["met"],
+    "participle": ["met"],
+    "es": "conocer (a alguien); quedar con",
+    "level": "A2"
+  },
+  {
+    "base": "mishear",
+    "past": ["misheard"],
+    "participle": ["misheard"],
+    "es": "oír mal",
+    "level": "B2"
+  },
+  {
+    "base": "mislay",
+    "past": ["mislaid"],
+    "participle": ["mislaid"],
+    "es": "extraviar",
+    "level": "C1"
+  },
+  {
+    "base": "mislead",
+    "past": ["misled"],
+    "participle": ["misled"],
+    "es": "engañar, inducir a error",
+    "level": "C1"
+  },
+  {
+    "base": "misspell",
+    "past": ["misspelt", "misspelled"],
+    "participle": ["misspelt", "misspelled"],
+    "es": "escribir mal (una palabra)",
+    "level": "B2"
+  },
+  {
+    "base": "mistake",
+    "past": ["mistook"],
+    "participle": ["mistaken"],
+    "es": "confundir",
+    "level": "B2"
+  },
+  {
+    "base": "misunderstand",
+    "past": ["misunderstood"],
+    "participle": ["misunderstood"],
+    "es": "entender mal",
+    "level": "B1"
+  },
+  {
+    "base": "mow",
+    "past": ["mowed"],
+    "participle": ["mown", "mowed"],
+    "es": "cortar (el césped)",
+    "level": "B2"
+  },
+  {
+    "base": "overcome",
+    "past": ["overcame"],
+    "participle": ["overcome"],
+    "es": "superar",
+    "level": "B2"
+  },
+  {
+    "base": "overdo",
+    "past": ["overdid"],
+    "participle": ["overdone"],
+    "es": "exagerar, pasarse",
+    "level": "B2"
+  },
+  {
+    "base": "overeat",
+    "past": ["overate"],
+    "participle": ["overeaten"],
+    "es": "comer en exceso",
+    "level": "B2"
+  },
+  {
+    "base": "overhear",
+    "past": ["overheard"],
+    "participle": ["overheard"],
+    "es": "oír por casualidad",
+    "level": "B2"
+  },
+  {
+    "base": "oversee",
+    "past": ["oversaw"],
+    "participle": ["overseen"],
+    "es": "supervisar",
+    "level": "C1"
+  },
+  {
+    "base": "oversleep",
+    "past": ["overslept"],
+    "participle": ["overslept"],
+    "es": "quedarse dormido",
+    "level": "B1"
+  },
+  {
+    "base": "overtake",
+    "past": ["overtook"],
+    "participle": ["overtaken"],
+    "es": "adelantar (un vehículo)",
+    "level": "B2"
+  },
+  {
+    "base": "overthrow",
+    "past": ["overthrew"],
+    "participle": ["overthrown"],
+    "es": "derrocar",
+    "level": "C1"
+  },
+  { "base": "pay", "past": ["paid"], "participle": ["paid"], "es": "pagar", "level": "A2" },
+  {
+    "base": "plead",
+    "past": ["pleaded", "pled"],
+    "participle": ["pleaded", "pled"],
+    "es": "suplicar; declararse (culpable o inocente)",
+    "level": "C1"
+  },
+  {
+    "base": "prove",
+    "past": ["proved"],
+    "participle": ["proven", "proved"],
+    "es": "probar, demostrar",
+    "level": "B2"
+  },
+  { "base": "put", "past": ["put"], "participle": ["put"], "es": "poner", "level": "A2" },
+  {
+    "base": "quit",
+    "past": ["quit"],
+    "participle": ["quit"],
+    "es": "dejar (un trabajo, un hábito)",
+    "level": "B1"
+  },
+  {
+    "base": "read",
+    "past": ["read"],
+    "participle": ["read"],
+    "es": "leer",
+    "level": "A1",
+    "note": "Se escribe igual, pero en pasado se pronuncia /red/."
+  },
+  {
+    "base": "rebuild",
+    "past": ["rebuilt"],
+    "participle": ["rebuilt"],
+    "es": "reconstruir",
+    "level": "B1"
+  },
+  { "base": "redo", "past": ["redid"], "participle": ["redone"], "es": "rehacer", "level": "B1" },
+  {
+    "base": "repay",
+    "past": ["repaid"],
+    "participle": ["repaid"],
+    "es": "devolver (dinero)",
+    "level": "B2"
+  },
+  {
+    "base": "rewind",
+    "past": ["rewound"],
+    "participle": ["rewound"],
+    "es": "rebobinar",
+    "level": "B2"
+  },
+  {
+    "base": "rewrite",
+    "past": ["rewrote"],
+    "participle": ["rewritten"],
+    "es": "reescribir",
+    "level": "B1"
+  },
+  {
+    "base": "rid",
+    "past": ["rid"],
+    "participle": ["rid"],
+    "es": "librar (de)",
+    "level": "B2",
+    "note": "Se usa casi siempre en «get rid of» (deshacerse de)."
+  },
+  {
+    "base": "ride",
+    "past": ["rode"],
+    "participle": ["ridden"],
+    "es": "montar (a caballo, en bici)",
+    "level": "A2"
+  },
+  {
+    "base": "ring",
+    "past": ["rang"],
+    "participle": ["rung"],
+    "es": "sonar; llamar por teléfono",
+    "level": "A2"
+  },
+  {
+    "base": "rise",
+    "past": ["rose"],
+    "participle": ["risen"],
+    "es": "subir, elevarse",
+    "level": "B1"
+  },
+  { "base": "run", "past": ["ran"], "participle": ["run"], "es": "correr", "level": "A1" },
+  {
+    "base": "saw",
+    "past": ["sawed"],
+    "participle": ["sawn", "sawed"],
+    "es": "serrar",
+    "level": "C1"
+  },
+  {
+    "base": "say",
+    "past": ["said"],
+    "participle": ["said"],
+    "es": "decir",
+    "level": "A1",
+    "note": "Ojo a la pronunciación: «said» /sed/."
+  },
+  { "base": "see", "past": ["saw"], "participle": ["seen"], "es": "ver", "level": "A1" },
+  { "base": "seek", "past": ["sought"], "participle": ["sought"], "es": "buscar", "level": "C1" },
+  { "base": "sell", "past": ["sold"], "participle": ["sold"], "es": "vender", "level": "A2" },
+  { "base": "send", "past": ["sent"], "participle": ["sent"], "es": "enviar", "level": "A2" },
+  {
+    "base": "set",
+    "past": ["set"],
+    "participle": ["set"],
+    "es": "poner, fijar, establecer",
+    "level": "B1"
+  },
+  {
+    "base": "sew",
+    "past": ["sewed"],
+    "participle": ["sewn", "sewed"],
+    "es": "coser",
+    "level": "B2"
+  },
+  {
+    "base": "shake",
+    "past": ["shook"],
+    "participle": ["shaken"],
+    "es": "agitar, sacudir",
+    "level": "B1"
+  },
+  {
+    "base": "shear",
+    "past": ["sheared"],
+    "participle": ["shorn", "sheared"],
+    "es": "esquilar",
+    "level": "C1"
+  },
+  {
+    "base": "shed",
+    "past": ["shed"],
+    "participle": ["shed"],
+    "es": "desprenderse de; derramar (lágrimas)",
+    "level": "C1"
+  },
+  { "base": "shine", "past": ["shone"], "participle": ["shone"], "es": "brillar", "level": "B1" },
+  { "base": "shoot", "past": ["shot"], "participle": ["shot"], "es": "disparar", "level": "B1" },
+  {
+    "base": "show",
+    "past": ["showed"],
+    "participle": ["shown", "showed"],
+    "es": "mostrar, enseñar",
+    "level": "A2"
+  },
+  {
+    "base": "shrink",
+    "past": ["shrank"],
+    "participle": ["shrunk"],
+    "es": "encoger(se)",
+    "level": "B2"
+  },
+  { "base": "shut", "past": ["shut"], "participle": ["shut"], "es": "cerrar", "level": "B1" },
+  { "base": "sing", "past": ["sang"], "participle": ["sung"], "es": "cantar", "level": "A1" },
+  { "base": "sink", "past": ["sank"], "participle": ["sunk"], "es": "hundir(se)", "level": "B2" },
+  { "base": "sit", "past": ["sat"], "participle": ["sat"], "es": "sentarse", "level": "A2" },
+  {
+    "base": "slay",
+    "past": ["slew"],
+    "participle": ["slain"],
+    "es": "matar, asesinar (literario)",
+    "level": "C1"
+  },
+  { "base": "sleep", "past": ["slept"], "participle": ["slept"], "es": "dormir", "level": "A1" },
+  {
+    "base": "slide",
+    "past": ["slid"],
+    "participle": ["slid"],
+    "es": "deslizar(se)",
+    "level": "B2"
+  },
+  {
+    "base": "slit",
+    "past": ["slit"],
+    "participle": ["slit"],
+    "es": "rajar, cortar",
+    "level": "C1"
+  },
+  {
+    "base": "smell",
+    "past": ["smelt", "smelled"],
+    "participle": ["smelt", "smelled"],
+    "es": "oler",
+    "level": "B1"
+  },
+  {
+    "base": "sneak",
+    "past": ["sneaked", "snuck"],
+    "participle": ["sneaked", "snuck"],
+    "es": "colarse, moverse a hurtadillas",
+    "level": "B2"
+  },
+  {
+    "base": "sow",
+    "past": ["sowed"],
+    "participle": ["sown", "sowed"],
+    "es": "sembrar",
+    "level": "C1"
+  },
+  { "base": "speak", "past": ["spoke"], "participle": ["spoken"], "es": "hablar", "level": "A1" },
+  {
+    "base": "speed",
+    "past": ["sped", "speeded"],
+    "participle": ["sped", "speeded"],
+    "es": "ir a toda velocidad",
+    "level": "B2"
+  },
+  {
+    "base": "spell",
+    "past": ["spelt", "spelled"],
+    "participle": ["spelt", "spelled"],
+    "es": "deletrear",
+    "level": "A2"
+  },
+  {
+    "base": "spend",
+    "past": ["spent"],
+    "participle": ["spent"],
+    "es": "gastar; pasar (tiempo)",
+    "level": "A2"
+  },
+  {
+    "base": "spill",
+    "past": ["spilt", "spilled"],
+    "participle": ["spilt", "spilled"],
+    "es": "derramar",
+    "level": "B2"
+  },
+  {
+    "base": "spin",
+    "past": ["spun"],
+    "participle": ["spun"],
+    "es": "girar, dar vueltas",
+    "level": "B2"
+  },
+  {
+    "base": "spit",
+    "past": ["spat", "spit"],
+    "participle": ["spat", "spit"],
+    "es": "escupir",
+    "level": "B2"
+  },
+  {
+    "base": "split",
+    "past": ["split"],
+    "participle": ["split"],
+    "es": "dividir, partir",
+    "level": "B2"
+  },
+  {
+    "base": "spoil",
+    "past": ["spoilt", "spoiled"],
+    "participle": ["spoilt", "spoiled"],
+    "es": "estropear; mimar",
+    "level": "B2"
+  },
+  {
+    "base": "spread",
+    "past": ["spread"],
+    "participle": ["spread"],
+    "es": "extender, untar; propagar",
+    "level": "B2"
+  },
+  {
+    "base": "spring",
+    "past": ["sprang"],
+    "participle": ["sprung"],
+    "es": "saltar, brotar",
+    "level": "C1"
+  },
+  {
+    "base": "stand",
+    "past": ["stood"],
+    "participle": ["stood"],
+    "es": "estar de pie; soportar",
+    "level": "A2"
+  },
+  { "base": "steal", "past": ["stole"], "participle": ["stolen"], "es": "robar", "level": "B1" },
+  {
+    "base": "stick",
+    "past": ["stuck"],
+    "participle": ["stuck"],
+    "es": "pegar; quedarse atascado",
+    "level": "B1"
+  },
+  {
+    "base": "sting",
+    "past": ["stung"],
+    "participle": ["stung"],
+    "es": "picar (un insecto)",
+    "level": "B2"
+  },
+  { "base": "stink", "past": ["stank"], "participle": ["stunk"], "es": "apestar", "level": "B2" },
+  {
+    "base": "stride",
+    "past": ["strode"],
+    "participle": ["stridden"],
+    "es": "caminar a zancadas",
+    "level": "C1"
+  },
+  {
+    "base": "strike",
+    "past": ["struck"],
+    "participle": ["struck"],
+    "es": "golpear; hacer huelga",
+    "level": "C1"
+  },
+  {
+    "base": "string",
+    "past": ["strung"],
+    "participle": ["strung"],
+    "es": "ensartar, enhebrar",
+    "level": "C1"
+  },
+  {
+    "base": "strive",
+    "past": ["strove"],
+    "participle": ["striven"],
+    "es": "esforzarse",
+    "level": "C1"
+  },
+  {
+    "base": "swear",
+    "past": ["swore"],
+    "participle": ["sworn"],
+    "es": "jurar; decir palabrotas",
+    "level": "B2"
+  },
+  { "base": "sweep", "past": ["swept"], "participle": ["swept"], "es": "barrer", "level": "B1" },
+  {
+    "base": "swell",
+    "past": ["swelled"],
+    "participle": ["swollen"],
+    "es": "hincharse",
+    "level": "B2"
+  },
+  { "base": "swim", "past": ["swam"], "participle": ["swum"], "es": "nadar", "level": "A1" },
+  {
+    "base": "swing",
+    "past": ["swung"],
+    "participle": ["swung"],
+    "es": "balancear(se), columpiar(se)",
+    "level": "B2"
+  },
+  {
+    "base": "take",
+    "past": ["took"],
+    "participle": ["taken"],
+    "es": "tomar, coger; llevar",
+    "level": "A1"
+  },
+  { "base": "teach", "past": ["taught"], "participle": ["taught"], "es": "enseñar", "level": "A2" },
+  {
+    "base": "tear",
+    "past": ["tore"],
+    "participle": ["torn"],
+    "es": "rasgar, romper",
+    "level": "B2"
+  },
+  {
+    "base": "tell",
+    "past": ["told"],
+    "participle": ["told"],
+    "es": "contar, decir",
+    "level": "A1"
+  },
+  {
+    "base": "think",
+    "past": ["thought"],
+    "participle": ["thought"],
+    "es": "pensar",
+    "level": "A1"
+  },
+  {
+    "base": "throw",
+    "past": ["threw"],
+    "participle": ["thrown"],
+    "es": "lanzar, tirar",
+    "level": "A2"
+  },
+  {
+    "base": "thrust",
+    "past": ["thrust"],
+    "participle": ["thrust"],
+    "es": "empujar con fuerza",
+    "level": "C1"
+  },
+  { "base": "tread", "past": ["trod"], "participle": ["trodden"], "es": "pisar", "level": "C1" },
+  {
+    "base": "undergo",
+    "past": ["underwent"],
+    "participle": ["undergone"],
+    "es": "someterse a, experimentar",
+    "level": "C1"
+  },
+  {
+    "base": "understand",
+    "past": ["understood"],
+    "participle": ["understood"],
+    "es": "entender",
+    "level": "A1"
+  },
+  {
+    "base": "undertake",
+    "past": ["undertook"],
+    "participle": ["undertaken"],
+    "es": "emprender",
+    "level": "C1"
+  },
+  {
+    "base": "unwind",
+    "past": ["unwound"],
+    "participle": ["unwound"],
+    "es": "relajarse; desenrollar",
+    "level": "B2"
+  },
+  {
+    "base": "uphold",
+    "past": ["upheld"],
+    "participle": ["upheld"],
+    "es": "defender, mantener",
+    "level": "C1"
+  },
+  {
+    "base": "upset",
+    "past": ["upset"],
+    "participle": ["upset"],
+    "es": "disgustar, molestar",
+    "level": "B2"
+  },
+  {
+    "base": "wake",
+    "past": ["woke"],
+    "participle": ["woken"],
+    "es": "despertar(se)",
+    "level": "A2"
+  },
+  {
+    "base": "wear",
+    "past": ["wore"],
+    "participle": ["worn"],
+    "es": "llevar puesto",
+    "level": "A2"
+  },
+  {
+    "base": "weave",
+    "past": ["wove"],
+    "participle": ["woven"],
+    "es": "tejer (en telar)",
+    "level": "C1"
+  },
+  { "base": "weep", "past": ["wept"], "participle": ["wept"], "es": "llorar", "level": "C1" },
+  {
+    "base": "win",
+    "past": ["won"],
+    "participle": ["won"],
+    "es": "ganar",
+    "level": "A2",
+    "note": "Ojo a la pronunciación: «won» suena igual que «one» /wʌn/."
+  },
+  {
+    "base": "wind",
+    "past": ["wound"],
+    "participle": ["wound"],
+    "es": "enrollar; dar cuerda",
+    "level": "C1",
+    "note": "Se pronuncia /waɪnd/, distinto del sustantivo «wind» (viento)."
+  },
+  {
+    "base": "withdraw",
+    "past": ["withdrew"],
+    "participle": ["withdrawn"],
+    "es": "retirar; sacar (dinero)",
+    "level": "B2"
+  },
+  {
+    "base": "withhold",
+    "past": ["withheld"],
+    "participle": ["withheld"],
+    "es": "retener, ocultar",
+    "level": "C1"
+  },
+  {
+    "base": "withstand",
+    "past": ["withstood"],
+    "participle": ["withstood"],
+    "es": "resistir, soportar",
+    "level": "C1"
+  },
+  {
+    "base": "wring",
+    "past": ["wrung"],
+    "participle": ["wrung"],
+    "es": "escurrir, retorcer",
+    "level": "C1"
+  },
+  { "base": "write", "past": ["wrote"], "participle": ["written"], "es": "escribir", "level": "A1" }
+]

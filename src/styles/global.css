@@ -227,16 +227,24 @@ svg {
 
 /* Subrayado de rotulador amarillo */
 .marker {
+  --marker-color: color-mix(in srgb, var(--highlight) 75%, transparent);
   background: linear-gradient(
     to bottom,
     transparent 58%,
-    color-mix(in srgb, var(--highlight) 75%, transparent) 58%,
-    color-mix(in srgb, var(--highlight) 75%, transparent) 92%,
+    var(--marker-color) 58%,
+    var(--marker-color) 92%,
     transparent 92%
   );
   padding-inline: 0.1em;
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
+}
+
+/* En modo oscuro el texto es claro: el subrayado se atenúa para mantener el contraste. */
+@media (prefers-color-scheme: dark) {
+  .marker {
+    --marker-color: color-mix(in srgb, var(--highlight) 28%, transparent);
+  }
 }
 
 /* Botones */

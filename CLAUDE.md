@@ -34,7 +34,9 @@ Antes de hacer commit: `npm run format && npm run build && npm test && npm run c
   programar. Cada archivo debe tener un test que valide su forma.
 - `src/content/` · artículos y temas de gramática en Markdown/MDX (content collections).
 - `src/lib/` · lógica pura en TypeScript, sin acceso al DOM, **siempre con tests unitarios**.
-- `src/components/`, `src/layouts/` · componentes `.astro`. JavaScript de cliente solo en
+- `src/components/`, `src/layouts/` · componentes `.astro`. Las herramientas usan `ToolLayout`
+  (herramienta + texto explicativo + FAQ + enlaces relacionados) y los estilos comunes de
+  `src/styles/tools.css`. JavaScript de cliente solo en
   `<script>` dentro de componentes interactivos (sin frameworks de UI).
 - `src/pages/` · una ruta por archivo. URLs en español, minúsculas, sin acentos y con barra
   final (`/gramatica/estilo-indirecto/`).
@@ -79,3 +81,12 @@ Antes de hacer commit: `npm run format && npm run build && npm test && npm run c
 - Objetivo Lighthouse ≥ 95 en todas las categorías, móvil y escritorio.
 - Fuentes autoalojadas vía `@fontsource` (solo subconjunto latino). Imágenes con `astro:assets`
   (AVIF/WebP).
+
+## Herramientas interactivas
+
+- La lógica vive en `src/lib/` (corrección de respuestas `answers.ts`, repetición espaciada
+  `srs.ts`, guardado `storage.ts`) y se reutiliza en todas las herramientas.
+- Cada respuesta emite el evento `ic:answer` (`src/scripts/feedback.ts`) para la gamificación.
+- Microanimaciones con `animate()`; las clases `.anim-correct` y `.anim-wrong` están en `tools.css`.
+- Botones de audio: componente `SpeakButton` (Web Speech API, se ocultan si no hay soporte).
+- Las tablas y fichas se generan en el HTML (buenas para SEO) y el JavaScript solo filtra.

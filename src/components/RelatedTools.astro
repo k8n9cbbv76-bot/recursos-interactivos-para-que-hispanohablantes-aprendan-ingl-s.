@@ -1,0 +1,79 @@
+---
+/** Enlazado interno: muestra las otras herramientas disponibles. */
+import { SECTIONS } from '../config/navigation';
+interface Props {
+  current: string;
+  title?: string;
+}
+const { current, title = 'Sigue practicando' } = Astro.props;
+const related = SECTIONS.filter((s) => s.available && s.href !== current);
+---
+
+{related.length > 0 && (
+  <nav class="related" aria-labelledby="related-title">
+    <h2 id="related-title">{title}</h2>
+    <ul>
+      {related.map((s) => (
+        <li>
+          <a href={s.href}>
+            <span class="icon" aria-hidden="true">
+              {s.icon}
+            </span>
+            <span>
+              <strong>{s.title}</strong>
+              <span class="desc">{s.description}</span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+)}
+
+<style>
+  .related {
+    margin-block: var(--space-xl);
+  }
+  .related h2 {
+    font-size: var(--step-2);
+  }
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: var(--space-s);
+    grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  }
+  a {
+    display: flex;
+    gap: var(--space-s);
+    align-items: flex-start;
+    padding: var(--space-m);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--ink);
+    text-decoration: none;
+    height: 100%;
+  }
+  a:hover {
+    box-shadow: 4px 4px 0 var(--highlight);
+  }
+  .icon {
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    background: var(--highlight);
+    color: #1e2a4a;
+    font-weight: 700;
+  }
+  .desc {
+    display: block;
+    font-size: var(--step--1);
+    color: var(--ink-muted);
+  }
+</style>

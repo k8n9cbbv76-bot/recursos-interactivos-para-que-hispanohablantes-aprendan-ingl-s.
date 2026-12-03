@@ -1,0 +1,175 @@
+---
+/** Fichas de todos los false friends, con buscador y filtro de nivel. */
+import SpeakButton from '../SpeakButton.astro';
+import data from '../../data/false-friends.json';
+import { LEVEL_GROUPS } from '../../lib/levels';
+import type { FalseFriend } from '../../lib/false-friends';
+
+const items = [...(data as FalseFriend[])].sort((a, b) => a.en.localeCompare(b.en));
+const searchText = (f: FalseFriend) =>
+  [f.en, f.looksLike, f.meaning, f.toSay].join(' ').toLowerCase();
+---
+
+<section class="ff-cards" id="fichas" aria-labelledby="ffc-title" data-ff-cards>
+  <h2 id="ffc-title">Fichas: {items.length} false friends explicados</h2>
+  <div class="filters" role="search" aria-label="Filtrar false friends">
+    <div class="control">
+      <label for="ffc-search">Buscar en inglés o en español</label>
+      <input
+        id="ffc-search"
+        type="search"
+        placeholder="Ej.: carpet, embarazada…"
+        autocomplete="off"
+      />
+    </div>
+    <div class="control">
+      <label for="ffc-level">Nivel</label>
+      <select id="ffc-level">
+        {Object.entries(LEVEL_GROUPS).map(([value, g]) => (
+          <option value={value}>{g.label}</option>
+        ))}
+      </select>
+    </div>
+  </div>
+  <p class="filter-count" aria-live="polite" data-count>
+    {items.length} fichas
+  </p>
+
+  <ul class="cards">
+    {items.map((f) => (
+      <li class="card" id={`ff-${f.id}`} data-search={searchText(f)} data-level={f.level}>
+        <div class="card-head">
+          <h3 lang="en">{f.en}</h3>
+          <SpeakButton text={f.en} size="sm" />
+          <span class="level-tag">{f.level}</span>
+        </div>
+        <p class="trap">
+          <span class="label">No significa</span> <s>{f.looksLike}</s>
+        </p>
+        <p class="meaning">
+          <span class="label">Significa</span> <strong>{f.meaning}</strong>
+        </p>
+        <p class="to-say">
+          <span class="label">«{f.looksLike}» se dice</span> <span lang="en">{f.toSay}</span>
+        </p>
+        <blockquote>
+          <p lang="en">{f.example}</p>
+          <p class="es">{f.exampleEs}</p>
+        </blockquote>
+      </li>
+    ))}
+  </ul>
+  <p class="empty" data-empty hidden>
+    No hay ninguna ficha que coincida con tu búsqueda.
+  </p>
+</section>
+
+<script>
+  import { inLevelGroup, type LevelGroup } from '../../lib/levels';
+
+  const root = document.querySelector<HTMLElement>('[data-ff-cards]');
+  if (root) {
+    const search = root.querySelector<HTMLInputElement>('#ffc-search')!;
+    const level = root.querySelector<HTMLSelectElement>('#ffc-level')!;
+    const cards = [...root.querySelectorAll<HTMLElement>('.card')];
+    const count = root.querySelector<HTMLElement>('[data-count]')!;
+    const empty = root.querySelector<HTMLElement>('[data-empty]')!;
+    const normalize = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+    const apply = () => {
+      const q = normalize(search.value.trim());
+      let visible = 0;
+      for (const card of cards) {
+        const show =
+          (!q || normalize(card.dataset.search!).includes(q)) &&
+          inLevelGroup(card.dataset.level!, level.value as LevelGroup);
+        card.hidden = !show;
+        if (show) visible++;
+      }
+      count.textContent = `${visible} ficha${visible === 1 ? '' : 's'}`;
+      empty.hidden = visible > 0;
+    };
+    search.addEventListener('input', apply);
+    level.addEventListener('input', apply);
+  }
+</script>
+
+<style>
+  .ff-cards {
+    margin-bottom: var(--space-xl);
+  }
+  .ff-cards h2 {
+    font-size: var(--step-2);
+  }
+  .cards {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: var(--space-m);
+    grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+  }
+  .card {
+    padding: var(--space-m) var(--space-l);
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    font-size: var(--step--1);
+  }
+  .card[hidden] {
+    display: none;
+  }
+  .card:target {
+    box-shadow: 0 0 0 3px var(--highlight);
+  }
+  .card-head {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    margin-bottom: var(--space-xs);
+  }
+  .card-head h3 {
+    font-size: var(--step-2);
+    margin: 0;
+    margin-right: auto;
+  }
+  .card p {
+    margin-bottom: var(--space-2xs);
+  }
+  .label {
+    display: inline-block;
+    min-width: 6.5rem;
+    color: var(--ink-muted);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .to-say .label {
+    min-width: 0;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+  .trap s {
+    color: var(--error);
+    text-decoration-thickness: 2px;
+  }
+  .meaning strong {
+    color: var(--correct);
+    font-size: var(--step-0);
+  }
+  blockquote {
+    margin: var(--space-s) 0 0;
+    padding-left: var(--space-s);
+    border-left: 3px solid var(--highlight);
+  }
+  blockquote p {
+    font-style: italic;
+  }
+  .es {
+    color: var(--ink-muted);
+  }
+  .empty {
+    text-align: center;
+    color: var(--ink-muted);
+  }
+</style>

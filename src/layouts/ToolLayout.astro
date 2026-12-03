@@ -1,0 +1,95 @@
+---
+/**
+ * Plantilla de las páginas de herramientas:
+ *  1) migas de pan, título y entradilla
+ *  2) la herramienta interactiva (contenido por defecto)
+ *  3) texto explicativo (slot «content»)
+ *  4) preguntas frecuentes y herramientas relacionadas
+ */
+import BaseLayout from './BaseLayout.astro';
+import Breadcrumbs, { type Crumb } from '../components/Breadcrumbs.astro';
+import FAQ, { type FaqItem } from '../components/FAQ.astro';
+import RelatedTools from '../components/RelatedTools.astro';
+import JsonLd from '../components/JsonLd.astro';
+import type { SEOProps } from '../components/SEO.astro';
+import { SITE } from '../config/site';
+import '../styles/tools.css';
+
+interface Props extends SEOProps {
+  heading: string;
+  lead: string;
+  breadcrumbs: Crumb[];
+  faq?: FaqItem[];
+  /** Datos para el JSON-LD LearningResource. */
+  learning?: { teaches: string; levels: string[] };
+  /** Ruta de la sección para no enlazarse a sí misma en «Sigue practicando». */
+  section: string;
+}
+const { heading, lead, breadcrumbs, faq, learning, section, ...seo } = Astro.props;
+
+const learningSchema = learning && {
+  '@context': 'https://schema.org',
+  '@type': 'LearningResource',
+  name: seo.title ?? heading,
+  description: seo.description,
+  url: new URL(Astro.url.pathname, Astro.site ?? SITE.url).href,
+  inLanguage: 'es',
+  isAccessibleForFree: true,
+  learningResourceType: 'Ejercicio interactivo',
+  educationalLevel: learning.levels,
+  teaches: learning.teaches,
+  provider: { '@type': 'Organization', name: SITE.name, url: SITE.url + '/' },
+};
+---
+
+<BaseLayout {...seo}>
+  {learningSchema && <JsonLd slot="head" data={learningSchema} />}
+  <div class="container tool-page">
+    <Breadcrumbs items={breadcrumbs} />
+    <header class="tool-header">
+      <h1>{heading}</h1>
+      <p class="lead">{lead}</p>
+    </header>
+
+    <slot />
+
+    <div class="prose tool-content">
+      <slot name="content" />
+    </div>
+
+    {faq && faq.length > 0 && (
+      <div class="prose">
+        <FAQ items={faq} />
+      </div>
+    )}
+    <RelatedTools current={section} />
+  </div>
+</BaseLayout>
+
+<script>
+  import { enableSpeakButtons } from '../scripts/speech';
+  enableSpeakButtons();
+</script>
+
+<style>
+  .tool-page {
+    padding-top: var(--space-l);
+  }
+  .tool-header {
+    max-width: var(--content-width);
+    margin-bottom: var(--space-l);
+    padding-left: var(--space-m);
+    border-left: 3px solid var(--margin-line);
+  }
+  .tool-header h1 {
+    font-size: var(--step-3);
+  }
+  .lead {
+    font-size: var(--step-1);
+    color: var(--ink-muted);
+    margin: 0;
+  }
+  .tool-content {
+    margin-top: var(--space-xl);
+  }
+</style>

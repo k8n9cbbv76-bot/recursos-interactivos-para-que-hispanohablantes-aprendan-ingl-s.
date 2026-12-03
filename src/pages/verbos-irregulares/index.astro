@@ -1,0 +1,215 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import VerbTrainer from '../../components/verbs/VerbTrainer.astro';
+import verbsData from '../../data/irregular-verbs.json';
+import { verbPattern, PATTERN_LABELS, type IrregularVerb, type VerbPattern } from '../../lib/verbs';
+
+const verbs = verbsData as IrregularVerb[];
+const total = verbs.length;
+const patterns = (['AAA', 'ABB', 'ABA', 'ABC'] as VerbPattern[]).map((p) => {
+  const list = verbs.filter((v) => verbPattern(v) === p);
+  const examples = ['cut', 'put', 'buy', 'teach', 'come', 'run', 'write', 'go']
+    .map((b) => list.find((v) => v.base === b))
+    .filter((v): v is IrregularVerb => !!v)
+    .slice(0, 2);
+  return { p, label: PATTERN_LABELS[p], count: list.length, examples };
+});
+
+const faq = [
+  {
+    q: '¿Cuántos verbos irregulares hay en inglés?',
+    a: `Hay unos 200 de uso habitual, aunque contando los compuestos y los muy raros se superan los 400. Con los ${total} de nuestra <a href="/verbos-irregulares/lista/">lista completa</a> cubres prácticamente todo lo que vas a necesitar hasta el nivel C1.`,
+  },
+  {
+    q: '¿Cuáles son los verbos irregulares más importantes?',
+    a: 'Los de nivel A1 y A2: be, have, do, go, get, make, say, see, come, take, know, think… Son pocos, pero aparecen en casi todas las frases. Elige «Básico (A1–A2)» en el entrenador para empezar por ellos.',
+  },
+  {
+    q: '¿Se dice «learnt» o «learned»?',
+    a: 'Las dos formas son correctas. «Learnt» es más frecuente en el inglés británico y «learned» en el americano. Lo mismo ocurre con burnt/burned, dreamt/dreamed, spelt/spelled o smelt/smelled. El entrenador acepta ambas.',
+  },
+  {
+    q: '¿Cómo funciona la repetición espaciada?',
+    a: 'Cada vez que aciertas un verbo, el entrenador espera más días antes de volver a preguntártelo (1, 3, 7, 15…). Si fallas, vuelve a salir enseguida. Así dedicas el tiempo a lo que de verdad te cuesta.',
+  },
+  {
+    q: '¿Dónde se guarda mi progreso?',
+    a: 'Solo en tu navegador, sin registros ni cuentas. Si borras los datos del navegador o cambias de dispositivo, empezarás de cero.',
+  },
+  {
+    q: '¿Puedo usarlo en clase?',
+    a: 'Sí. Es gratuito y funciona en el móvil, así que tus alumnos pueden practicar en clase o en casa. Si lo proyectas, el modo contrarreloj funciona muy bien como competición.',
+  },
+];
+---
+
+<ToolLayout
+  title="Verbos irregulares en inglés: entrenador interactivo con test"
+  description={`Aprende los ${total} verbos irregulares en inglés con fichas, test, contrarreloj y repaso de fallos. Gratis, con repetición espaciada y explicado en español.`}
+  heading="Verbos irregulares en inglés"
+  lead={`Practica el pasado y el participio de ${total} verbos con fichas, test y contrarreloj. El entrenador recuerda tus fallos y te los vuelve a preguntar en el momento justo.`}
+  breadcrumbs={[{ label: 'Verbos irregulares', href: '/verbos-irregulares/' }]}
+  section="/verbos-irregulares/"
+  faq={faq}
+  learning={{
+    teaches: 'Verbos irregulares en inglés: pasado simple y participio',
+    levels: ['A1', 'A2', 'B1', 'B2', 'C1'],
+  }}
+>
+  <VerbTrainer />
+
+  <Fragment slot="content">
+    <p>
+      ¿Prefieres verlos todos de un vistazo? Consulta la
+      <a href="/verbos-irregulares/lista/">lista completa de verbos irregulares con traducción</a>,
+      con buscador y filtros por nivel.
+    </p>
+
+    <h2>Qué son los verbos irregulares</h2>
+    <p>
+      En inglés, la mayoría de los verbos forman el pasado añadiendo <strong>-ed</strong>:
+      <em lang="en">work → worked</em>, <em lang="en">play → played</em>. Son los verbos
+      <strong>regulares</strong>. Los <strong>irregulares</strong> no siguen esa regla y hay que
+      aprenderlos de memoria: <em lang="en">go → went → gone</em>.
+    </p>
+    <p>
+      La buena noticia: aunque son unos 200, los más irregulares son también los más frecuentes, así
+      que los oirás y los usarás constantemente. Con práctica regular se automatizan antes de lo que
+      crees.
+    </p>
+
+    <h2>Las tres formas y cuándo se usa cada una</h2>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Forma</th>
+          <th scope="col">Ejemplo</th>
+          <th scope="col">Para qué sirve</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <strong>Infinitive</strong> (infinitivo)
+          </td>
+          <td lang="en">
+            I <strong>write</strong> every day.
+          </td>
+          <td>
+            Presente, futuro, después de <em lang="en">to</em> y de los verbos modales.
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <strong>Past simple</strong> (pasado)
+          </td>
+          <td lang="en">
+            I <strong>wrote</strong> a letter yesterday.
+          </td>
+          <td>Acciones terminadas en el pasado. Equivale a «escribí» o «escribía».</td>
+        </tr>
+        <tr>
+          <td>
+            <strong>Past participle</strong> (participio)
+          </td>
+          <td lang="en">
+            I have <strong>written</strong> three emails.
+          </td>
+          <td>
+            Tiempos perfectos (<em lang="en">have/had + participio</em>) y voz pasiva.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Truco: apréndelos por grupos</h2>
+    <p>
+      Memorizar 200 verbos sueltos es agotador. Es mucho más fácil agruparlos según cómo cambian sus
+      formas:
+    </p>
+    <ul>
+      {patterns.map(({ label, count, examples }) => (
+        <li>
+          <strong>{label}</strong> ({count} verbos de la lista):{' '}
+          {examples.map((v, i) => (
+            <>
+              {i > 0 && ', '}
+              <em lang="en">
+                {v.base} – {v.past[0]} – {v.participle[0]}
+              </em>
+            </>
+          ))}
+          .
+        </li>
+      ))}
+    </ul>
+    <p>
+      Dentro de cada grupo hay subfamilias que suenan parecido:{' '}
+      <em lang="en">bring, buy, think, fight, teach</em> terminan todos en{' '}
+      <em lang="en">-ought/-aught</em> (/ɔːt/);
+      <em lang="en">sing, ring, drink, swim</em> cambian la <em>i</em> por <em>a</em> y luego por
+      <em>u</em>.
+    </p>
+
+    <h2>Errores típicos de los hispanohablantes</h2>
+    <ul>
+      <li>
+        <strong>Regularizar el verbo:</strong>{' '}
+        <span lang="en">
+          <s>goed</s>, <s>catched</s>,<s>buyed</s>
+        </span>{' '}
+        en lugar de <em lang="en">went, caught, bought</em>.
+      </li>
+      <li>
+        <strong>Usar el pasado en lugar del participio:</strong>
+        <span lang="en">
+          <s>I have went</s>
+        </span>{' '}
+        → <em lang="en">I have gone</em>;
+        <span lang="en">
+          <s>It was broke</s>
+        </span>{' '}
+        → <em lang="en">It was broken</em>.
+      </li>
+      <li>
+        <strong>
+          Poner el pasado después de <em lang="en">did</em>:
+        </strong>
+        <span lang="en">
+          <s>Did you saw it?</s>
+        </span>{' '}
+        → <em lang="en">Did you see it?</em> El auxiliar ya marca el pasado, así que el verbo va en
+        infinitivo.
+      </li>
+      <li>
+        <strong>
+          Confundir <em lang="en">lie</em> y <em lang="en">lay</em>:
+        </strong>
+        <em lang="en">lie – lay – lain</em> (tumbarse) frente a <em lang="en">lay – laid – laid</em>
+        (colocar algo).
+      </li>
+      <li>
+        <strong>Pronunciar como se escribe:</strong> <em lang="en">read</em> en pasado suena /red/;
+        <em lang="en">said</em> es /sed/ y <em lang="en">bought</em> es /bɔːt/, sin la «g».
+      </li>
+    </ul>
+
+    <h2>Cómo sacarle partido al entrenador</h2>
+    <ol>
+      <li>
+        Empieza con el <strong>modo estudio</strong> en tu nivel para conocer los verbos.
+      </li>
+      <li>
+        Pasa al <strong>test</strong>: escribir las formas fija la ortografía mucho mejor que
+        leerlas.
+      </li>
+      <li>Vuelve cada día unos minutos. El entrenador te pondrá primero los verbos que «tocan».</li>
+      <li>
+        Usa el <strong>repaso de fallos</strong> cuando tengas varios pendientes.
+      </li>
+      <li>
+        Pon a prueba tu agilidad con el <strong>contrarreloj</strong> e intenta batir tu récord.
+      </li>
+    </ol>
+  </Fragment>
+</ToolLayout>

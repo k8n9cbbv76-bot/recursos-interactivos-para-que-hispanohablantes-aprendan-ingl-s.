@@ -3,6 +3,9 @@ import AxeBuilder from '@axe-core/playwright';
 
 const PAGES = [
   '/',
+  '/verbos-irregulares/',
+  '/verbos-irregulares/lista/',
+  '/false-friends/',
   '/sobre-mi/',
   '/contacto/',
   '/aviso-legal/',
@@ -42,6 +45,17 @@ for (const path of PAGES) {
     });
   });
 }
+
+test.describe('modo oscuro', () => {
+  test.use({ colorScheme: 'dark' });
+  for (const path of ['/', '/verbos-irregulares/', '/false-friends/']) {
+    test(`${path} cumple el contraste en modo oscuro`, async ({ page }) => {
+      await page.goto(path);
+      const results = await new AxeBuilder({ page }).withTags(['wcag2aa']).analyze();
+      expect(results.violations.map((v) => v.id)).toEqual([]);
+    });
+  }
+});
 
 test('los títulos de todas las páginas son distintos', async ({ page }) => {
   const titles = new Set<string>();
