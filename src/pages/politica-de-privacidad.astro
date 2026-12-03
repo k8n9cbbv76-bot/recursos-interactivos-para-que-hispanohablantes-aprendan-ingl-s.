@@ -1,0 +1,141 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import PendingDataNotice from '../components/PendingDataNotice.astro';
+import { SITE, OWNER, LEGAL_LAST_UPDATED } from '../config/site';
+---
+
+<PageLayout
+  title="Política de privacidad"
+  description={`Cómo trata ${SITE.name} tus datos personales: responsable, finalidades, base legal, destinatarios y tus derechos según el RGPD y la LOPDGDD.`}
+  heading="Política de privacidad"
+  lead="Resumen: no pedimos registro, tu progreso se queda en tu navegador y solo usamos cookies de analítica y publicidad si las aceptas."
+  updated={LEGAL_LAST_UPDATED}
+>
+  <PendingDataNotice />
+
+  <h2>1. Responsable del tratamiento</h2>
+  <ul>
+    <li>
+      <strong>Responsable:</strong> {OWNER.name}
+    </li>
+    <li>
+      <strong>NIF:</strong> {OWNER.nif}
+    </li>
+    <li>
+      <strong>Dirección:</strong> {OWNER.address}
+    </li>
+    <li>
+      <strong>Correo de contacto:</strong> {OWNER.email}
+    </li>
+  </ul>
+
+  <h2>2. Qué datos tratamos y para qué</h2>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="Tratamientos de datos">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Situación</th>
+          <th scope="col">Datos</th>
+          <th scope="col">Finalidad</th>
+          <th scope="col">Base legal</th>
+          <th scope="col">Conservación</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Formulario de contacto</td>
+          <td>Nombre, correo y mensaje</td>
+          <td>Responder a tu consulta</td>
+          <td>Consentimiento (art. 6.1.a RGPD)</td>
+          <td>El tiempo necesario para responder y, como máximo, 12 meses</td>
+        </tr>
+        <tr>
+          <td>Navegación (analítica sin cookies)</td>
+          <td>Datos técnicos agregados: página visitada, país, tipo de dispositivo</td>
+          <td>Conocer el número de visitas y mejorar la web</td>
+          <td>Interés legítimo (art. 6.1.f RGPD)</td>
+          <td>Datos agregados, sin identificar personas</td>
+        </tr>
+        <tr>
+          <td>Analítica con cookies (Google Analytics 4)</td>
+          <td>Identificadores en línea, interacción con la web, ubicación aproximada</td>
+          <td>Estadísticas detalladas de uso</td>
+          <td>Consentimiento (art. 6.1.a RGPD)</td>
+          <td>14 meses</td>
+        </tr>
+        <tr>
+          <td>Publicidad (Google AdSense)</td>
+          <td>Identificadores en línea, cookies y datos de navegación</td>
+          <td>Mostrar anuncios, personalizados o no según tu elección, y medir su rendimiento</td>
+          <td>Consentimiento (art. 6.1.a RGPD)</td>
+          <td>
+            Según la <a href="/politica-de-cookies/">Política de cookies</a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p>
+    <strong>Tu progreso en los ejercicios</strong> (rachas, puntos, medallas y estadísticas) se
+    guarda únicamente en el almacenamiento local de tu navegador (<code>localStorage</code>). Nunca
+    se envía a ningún servidor y puedes borrarlo en cualquier momento desde «Mi progreso» o desde
+    los ajustes de tu navegador.
+  </p>
+
+  <h2>3. Destinatarios y encargados del tratamiento</h2>
+  <p>No cedemos tus datos a terceros salvo obligación legal. Utilizamos estos proveedores:</p>
+  <ul>
+    <li>
+      <strong>Cloudflare, Inc.</strong>: alojamiento de la web y analítica sin cookies (Cloudflare
+      Web Analytics).
+    </li>
+    <li>
+      <strong>Google Ireland Ltd. / Google LLC</strong>: Google Analytics 4 y Google AdSense, solo
+      si das tu consentimiento.
+    </li>
+    <li>
+      <strong>Web3Forms</strong>: envío por correo electrónico de los mensajes del formulario.
+    </li>
+  </ul>
+  <p>
+    Algunos de estos proveedores pueden tratar datos fuera del Espacio Económico Europeo. En esos
+    casos, las transferencias se amparan en el Marco de Privacidad de Datos UE-EE. UU. o en
+    cláusulas contractuales tipo aprobadas por la Comisión Europea. Puedes consultar las políticas
+    de privacidad de cada proveedor en sus respectivas webs.
+  </p>
+  <p>
+    Para saber cómo usa Google los datos de los sitios que utilizan sus servicios, visita
+    <a href="https://policies.google.com/technologies/partner-sites?hl=es" rel="noopener">
+      policies.google.com/technologies/partner-sites
+    </a>
+    .
+  </p>
+
+  <h2>4. Tus derechos</h2>
+  <p>
+    Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación del
+    tratamiento y portabilidad, así como retirar tu consentimiento en cualquier momento, escribiendo
+    a<strong>{OWNER.email}</strong>. Si consideras que no hemos atendido correctamente tu solicitud,
+    puedes presentar una reclamación ante la
+    <a href="https://www.aepd.es" rel="noopener">
+      Agencia Española de Protección de Datos
+    </a>
+    .
+  </p>
+  <p>
+    Para cambiar o retirar tu consentimiento sobre cookies, utiliza el botón de la
+    <a href="/politica-de-cookies/">Política de cookies</a>.
+  </p>
+
+  <h2>5. Menores de edad</h2>
+  <p>
+    Si eres menor de 14 años, necesitas el permiso de tu madre, padre o tutor para enviarnos datos a
+    través del formulario de contacto.
+  </p>
+
+  <h2>6. Seguridad</h2>
+  <p>
+    La web funciona siempre bajo conexión cifrada (HTTPS) y aplicamos medidas técnicas razonables
+    para proteger la información.
+  </p>
+</PageLayout>

@@ -1,2 +1,129 @@
-# recursos-interactivos-para-que-hispanohablantes-aprendan-ingl-s.
-Objetivo: atraer tráfico desde Google y monetizarla con Google AdSense.
+# Inglés Claro
+
+Web educativa gratuita para hispanohablantes que aprenden inglés: ejercicios interactivos,
+gramática explicada en español y preparación de exámenes. Hecha con [Astro](https://astro.build),
+publicada en Cloudflare Pages y monetizada con Google AdSense.
+
+---
+
+## 1. Ver la web en tu ordenador
+
+Solo necesitas instalar una vez **Node.js 22** (descárgalo de <https://nodejs.org>, versión «LTS»).
+
+```bash
+npm install      # descarga las dependencias (solo la primera vez o si cambian)
+npm run dev      # arranca la web en modo desarrollo
+```
+
+Abre <http://localhost:4321> en el navegador. Cada vez que guardes un archivo, la página se
+actualiza sola. Para pararlo, pulsa `Ctrl + C` en la terminal.
+
+Para ver la versión final, exactamente como se publicará:
+
+```bash
+npm run build    # genera la web en la carpeta dist/
+npm run preview  # la sirve en http://localhost:4321
+```
+
+## 2. Dónde está cada cosa
+
+| Quiero cambiar…                              | Archivo                             |
+| -------------------------------------------- | ----------------------------------- |
+| Nombre de la web, dominio, mis datos legales | `src/config/site.ts`                |
+| Secciones del menú y de la portada           | `src/config/navigation.ts`          |
+| Palabras del día                             | `src/data/words-of-the-day.json`    |
+| Colores, tipografías y tamaños               | `src/styles/global.css`             |
+| Textos legales                               | `src/pages/aviso-legal.astro`, etc. |
+| Página «Sobre mí»                            | `src/pages/sobre-mi.astro`          |
+
+### Rellenar tus datos (obligatorio antes de pedir AdSense)
+
+Abre `src/config/site.ts` y sustituye todo lo que está entre corchetes (`[TU NOMBRE Y APELLIDOS]`,
+`[TU NIF]`…). Mientras quede algún hueco, las páginas legales muestran un aviso rojo.
+Escribe también tu presentación en `src/pages/sobre-mi.astro`.
+
+> Recomendación: antes de solicitar AdSense, pide a alguien con conocimientos jurídicos que revise
+> los textos legales. Son una buena base, pero no sustituyen el asesoramiento profesional.
+
+### Activar el formulario de contacto
+
+1. Entra en <https://web3forms.com>, escribe tu correo y recibirás una _Access Key_.
+2. Pégala en `src/config/site.ts`, en `web3formsAccessKey`.
+
+### Añadir palabras del día
+
+Copia un bloque `{ ... }` de `src/data/words-of-the-day.json`, pégalo detrás de otro (separado
+por una coma) y cambia los textos. El nivel debe ser `A1`, `A2`, `B1`, `B2`, `C1` o `C2`.
+Si te equivocas con el formato, los tests te avisarán.
+
+> En próximas fases se añadirán aquí las instrucciones para verbos, false friends, phrasal
+> verbs y artículos del blog.
+
+### Activar una sección nueva en el menú
+
+En `src/config/navigation.ts`, cambia `available: false` por `available: true` en la sección
+correspondiente (lo haré yo al terminar cada herramienta).
+
+## 3. Publicar en Cloudflare Pages (una sola vez)
+
+1. Crea una cuenta gratuita en <https://dash.cloudflare.com>.
+2. Ve a **Workers & Pages → Create → Pages → Connect to Git** y autoriza tu cuenta de GitHub.
+3. Elige este repositorio y configura:
+   - **Production branch:** `main`
+   - **Framework preset:** Astro
+   - **Build command:** `npm run build`
+   - **Build output directory:** `dist`
+   - En **Environment variables** añade `NODE_VERSION` = `22`.
+4. Pulsa **Save and Deploy**. En uno o dos minutos tendrás la web en
+   `https://<nombre-del-proyecto>.pages.dev`.
+
+A partir de ahí, **cada commit en `main` publica la web automáticamente**. Las demás ramas generan
+una «vista previa» con su propia dirección, ideal para revisar cambios antes de publicarlos.
+
+> Si llamas al proyecto `ingles-claro`, la dirección será `https://ingles-claro.pages.dev`, que es
+> la que está configurada ahora en `src/config/site.ts`. Si eliges otro nombre, cámbiala allí.
+
+### Usar tu propio dominio
+
+1. En el proyecto de Cloudflare Pages: **Custom domains → Set up a custom domain**.
+2. Sigue los pasos (si compraste el dominio en Cloudflare es automático; si no, te dirá qué
+   registros DNS añadir en tu proveedor).
+3. Cambia `url` en `src/config/site.ts` por tu dominio (por ejemplo `https://www.inglesclaro.es`)
+   y haz commit. Esto actualiza las URL canónicas, el sitemap y `robots.txt`.
+4. Da de alta el dominio en [Google Search Console](https://search.google.com/search-console) y
+   envía `https://tudominio/sitemap-index.xml`.
+
+## 4. Calidad automática
+
+Cada commit pasa automáticamente por GitHub Actions (`.github/workflows/ci.yml`), que:
+
+- comprueba el formato del código y los tipos,
+- compila la web,
+- ejecuta los tests unitarios (Vitest),
+- busca enlaces rotos,
+- abre la web en Chrome de escritorio y móvil y comprueba SEO básico, accesibilidad
+  (axe-core, WCAG 2.2 AA), el menú y la palabra del día (Playwright).
+
+Si algo falla verás una ✗ roja junto al commit en GitHub. Para ejecutarlo en tu ordenador:
+
+```bash
+npm run build && npm test && npm run check:links && npm run test:e2e
+```
+
+(La primera vez, instala el navegador de pruebas con `npx playwright install chromium`.)
+
+## 5. Hoja de ruta
+
+- [x] **Fase 1** · Estructura, diseño base, portada, páginas legales, tests y CI.
+- [ ] **Fase 2** · Verbos irregulares y false friends.
+- [ ] **Fase 3** · Phrasal verbs, gramática y test de nivel.
+- [ ] **Fase 4** · Blog, SEO completo y datos estructurados.
+- [ ] **Fase 5** · Gamificación, «Mi progreso» y compartir resultados.
+- [ ] **Fase 6** · Anuncios, consentimiento (CMP de Google + Consent Mode v2) y analítica.
+- [ ] **Fase 7** · Cambridge, pronunciación y fichas imprimibles.
+- [ ] **Fase 8** · Auditoría final y lista de pasos para solicitar AdSense.
+
+## 6. Utilidades
+
+- `node scripts/make-static-images.mjs` regenera la imagen para redes sociales
+  (`public/og-default.png`) y el icono para iPhone (`public/apple-touch-icon.png`).

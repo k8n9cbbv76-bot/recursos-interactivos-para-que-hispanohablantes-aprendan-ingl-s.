@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Página no encontrada"
+  description="La página que buscas no existe o ha cambiado de dirección."
+  noindex
+>
+  <section class="container nf">
+    <p class="code" aria-hidden="true">
+      4<span>0</span>4
+    </p>
+    <h1>
+      Oops! <span lang="en">Page not found</span>
+    </h1>
+    <p>
+      Esta página no existe o ha cambiado de dirección. Como diríamos en inglés:
+      <em lang="en">«Don't worry, it happens to the best of us.»</em>
+    </p>
+    <p>
+      <a class="btn" href="/">
+        Volver a la portada
+      </a>
+    </p>
+  </section>
+</BaseLayout>
+
+<style>
+  .nf {
+    text-align: center;
+    padding-block: var(--space-2xl);
+  }
+  .code {
+    font-family: var(--font-display);
+    font-size: clamp(5rem, 20vw, 9rem);
+    font-weight: 700;
+    line-height: 1;
+    margin: 0;
+  }
+  .code span {
+    color: var(--red-pen);
+    display: inline-block;
+    rotate: 12deg;
+  }
+</style>

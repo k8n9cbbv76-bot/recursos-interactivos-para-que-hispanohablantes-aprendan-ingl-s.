@@ -1,0 +1,64 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import JsonLd from '../components/JsonLd.astro';
+import PendingDataNotice from '../components/PendingDataNotice.astro';
+import { SITE, OWNER } from '../config/site';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  name: `Sobre ${SITE.name}`,
+  url: `${SITE.url}/sobre-mi/`,
+  inLanguage: 'es',
+  mainEntity: {
+    '@type': 'Person',
+    name: OWNER.name.startsWith('[') ? undefined : OWNER.name,
+    description: OWNER.shortBio,
+    knowsLanguage: ['es', 'en'],
+  },
+};
+---
+
+<PageLayout
+  title="Sobre mí"
+  description={`Quién está detrás de ${SITE.name}, por qué nació el proyecto y cómo se preparan las explicaciones y los ejercicios de inglés.`}
+  heading="Sobre mí"
+  lead={OWNER.shortBio}
+>
+  <JsonLd slot="head" data={schema} />
+  <PendingDataNotice />
+
+  <h2>Hola, soy {OWNER.name}</h2>
+  <p>
+    [Escribe aquí tu presentación en 2 o 3 párrafos: quién eres, qué estudias, tu relación con el
+    inglés y por qué has creado esta web. Google valora mucho que se vea que detrás hay una persona
+    real con conocimientos sobre el tema.]
+  </p>
+
+  <h2>Por qué {SITE.name}</h2>
+  <p>
+    Muchas webs para aprender inglés están traducidas de otros idiomas o no tienen en cuenta cómo
+    pensamos los hispanohablantes. Aquí cada explicación parte del español: comparamos las dos
+    lenguas, señalamos las trampas más habituales (como los <em lang="en">false friends</em> o el
+    uso de los tiempos verbales) y proponemos ejercicios para practicar justo eso.
+  </p>
+
+  <h2>Cómo se preparan los contenidos</h2>
+  <ul>
+    <li>Las explicaciones se basan en gramáticas de referencia y en los descriptores del MCER.</li>
+    <li>
+      Los ejemplos están escritos para sonar naturales y actuales, no traducidos palabra por
+      palabra.
+    </li>
+    <li>
+      Si encuentras un error, escríbeme desde la página de <a href="/contacto/">contacto</a> y lo
+      corregiré.
+    </li>
+  </ul>
+
+  <h2>Independencia</h2>
+  <p>
+    {SITE.name} es un proyecto independiente, gratuito y financiado con publicidad. No está afiliado
+    a Cambridge ni a ninguna academia o editorial.
+  </p>
+</PageLayout>

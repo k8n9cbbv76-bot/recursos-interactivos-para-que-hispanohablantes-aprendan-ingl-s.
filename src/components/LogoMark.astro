@@ -1,0 +1,47 @@
+---
+/**
+ * Logotipo de Inglés Claro: un bocadillo de diálogo con el subrayado amarillo
+ * del cuaderno, las letras «En» escritas a tinta y una marca roja de corrección.
+ */
+interface Props {
+  size?: number;
+  class?: string;
+}
+const { size = 40, class: className } = Astro.props;
+---
+
+<svg
+  class={className}
+  width={size}
+  height={size}
+  viewBox="0 0 48 48"
+  aria-hidden="true"
+  focusable="false"
+>
+  <path
+    d="M8.5 7.5c9-1.4 22.6-1.6 31.4-.3 2.4.4 3.9 2.2 4 4.6.4 6.3.3 12.8-.3 18.7-.2 2.3-2 4-4.3 4.2-5.2.4-10.9.5-15.6.4L14 42.5l1.2-7.8c-2.2-.1-4.4-.3-6.4-.6-2.2-.4-3.8-2.1-4-4.3-.5-5.9-.5-12 .1-18 .2-2.2 1.6-3.9 3.6-4.3Z"
+    fill="var(--highlight, #f6de7a)"
+    stroke="var(--logo-ink, #1e2a4a)"
+    stroke-width="2.6"
+    stroke-linejoin="round"
+  ></path>
+  <text
+    x="21.5"
+    y="27.5"
+    text-anchor="middle"
+    font-family="'Fraunces Variable', Georgia, serif"
+    font-weight="700"
+    font-size="17"
+    fill="#1e2a4a"
+  >
+    En
+  </text>
+  <path
+    d="M33 12.5l2.4 2.6 5-6"
+    fill="none"
+    stroke="var(--red-pen, #d6453d)"
+    stroke-width="2.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  ></path>
+</svg>

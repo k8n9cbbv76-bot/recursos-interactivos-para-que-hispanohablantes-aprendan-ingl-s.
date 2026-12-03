@@ -1,0 +1,267 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ToolCard from '../components/ToolCard.astro';
+import WordOfTheDay from '../components/WordOfTheDay.astro';
+import FAQ from '../components/FAQ.astro';
+import JsonLd from '../components/JsonLd.astro';
+import { SITE } from '../config/site';
+import { SECTIONS } from '../config/navigation';
+
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: SITE.name,
+  url: SITE.url + '/',
+  description: SITE.description,
+  inLanguage: 'es',
+};
+
+const faq = [
+  {
+    q: '¿Es gratis?',
+    a: 'Sí. Todas las herramientas y explicaciones son gratuitas. La web se mantiene gracias a la publicidad.',
+  },
+  {
+    q: '¿Tengo que registrarme?',
+    a: 'No. Tu progreso (rachas, puntos y estadísticas) se guarda solo en tu propio navegador, sin cuentas ni contraseñas.',
+  },
+  {
+    q: '¿Para qué nivel de inglés es?',
+    a: 'Para todos, del A1 al C2. Cada recurso indica su nivel y pronto tendrás un test orientativo para saber por dónde empezar.',
+  },
+  {
+    q: '¿En qué se diferencia de otras webs para aprender inglés?',
+    a: 'Está pensada para hispanohablantes: explica cada tema en español y se centra en los errores que cometemos por influencia de nuestra lengua, como los <em>false friends</em> o el famoso «I am agree».',
+  },
+];
+---
+
+<BaseLayout
+  title="Inglés Claro: aprende inglés gratis con ejercicios explicados en español"
+  description="Aprende inglés gratis con ejercicios interactivos explicados en español: verbos irregulares, false friends, phrasal verbs, gramática, test de nivel y Cambridge."
+>
+  <JsonLd slot="head" data={websiteSchema} />
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <p class="kicker">Para hispanohablantes, del A1 al C2</p>
+        <h1>
+          Aprende inglés <span class="marker">gratis</span>, explicado en español y sin rodeos
+        </h1>
+        <p class="lead">
+          Ejercicios interactivos, gramática clara y trucos para esquivar los errores que más
+          cometemos los hispanohablantes. Sin registros: tu progreso se guarda en tu navegador.
+        </p>
+        <div class="cta">
+          <a class="btn" href="#herramientas">
+            Ver herramientas
+          </a>
+          <a class="btn btn--ghost" href="/sobre-mi/">
+            Conoce el proyecto
+          </a>
+        </div>
+      </div>
+
+      <figure class="correction" aria-labelledby="correction-caption">
+        <p class="sentence" lang="en">
+          I <del>am agree</del>
+          <ins>agree</ins> with you.
+        </p>
+        <p class="sentence" lang="en">
+          It <del>depends of</del>
+          <ins>depends on</ins> the weather.
+        </p>
+        <p class="sentence" lang="en">
+          I'm <del>exciting</del>
+          <ins>excited</ins> about the trip!
+        </p>
+        <figcaption id="correction-caption">
+          Errores típicos de hispanohablantes, corregidos en rojo.
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <div class="container main-grid">
+    <section id="herramientas" aria-labelledby="tools-title" class="tools">
+      <h2 id="tools-title">Herramientas para practicar</h2>
+      <p class="section-lead">
+        Elige por dónde empezar. Cada herramienta incluye explicaciones, ejemplos y ejercicios
+        autocorregibles.
+      </p>
+      <ul class="cards">
+        {SECTIONS.map((section) => (
+          <ToolCard section={section} />
+        ))}
+      </ul>
+    </section>
+
+    <aside class="side">
+      <WordOfTheDay />
+    </aside>
+  </div>
+
+  <section class="container why" aria-labelledby="why-title">
+    <h2 id="why-title">Por qué Inglés Claro</h2>
+    <ul class="why-list">
+      <li>
+        <strong>Explicado en español.</strong> Sin tecnicismos innecesarios: cada regla con ejemplos
+        reales y su traducción.
+      </li>
+      <li>
+        <strong>Pensado para tus errores.</strong> Comparamos con el español para que entiendas por
+        qué te equivocas y cómo evitarlo.
+      </li>
+      <li>
+        <strong>Practica, no solo leas.</strong> Ejercicios que se corrigen al momento, con repaso
+        de fallos y estadísticas.
+      </li>
+      <li>
+        <strong>Sin registros.</strong> Abre y practica. Tu progreso se queda en tu dispositivo.
+      </li>
+    </ul>
+  </section>
+
+  <div class="container narrow">
+    <FAQ items={faq} />
+  </div>
+</BaseLayout>
+
+<style>
+  .hero {
+    position: relative;
+    padding-block: var(--space-xl) var(--space-2xl);
+    background: repeating-linear-gradient(
+      to bottom,
+      transparent 0 2.2rem,
+      color-mix(in srgb, var(--rule) 55%, transparent) 2.2rem calc(2.2rem + 1px)
+    );
+    border-bottom: 1px solid var(--rule);
+  }
+  .hero-grid {
+    display: grid;
+    gap: var(--space-xl);
+    align-items: center;
+  }
+  @media (min-width: 60rem) {
+    .hero-grid {
+      grid-template-columns: 1.4fr 1fr;
+    }
+  }
+  .kicker {
+    display: inline-block;
+    font-weight: 700;
+    font-size: var(--step--1);
+    color: var(--error);
+    border: 1.5px solid currentColor;
+    border-radius: 999px;
+    padding: 0.15rem 0.75rem;
+    rotate: -1.5deg;
+    background: var(--paper);
+  }
+  .hero h1 {
+    margin-top: var(--space-s);
+  }
+  .lead {
+    font-size: var(--step-1);
+    color: var(--ink-muted);
+    max-width: 38rem;
+    background: color-mix(in srgb, var(--paper) 80%, transparent);
+  }
+  .cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s);
+    margin-top: var(--space-l);
+  }
+
+  .correction {
+    margin: 0;
+    padding: var(--space-l);
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    rotate: 1.2deg;
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+  }
+  .sentence {
+    margin-bottom: var(--space-s);
+    line-height: 1.9;
+  }
+  del {
+    color: var(--ink-muted);
+    text-decoration: line-through 2px var(--red-pen);
+  }
+  ins {
+    text-decoration: none;
+    color: var(--error);
+    font-family: 'Segoe Print', 'Bradley Hand', 'Comic Sans MS', cursive;
+    font-weight: 700;
+    margin-left: 0.35em;
+    rotate: -3deg;
+    display: inline-block;
+  }
+  figcaption {
+    font-family: var(--font-body);
+    font-size: var(--step--1);
+    color: var(--ink-muted);
+    border-top: 1px dashed var(--rule);
+    padding-top: var(--space-s);
+  }
+
+  .main-grid {
+    display: grid;
+    gap: var(--space-xl);
+    padding-top: var(--space-2xl);
+  }
+  @media (min-width: 60rem) {
+    .main-grid {
+      grid-template-columns: 1fr 22rem;
+      align-items: start;
+    }
+    .side {
+      position: sticky;
+      top: calc(var(--header-height) + var(--space-l));
+      margin-top: 4.5rem;
+    }
+  }
+  .section-lead {
+    color: var(--ink-muted);
+  }
+  .cards {
+    list-style: none;
+    padding: 0;
+    margin: var(--space-l) 0 0;
+    display: grid;
+    gap: var(--space-m);
+    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  }
+
+  .why {
+    padding-top: var(--space-2xl);
+  }
+  .why-list {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--space-l);
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  }
+  .why-list li {
+    padding-top: var(--space-s);
+    border-top: 3px solid var(--highlight);
+  }
+  .why-list strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+    margin-bottom: var(--space-2xs);
+  }
+  .narrow {
+    max-width: calc(var(--content-width) + 2rem);
+    margin-inline: auto;
+  }
+</style>

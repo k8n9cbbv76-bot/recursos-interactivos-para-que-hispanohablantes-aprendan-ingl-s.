@@ -1,0 +1,178 @@
+---
+/**
+ * «Palabra del día». La página se genera con una palabra y, al abrirla,
+ * un pequeño script elige la que toca HOY según la fecha del visitante.
+ * Las palabras están en src/data/words-of-the-day.json.
+ */
+import words from '../data/words-of-the-day.json';
+import { pickWordOfTheDay, type WordEntry } from '../lib/word-of-the-day';
+
+const w = pickWordOfTheDay(words as WordEntry[]);
+---
+
+<section class="wotd" aria-labelledby="wotd-title">
+  <p class="eyebrow" id="wotd-title">
+    Palabra del día
+  </p>
+  <div class="head">
+    <p class="word" lang="en" data-field="word">
+      {w.word}
+    </p>
+    <button
+      class="speak"
+      type="button"
+      hidden
+      aria-label={`Escuchar la pronunciación de ${w.word}`}
+    >
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+        <path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"></path>
+        <path
+          d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+        ></path>
+      </svg>
+    </button>
+  </div>
+  <p class="meta">
+    <span class="ipa" data-field="ipa">
+      {w.ipa}
+    </span>
+    ·{' '}
+    <span data-field="type" lang="en">
+      {w.type}
+    </span>
+    ·{' '}
+    <span class="level" data-field="level">
+      {w.level}
+    </span>
+  </p>
+  <p class="meaning" data-field="meaning">
+    {w.meaning}
+  </p>
+  <blockquote>
+    <p lang="en" data-field="example">
+      {w.example}
+    </p>
+    <p class="es" data-field="exampleEs">
+      {w.exampleEs}
+    </p>
+  </blockquote>
+</section>
+
+<script>
+  import words from '../data/words-of-the-day.json';
+  import { pickWordOfTheDay, type WordEntry } from '../lib/word-of-the-day';
+
+  const root = document.querySelector<HTMLElement>('.wotd');
+  if (root) {
+    const today = pickWordOfTheDay(words as WordEntry[]);
+    for (const el of root.querySelectorAll<HTMLElement>('[data-field]')) {
+      const key = el.dataset.field as keyof WordEntry;
+      el.textContent = today[key];
+    }
+
+    // Botón de audio con la voz del navegador (Web Speech API), si está disponible.
+    const btn = root.querySelector<HTMLButtonElement>('.speak');
+    if (btn && 'speechSynthesis' in window) {
+      btn.hidden = false;
+      btn.setAttribute('aria-label', `Escuchar la pronunciación de ${today.word}`);
+      btn.addEventListener('click', () => {
+        const text = today.word.replace(/^to /, '');
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = 'en-GB';
+        utterance.rate = 0.9;
+        speechSynthesis.cancel();
+        speechSynthesis.speak(utterance);
+      });
+    }
+  }
+</script>
+
+<style>
+  .wotd {
+    position: relative;
+    padding: var(--space-l) var(--space-l) var(--space-l) calc(var(--space-l) + 0.75rem);
+    background:
+      linear-gradient(
+        to right,
+        transparent 0.9rem,
+        var(--margin-line) 0.9rem,
+        var(--margin-line) calc(0.9rem + 2px),
+        transparent calc(0.9rem + 2px)
+      ),
+      repeating-linear-gradient(
+        to bottom,
+        var(--surface) 0 1.85rem,
+        var(--rule) 1.85rem calc(1.85rem + 1px)
+      );
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    min-height: 17rem; /* evita saltos de diseño al cambiar la palabra */
+  }
+  .eyebrow {
+    font-size: var(--step--1);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--error);
+    margin-bottom: var(--space-2xs);
+  }
+  .head {
+    display: flex;
+    align-items: center;
+    gap: var(--space-s);
+  }
+  .word {
+    font-family: var(--font-display);
+    font-size: var(--step-3);
+    font-weight: 700;
+    line-height: 1.1;
+    margin: 0;
+  }
+  .speak {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    flex-shrink: 0;
+    border-radius: 50%;
+    border: 2px solid var(--ink);
+    background: var(--highlight);
+    color: #1e2a4a;
+    cursor: pointer;
+  }
+  .speak[hidden] {
+    display: none;
+  }
+  .speak:active {
+    transform: scale(0.94);
+  }
+  .meta {
+    font-size: var(--step--1);
+    color: var(--ink-muted);
+    margin: var(--space-xs) 0;
+  }
+  .level {
+    font-weight: 700;
+  }
+  .meaning {
+    font-weight: 700;
+  }
+  blockquote {
+    margin: 0;
+    padding-left: var(--space-m);
+    border-left: 3px solid var(--highlight);
+  }
+  blockquote p {
+    margin: 0;
+    font-style: italic;
+  }
+  .es {
+    color: var(--ink-muted);
+    font-size: var(--step--1);
+  }
+</style>

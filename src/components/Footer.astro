@@ -1,0 +1,99 @@
+---
+import LogoMark from './LogoMark.astro';
+import { SITE } from '../config/site';
+import { SECTIONS, LEGAL_LINKS } from '../config/navigation';
+
+const year = new Date().getFullYear();
+const tools = SECTIONS.filter((s) => s.available);
+---
+
+<footer class="site-footer">
+  <div class="container grid">
+    <div class="about">
+      <p class="brand">
+        <LogoMark size={32} />
+        <span>{SITE.name}</span>
+      </p>
+      <p>{SITE.tagline}.</p>
+    </div>
+    {tools.length > 0 && (
+      <nav aria-label="Herramientas">
+        <h2>Herramientas</h2>
+        <ul>
+          {tools.map((t) => (
+            <li>
+              <a href={t.href}>{t.title}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    )}
+    <nav aria-label="Información legal">
+      <h2>Información</h2>
+      <ul>
+        {LEGAL_LINKS.map((l) => (
+          <li>
+            <a href={l.href}>{l.title}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+  <div class="container legal">
+    <p>
+      © {year} {SITE.name}. Contenido educativo gratuito para hispanohablantes.
+    </p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    --logo-ink: var(--ink);
+    margin-top: var(--space-2xl);
+    border-top: 1px solid var(--rule);
+    background: var(--paper-2);
+    font-size: var(--step--1);
+    padding-top: var(--space-xl);
+  }
+  .grid {
+    display: grid;
+    gap: var(--space-l);
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--step-1);
+    margin-bottom: var(--space-xs);
+  }
+  h2 {
+    font-family: var(--font-body);
+    font-size: var(--step--1);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-muted);
+    margin-bottom: var(--space-s);
+  }
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  li a {
+    display: inline-block;
+    padding-block: 0.35rem; /* zona táctil suficiente (WCAG 2.5.8) */
+    color: var(--ink);
+  }
+  .legal {
+    border-top: 1px solid var(--rule);
+    margin-top: var(--space-l);
+    padding-block: var(--space-m);
+    color: var(--ink-muted);
+  }
+  .legal p {
+    margin: 0;
+  }
+</style>

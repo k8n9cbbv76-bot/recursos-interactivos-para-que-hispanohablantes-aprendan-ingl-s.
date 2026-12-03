@@ -1,0 +1,81 @@
+# CLAUDE.md · Convenciones del proyecto «Inglés Claro»
+
+Web educativa estática (Astro + TypeScript) para hispanohablantes que aprenden inglés.
+Se monetiza con Google AdSense y se publica en Cloudflare Pages. La propietaria no programa:
+explica las decisiones técnicas en español y con palabras sencillas.
+
+## Forma de trabajar
+
+- Se trabaja por fases (ver README → «Hoja de ruta»). Al terminar cada fase: commit, resumen y
+  cómo verlo en el navegador.
+- Pregunta antes de cualquier decisión importante o difícil de deshacer (dependencias nuevas
+  pesadas, cambios de URL, de dominio o de proveedor).
+- Todo el texto visible, los comentarios del código y los mensajes de commit van en **español**.
+  Los nombres de variables y funciones, en inglés.
+
+## Comandos
+
+| Comando               | Qué hace                                                                             |
+| --------------------- | ------------------------------------------------------------------------------------ |
+| `npm run dev`         | Servidor local en http://localhost:4321                                              |
+| `npm run build`       | Comprueba tipos (`astro check`) y genera `dist/`                                     |
+| `npm test`            | Tests unitarios (Vitest, `tests/unit`)                                               |
+| `npm run test:e2e`    | Tests de extremo a extremo (Playwright, `tests/e2e`). Necesita `npm run build` antes |
+| `npm run check:links` | Busca enlaces internos rotos en `dist/`                                              |
+| `npm run format`      | Formatea el código con Prettier                                                      |
+
+Antes de hacer commit: `npm run format && npm run build && npm test && npm run check:links && npm run test:e2e`.
+
+## Estructura
+
+- `src/config/` · configuración editable por la propietaria (`site.ts`, `navigation.ts`; en fases
+  posteriores `ads.ts` y `analytics.ts`). Un único sitio para cada ajuste.
+- `src/data/*.json` · datos de ejercicios, separados del código para que se puedan ampliar sin
+  programar. Cada archivo debe tener un test que valide su forma.
+- `src/content/` · artículos y temas de gramática en Markdown/MDX (content collections).
+- `src/lib/` · lógica pura en TypeScript, sin acceso al DOM, **siempre con tests unitarios**.
+- `src/components/`, `src/layouts/` · componentes `.astro`. JavaScript de cliente solo en
+  `<script>` dentro de componentes interactivos (sin frameworks de UI).
+- `src/pages/` · una ruta por archivo. URLs en español, minúsculas, sin acentos y con barra
+  final (`/gramatica/estilo-indirecto/`).
+- `public/` · archivos servidos tal cual (`_headers`, favicon, imágenes OG).
+- `scripts/` · utilidades de mantenimiento (p. ej. `make-static-images.mjs`).
+
+## Reglas de SEO
+
+- Toda página usa `BaseLayout` (o un layout derivado) y pasa `title` y `description` **únicos**.
+  El título no incluye el nombre de la web: `buildTitle()` lo añade.
+- Las páginas no indexables (borradores, «gracias», 404) usan `noindex` y se excluyen del sitemap
+  en `astro.config.mjs`.
+- Datos estructurados con el componente `JsonLd`; `Breadcrumbs` y `FAQ` generan los suyos.
+- Cada herramienta lleva texto explicativo útil y una sección `FAQ`, no solo el ejercicio.
+- Un solo `<h1>` por página.
+
+## Diseño y accesibilidad (WCAG 2.2 AA)
+
+- Dirección visual «Cuaderno de clase». Usa siempre las variables CSS de
+  `src/styles/global.css`; no escribas colores sueltos.
+- Para texto usa `--error` y `--correct` (contraste ≥ 4,5:1). `--red-pen` y `--highlight` solo son
+  decorativos o para texto grande.
+- Modo oscuro automático con `prefers-color-scheme`. Comprueba siempre los dos modos.
+- Animaciones cortas y siempre desactivables con `prefers-reduced-motion` (regla global ya creada).
+- Objetivos táctiles ≥ 44 px, foco visible, `lang="en"` en cualquier texto en inglés, texto
+  alternativo en imágenes.
+- Los tests e2e pasan axe-core en cada página: añade cada página nueva importante a `PAGES` en
+  `tests/e2e/pages.spec.ts`.
+
+## Anuncios (cuando se implementen, fase 6)
+
+- Nunca cerca de botones de ejercicios, nunca tapando contenido, siempre con altura reservada
+  (CLS ≈ 0). Sin ID de editor configurado no se carga nada de publicidad.
+
+## Almacenamiento local
+
+- Todas las claves de `localStorage` empiezan por `ic-` (así se documenta en la Política de
+  cookies). Nada de datos personales.
+
+## Rendimiento
+
+- Objetivo Lighthouse ≥ 95 en todas las categorías, móvil y escritorio.
+- Fuentes autoalojadas vía `@fontsource` (solo subconjunto latino). Imágenes con `astro:assets`
+  (AVIF/WebP).
