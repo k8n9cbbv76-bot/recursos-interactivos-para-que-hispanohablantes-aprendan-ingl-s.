@@ -1,0 +1,169 @@
+---
+/** Portada de la sección Cambridge: comparativa entre B2 First y C1 Advanced. */
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import OfficialNotice from '../../components/cambridge/OfficialNotice.astro';
+import exams from '../../data/cambridge-exams.json';
+
+const list = Object.values(exams);
+const [b2, c1] = [exams['b2-first'], exams['c1-advanced']];
+const rows: [string, string, string][] = [
+  ['Nivel que certifica', 'B2 (C1 con grade A)', 'C1 (C2 con grade A)'],
+  ['Duración total', b2.totalTime, c1.totalTime],
+  [
+    'Reading and Use of English',
+    `${b2.papers[0]!.time} · ${b2.papers[0]!.parts} partes`,
+    `${c1.papers[0]!.time} · ${c1.papers[0]!.parts} partes`,
+  ],
+  ['Writing', 'Dos textos de 140–190 palabras', 'Dos textos de 220–260 palabras'],
+  ['Listening', `${b2.papers[2]!.time} · 30 preguntas`, `${c1.papers[2]!.time} · 30 preguntas`],
+  ['Speaking', `${b2.papers[3]!.time}, en parejas`, `${c1.papers[3]!.time}, en parejas`],
+  ['Nota para aprobar', '160 de 190', '180 de 210'],
+];
+
+const faq = [
+  {
+    q: '¿Me presento al B2 First o al C1 Advanced?',
+    a: 'Preséntate al nivel que ya tienes, no al que te gustaría tener. Si en el test de nivel o en exámenes de práctica sacas un B2 alto, el C1 es una buena meta; si estás justo en B2, el B2 First es más seguro. Recuerda que con una nota muy alta en el B2 First obtienes un certificado C1.',
+  },
+  {
+    q: '¿Para qué sirve cada certificado?',
+    a: 'El B2 First suele pedirse para terminar el grado universitario, para becas Erasmus y en muchas ofertas de trabajo. El C1 Advanced lo piden algunas universidades extranjeras, másteres, oposiciones de profesorado bilingüe y puestos en los que el inglés es diario.',
+  },
+  {
+    q: '¿Dónde me puedo examinar?',
+    a: 'En los centros examinadores autorizados por Cambridge, que hay en casi todas las ciudades. Las fechas, los precios y la inscripción dependen de cada centro: búscalos en la web oficial de Cambridge English.',
+  },
+  {
+    q: '¿Los ejercicios de esta web son exámenes oficiales?',
+    a: 'No. Son ejercicios propios que siguen el formato de las cuatro primeras partes de Reading and Use of English. Te sirven para practicar las estructuras que más se repiten, pero para simular el examen completo usa también los modelos oficiales de Cambridge.',
+  },
+];
+---
+
+<ToolLayout
+  title="Exámenes de Cambridge: B2 First o C1 Advanced, ¿cuál elegir?"
+  description="Comparativa entre el B2 First (FCE) y el C1 Advanced (CAE) de Cambridge: duración, partes, nota para aprobar y ejercicios gratis de Use of English."
+  heading="Exámenes de Cambridge: B2 First y C1 Advanced"
+  lead="Los dos certificados de inglés más pedidos en España, explicados en español. Compara su formato y practica Use of English con corrección al momento."
+  breadcrumbs={[{ label: 'Exámenes Cambridge', href: '/cambridge/' }]}
+  section="/cambridge/"
+  faq={faq}
+  learning={{
+    teaches: 'Preparación de los exámenes Cambridge B2 First y C1 Advanced',
+    levels: ['B2', 'C1'],
+  }}
+>
+  <ul class="exam-cards" role="list">
+    {list.map((exam) => (
+      <li class="exam-card">
+        <p class="level-tag">{exam.level}</p>
+        <h2>
+          <a href={`/cambridge/${exam.slug}/`}>
+            {exam.name} <span class="old">({exam.oldName})</span>
+          </a>
+        </h2>
+        <p>{exam.lead}</p>
+        <p class="go" aria-hidden="true">
+          Ver el examen y practicar →
+        </p>
+      </li>
+    ))}
+  </ul>
+
+  <Fragment slot="content">
+    <h2>B2 First y C1 Advanced, cara a cara</h2>
+    <table>
+      <caption>Diferencias entre los dos exámenes</caption>
+      <thead>
+        <tr>
+          <th scope="col">
+            <span class="visually-hidden">Aspecto</span>
+          </th>
+          <th scope="col">B2 First</th>
+          <th scope="col">C1 Advanced</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map(([label, a, b]) => (
+          <tr>
+            <th scope="row">{label}</th>
+            <td>{a}</td>
+            <td>{b}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+
+    <h2>¿Qué tienen en común?</h2>
+    <p>
+      Los dos tienen la misma estructura: <strong>Reading and Use of English</strong>,
+      <strong>Writing</strong>, <strong>Listening</strong> y <strong>Speaking</strong>. Cada
+      destreza vale un 20 % de la nota y se puede compensar una parte floja con otra fuerte. Además,
+      ambos dan un certificado del nivel inferior si no llegas al aprobado por poco, y del superior
+      si sacas una nota excelente.
+    </p>
+    <p>
+      La gran diferencia es el <strong>nivel de detalle</strong>: en el C1 los textos son más largos
+      y abstractos, el vocabulario más idiomático y en Use of English aparecen inversiones,
+      expresiones fijas y palabras con prefijo y sufijo a la vez.
+    </p>
+
+    <h2>Cómo saber cuál te conviene</h2>
+    <ol>
+      <li>
+        Haz el <a href="/test-de-nivel/">test de nivel</a> para tener una primera idea.
+      </li>
+      <li>
+        Prueba los ejercicios de Use of English de los dos exámenes. Si en los del C1 aciertas más
+        de la mitad sin mirar, vas bien encaminado.
+      </li>
+      <li>Piensa para qué lo necesitas: muchas universidades y empresas piden solo un B2.</li>
+    </ol>
+    <OfficialNotice />
+  </Fragment>
+</ToolLayout>
+
+<style>
+  .exam-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: var(--space-m);
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+  .exam-card {
+    position: relative;
+    padding: var(--space-l);
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+  }
+  .exam-card p {
+    margin: 0 0 var(--space-xs);
+  }
+  .exam-card h2 {
+    font-size: var(--step-2);
+    margin-top: var(--space-2xs);
+  }
+  .exam-card h2 a {
+    text-decoration: none;
+  }
+  .exam-card h2 a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  .exam-card:hover {
+    border-color: var(--ink);
+  }
+  .old {
+    color: var(--ink-muted);
+    font-weight: 400;
+  }
+  .go {
+    margin: 0;
+    font-weight: 700;
+  }
+</style>

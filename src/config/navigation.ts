@@ -59,7 +59,7 @@ export const SECTIONS: Section[] = [
     href: '/cambridge/',
     description: 'B2 First y C1 Advanced: cada parte explicada y práctica de Use of English.',
     icon: '★',
-    available: false,
+    available: true,
     inMainNav: false,
   },
   {
@@ -67,7 +67,7 @@ export const SECTIONS: Section[] = [
     href: '/pronunciacion/',
     description: 'Los sonidos que más cuestan, con IPA, pares mínimos y audio.',
     icon: '♪',
-    available: false,
+    available: true,
     inMainNav: false,
   },
   {
@@ -75,7 +75,7 @@ export const SECTIONS: Section[] = [
     href: '/fichas/',
     description: 'Fichas imprimibles con las soluciones en hoja aparte.',
     icon: '▤',
-    available: false,
+    available: true,
     inMainNav: false,
   },
   {

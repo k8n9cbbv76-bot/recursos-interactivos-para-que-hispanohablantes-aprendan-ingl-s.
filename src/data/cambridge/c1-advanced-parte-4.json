@@ -1,0 +1,75 @@
+{
+  "title": "C1 Advanced · Part 4: Key word transformations",
+  "instructions": "Completa la segunda frase para que signifique lo mismo que la primera. Usa la palabra clave sin cambiarla y escribe entre tres y seis palabras (incluida la palabra clave).",
+  "items": [
+    {
+      "type": "gap",
+      "context": "I had never seen such a beautiful view before.",
+      "keyword": "NEVER",
+      "prompt": "___ such a beautiful view.",
+      "answers": ["never before had i seen", "never had i seen"],
+      "explanation": "Inversión con «never»: Never (before) had I seen…"
+    },
+    {
+      "type": "gap",
+      "context": "It's possible that the thieves entered through the window.",
+      "keyword": "MIGHT",
+      "prompt": "The thieves ___ through the window.",
+      "answers": ["might have entered", "might have got in", "might have come in"],
+      "explanation": "Posibilidad en el pasado: might + have + participio."
+    },
+    {
+      "type": "gap",
+      "context": "She was very surprised to hear the news.",
+      "keyword": "CAME",
+      "prompt": "The news ___ to her.",
+      "answers": [
+        "came as a surprise",
+        "came as a great surprise",
+        "came as quite a surprise",
+        "came as a big surprise"
+      ],
+      "explanation": "«Come as a surprise to someone» = sorprender a alguien."
+    },
+    {
+      "type": "gap",
+      "context": "People say that he is a brilliant cook.",
+      "keyword": "SAID",
+      "prompt": "He ___ a brilliant cook.",
+      "answers": ["is said to be"],
+      "explanation": "Pasiva impersonal: sujeto + is said to + infinitivo."
+    },
+    {
+      "type": "gap",
+      "context": "I'm sure he didn't mean to offend you.",
+      "keyword": "CAN'T",
+      "prompt": "He ___ to offend you.",
+      "answers": ["can't have meant"],
+      "explanation": "Deducción negativa sobre el pasado: can't have + participio."
+    },
+    {
+      "type": "gap",
+      "context": "We couldn't have finished on time without your help.",
+      "keyword": "HAD",
+      "prompt": "If you ___ us, we couldn't have finished on time.",
+      "answers": ["hadn't helped", "had not helped"],
+      "explanation": "Tercer condicional: if + past perfect."
+    },
+    {
+      "type": "gap",
+      "context": "They have postponed the meeting until next week.",
+      "keyword": "PUT",
+      "prompt": "The meeting ___ until next week.",
+      "answers": ["has been put off", "was put off", "has been put back", "was put back"],
+      "explanation": "«Put off / put back» = aplazar, en pasiva."
+    },
+    {
+      "type": "gap",
+      "context": "It was only when I got home that I realised my phone was missing.",
+      "keyword": "UNTIL",
+      "prompt": "I didn't realise my phone was missing ___ home.",
+      "answers": ["until i got", "until i arrived", "until i had got"],
+      "explanation": "«Not… until» = no… hasta que."
+    }
+  ]
+}

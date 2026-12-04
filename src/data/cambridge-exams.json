@@ -1,0 +1,170 @@
+{
+  "b2-first": {
+    "slug": "b2-first",
+    "name": "B2 First",
+    "oldName": "FCE",
+    "level": "B2",
+    "totalTime": "Unas 3 horas y media",
+    "title": "B2 First (FCE): estructura del examen y Use of English",
+    "description": "Cómo es el examen B2 First de Cambridge (antes FCE): partes, tiempos, puntuación y ejercicios gratis de Use of English con corrección al momento.",
+    "lead": "El examen de Cambridge más solicitado en España. Te explicamos cada parte, cómo se puntúa y puedes practicar las cuatro partes de Use of English aquí mismo.",
+    "papers": [
+      {
+        "name": "Reading and Use of English",
+        "time": "1 h 15 min",
+        "parts": 7,
+        "questions": 52,
+        "what": "Gramática y vocabulario (partes 1–4) y comprensión de textos (partes 5–7)."
+      },
+      {
+        "name": "Writing",
+        "time": "1 h 20 min",
+        "parts": 2,
+        "questions": 2,
+        "what": "Un essay obligatorio y un texto a elegir: article, email/letter, report o review. Entre 140 y 190 palabras cada uno."
+      },
+      {
+        "name": "Listening",
+        "time": "Unos 40 min",
+        "parts": 4,
+        "questions": 30,
+        "what": "Grabaciones de situaciones cotidianas; cada una se escucha dos veces."
+      },
+      {
+        "name": "Speaking",
+        "time": "14 min",
+        "parts": 4,
+        "questions": 4,
+        "what": "En parejas, con dos examinadores: preguntas personales, comparar fotos, tarea en común y debate."
+      }
+    ],
+    "useOfEnglish": [
+      {
+        "part": 1,
+        "name": "Multiple-choice cloze",
+        "questions": 8,
+        "what": "Texto con huecos y cuatro opciones. Evalúa vocabulario: expresiones fijas, collocations y phrasal verbs."
+      },
+      {
+        "part": 2,
+        "name": "Open cloze",
+        "questions": 8,
+        "what": "Texto con huecos sin opciones. Escribes una palabra: preposiciones, artículos, auxiliares, conectores…"
+      },
+      {
+        "part": 3,
+        "name": "Word formation",
+        "questions": 8,
+        "what": "Formas una palabra a partir de otra (care → careless). Evalúa prefijos y sufijos."
+      },
+      {
+        "part": 4,
+        "name": "Key word transformations",
+        "questions": 6,
+        "what": "Reescribes una frase con otra estructura usando una palabra clave, en 2–5 palabras."
+      }
+    ],
+    "scores": [
+      {
+        "range": "180–190",
+        "result": "Grade A: certificado de nivel C1"
+      },
+      {
+        "range": "173–179",
+        "result": "Grade B: nivel B2"
+      },
+      {
+        "range": "160–172",
+        "result": "Grade C: nivel B2"
+      },
+      {
+        "range": "140–159",
+        "result": "No aprueba, pero recibe un certificado de nivel B1"
+      }
+    ]
+  },
+  "c1-advanced": {
+    "slug": "c1-advanced",
+    "name": "C1 Advanced",
+    "oldName": "CAE",
+    "level": "C1",
+    "totalTime": "Casi 4 horas",
+    "title": "C1 Advanced (CAE): estructura del examen y Use of English",
+    "description": "Todo sobre el C1 Advanced de Cambridge (antes CAE): partes, tiempos, puntuación y ejercicios gratis de Use of English con corrección al momento.",
+    "lead": "El certificado que piden muchas universidades y oposiciones. Te explicamos cada parte, cómo se puntúa y puedes practicar las cuatro partes de Use of English aquí mismo.",
+    "papers": [
+      {
+        "name": "Reading and Use of English",
+        "time": "1 h 30 min",
+        "parts": 8,
+        "questions": 56,
+        "what": "Gramática y vocabulario (partes 1–4) y comprensión de textos largos (partes 5–8)."
+      },
+      {
+        "name": "Writing",
+        "time": "1 h 30 min",
+        "parts": 2,
+        "questions": 2,
+        "what": "Un essay obligatorio y un texto a elegir: email/letter, proposal, report o review. Entre 220 y 260 palabras cada uno."
+      },
+      {
+        "name": "Listening",
+        "time": "Unos 40 min",
+        "parts": 4,
+        "questions": 30,
+        "what": "Entrevistas, charlas y conversaciones; cada grabación se escucha dos veces."
+      },
+      {
+        "name": "Speaking",
+        "time": "15 min",
+        "parts": 4,
+        "questions": 4,
+        "what": "En parejas: preguntas personales, comparar fotos, tarea en común y debate más abstracto."
+      }
+    ],
+    "useOfEnglish": [
+      {
+        "part": 1,
+        "name": "Multiple-choice cloze",
+        "questions": 8,
+        "what": "Cuatro opciones muy parecidas. Evalúa collocations, expresiones idiomáticas y matices de significado."
+      },
+      {
+        "part": 2,
+        "name": "Open cloze",
+        "questions": 8,
+        "what": "Una palabra por hueco. Aparecen inversiones, conectores formales y expresiones fijas."
+      },
+      {
+        "part": 3,
+        "name": "Word formation",
+        "questions": 8,
+        "what": "A menudo necesitas dos cambios a la vez: prefijo negativo y sufijo (willing → unwillingness)."
+      },
+      {
+        "part": 4,
+        "name": "Key word transformations",
+        "questions": 6,
+        "what": "Reescribes la frase con la palabra clave en 3–6 palabras. Es la parte más difícil del examen."
+      }
+    ],
+    "scores": [
+      {
+        "range": "200–210",
+        "result": "Grade A: certificado de nivel C2"
+      },
+      {
+        "range": "193–199",
+        "result": "Grade B: nivel C1"
+      },
+      {
+        "range": "180–192",
+        "result": "Grade C: nivel C1"
+      },
+      {
+        "range": "160–179",
+        "result": "No aprueba, pero recibe un certificado de nivel B2"
+      }
+    ]
+  }
+}

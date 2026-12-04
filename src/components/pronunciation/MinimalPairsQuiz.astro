@@ -1,0 +1,290 @@
+---
+/**
+ * Ejercicio de pares mínimos: suena una palabra (voz del navegador) y hay que elegir
+ * cuál de las dos era. Sin voz disponible, se muestra la transcripción IPA.
+ */
+import data from '../../data/minimal-pairs.json';
+import ShareButton from '../ShareButton.astro';
+---
+
+<section class="tool mp-quiz" id="ejercicio" aria-labelledby="mpq-title" data-mp-quiz>
+  <div data-view="setup">
+    <h2 id="mpq-title">Ejercicio: ¿qué palabra has oído?</h2>
+    <p>
+      Oirás una palabra y tendrás que elegir entre dos que solo se diferencian en un sonido. Son 10
+      preguntas. Usa auriculares si puedes.
+    </p>
+    <div class="control-row">
+      <div class="control">
+        <label for="mpq-contrast">Sonidos</label>
+        <select id="mpq-contrast">
+          <option value="all">Todos mezclados</option>
+          {data.contrasts.map((c) => (
+            <option value={c.id}>
+              {c.label} · {c.name}
+            </option>
+          ))}
+        </select>
+      </div>
+      <div class="control">
+        <label for="mpq-mode">Modo</label>
+        <select id="mpq-mode">
+          <option value="audio" data-audio-option>
+            Escuchar la palabra
+          </option>
+          <option value="ipa">Leer la transcripción (IPA)</option>
+        </select>
+      </div>
+      <button type="button" class="btn" data-start>
+        Empezar
+      </button>
+    </div>
+    <p class="info-text" data-no-voice hidden>
+      Tu navegador no tiene voz en inglés, así que verás la transcripción fonética de la palabra en
+      lugar de oírla.
+    </p>
+    <dl class="stats compact">
+      <div class="stat">
+        <dt>Rondas hechas</dt>
+        <dd data-stat="rounds">0</dd>
+      </div>
+      <div class="stat">
+        <dt>Mejor resultado</dt>
+        <dd data-stat="best">–</dd>
+      </div>
+    </dl>
+  </div>
+
+  <div data-view="question" hidden>
+    <div class="topbar">
+      <span>
+        Pregunta <strong data-progress></strong>
+      </span>
+      <span>
+        Aciertos: <strong data-score>0</strong>
+      </span>
+      <button type="button" class="link-btn" data-quit>
+        Terminar
+      </button>
+    </div>
+    <div class="progress-bar" aria-hidden="true">
+      <span data-progress-bar></span>
+    </div>
+    <div class="question-card" data-card>
+      <p class="question-sub" id="mpq-prompt" data-prompt></p>
+      <p class="question-word" data-ipa-box hidden>
+        <span class="ipa" data-ipa></span>
+      </p>
+      <p class="center" data-audio-box>
+        <button type="button" class="btn btn--ghost" data-play>
+          <span aria-hidden="true">▶</span> Escuchar otra vez
+        </button>
+      </p>
+      <div class="options" role="group" aria-labelledby="mpq-prompt" data-options></div>
+      <div class="feedback" data-feedback role="status" aria-live="polite"></div>
+    </div>
+    <div class="actions center">
+      <button type="button" class="btn" data-next hidden>
+        Siguiente
+      </button>
+    </div>
+  </div>
+
+  <div data-view="results" hidden>
+    <h2 data-results-title tabindex="-1"></h2>
+    <p data-results-summary></p>
+    <ul class="results-list" data-results-list></ul>
+    <div class="actions">
+      <button type="button" class="btn" data-again>
+        Otra ronda
+      </button>
+      <ShareButton />
+    </div>
+  </div>
+</section>
+
+<script>
+  import data from '../../data/minimal-pairs.json';
+  import {
+    buildRound,
+    roundMessage,
+    type Contrast,
+    type PairQuestion,
+  } from '../../lib/pronunciation';
+  import { createStore } from '../../lib/storage';
+  import { animate, emitAnswer } from '../../scripts/feedback';
+  import { canSpeak, speak } from '../../scripts/speech';
+
+  const contrasts = data.contrasts as Contrast[];
+  const store = createStore('pronunciation', () => ({
+    rounds: 0,
+    best: {} as Record<string, number>,
+  }));
+  let saved = store.load();
+
+  const root = document.querySelector<HTMLElement>('[data-mp-quiz]')!;
+  const $ = <T extends Element = HTMLElement>(sel: string) => root.querySelector<T>(sel)!;
+  const views = {
+    setup: $('[data-view="setup"]'),
+    question: $('[data-view="question"]'),
+    results: $('[data-view="results"]'),
+  };
+  const contrastSelect = $<HTMLSelectElement>('#mpq-contrast');
+  const modeSelect = $<HTMLSelectElement>('#mpq-mode');
+
+  if (!canSpeak()) {
+    $('[data-audio-option]').remove();
+    modeSelect.value = 'ipa';
+    $('[data-no-voice]').hidden = false;
+  }
+
+  let round: PairQuestion[] = [];
+  let index = 0;
+  let results: { q: PairQuestion; ok: boolean }[] = [];
+  const audioMode = () => modeSelect.value === 'audio';
+
+  function show(view: keyof typeof views) {
+    for (const [name, el] of Object.entries(views)) el.hidden = name !== view;
+  }
+
+  function renderSetup() {
+    $('[data-stat="rounds"]').textContent = String(saved.rounds);
+    const key = contrastSelect.value;
+    const best = saved.best[key];
+    const size = buildRound(contrasts, key).length;
+    $('[data-stat="best"]').textContent = best === undefined ? '–' : `${best} / ${size}`;
+  }
+
+  function start() {
+    round = buildRound(contrasts, contrastSelect.value);
+    index = 0;
+    results = [];
+    $('[data-score]').textContent = '0';
+    show('question');
+    renderQuestion();
+  }
+
+  function renderQuestion() {
+    const q = round[index]!;
+    $('[data-progress]').textContent = `${index + 1} de ${round.length}`;
+    $('[data-progress-bar]').style.width = `${(index / round.length) * 100}%`;
+    $('[data-prompt]').textContent = audioMode()
+      ? '¿Qué palabra has oído?'
+      : '¿Qué palabra corresponde a esta transcripción?';
+    $('[data-ipa-box]').hidden = audioMode();
+    $('[data-audio-box]').hidden = !audioMode();
+    $('[data-ipa]').textContent = `/${q.target.ipa}/`;
+    const box = $('[data-options]');
+    box.replaceChildren(
+      ...q.options.map((opt) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'option';
+        btn.lang = 'en';
+        btn.textContent = opt.word;
+        btn.addEventListener('click', () => answer(opt.word, btn));
+        return btn;
+      }),
+    );
+    const fb = $('[data-feedback]');
+    fb.textContent = '';
+    fb.className = 'feedback';
+    $('[data-next]').hidden = true;
+    if (audioMode()) {
+      speak(q.target.word);
+      $<HTMLButtonElement>('[data-play]').focus();
+    } else box.querySelector<HTMLButtonElement>('button')?.focus();
+  }
+
+  function answer(chosen: string, btn: HTMLButtonElement) {
+    const q = round[index]!;
+    const ok = chosen === q.target.word;
+    results.push({ q, ok });
+    emitAnswer('pronunciacion', ok);
+    for (const b of $('[data-options]').querySelectorAll<HTMLButtonElement>('button')) {
+      b.disabled = true;
+      if (b.textContent === q.target.word) b.classList.add('is-correct');
+    }
+    if (!ok) btn.classList.add('is-wrong');
+    $('[data-score]').textContent = String(results.filter((r) => r.ok).length);
+
+    const fb = $('[data-feedback]');
+    fb.className = `feedback ${ok ? 'ok' : 'ko'}`;
+    const p = (text: string, cls?: string) =>
+      Object.assign(document.createElement('p'), { textContent: text, className: cls ?? '' });
+    const [a, b] = q.options;
+    const tip = contrasts.find((c) => c.id === q.contrastId)?.tip ?? '';
+    fb.replaceChildren(
+      p(ok ? '¡Correcto!' : `No: era «${q.target.word}».`, 'verdict'),
+      p(`${a.word} /${a.ipa}/ · ${b.word} /${b.ipa}/`, 'example'),
+      p(tip, 'info-text'),
+    );
+    animate($('[data-card]'), ok ? 'correct' : 'wrong');
+    const nextBtn = $<HTMLButtonElement>('[data-next]');
+    nextBtn.hidden = false;
+    nextBtn.textContent = index + 1 >= round.length ? 'Ver resultados' : 'Siguiente';
+    nextBtn.focus();
+  }
+
+  function finish() {
+    const score = results.filter((r) => r.ok).length;
+    const total = results.length;
+    saved.rounds++;
+    const key = contrastSelect.value;
+    if (total === round.length && score > (saved.best[key] ?? -1)) saved.best[key] = score;
+    store.save(saved);
+    $('[data-results-title]').textContent = `${score} de ${total}`;
+    $('[data-results-summary]').textContent = roundMessage(score, total);
+    $('[data-view="results"] [data-share]').dataset.shareText =
+      `He distinguido ${score} de ${total} pares de sonidos en inglés con Inglés Claro. ¿Lo superas?`;
+    $('[data-results-list]').replaceChildren(
+      ...results.map(({ q, ok }) => {
+        const li = document.createElement('li');
+        li.className = ok ? 'ok' : 'ko';
+        const mark = Object.assign(document.createElement('span'), {
+          className: 'mark',
+          textContent: ok ? '✓' : '✗',
+        });
+        mark.setAttribute('aria-label', ok ? 'Acierto' : 'Fallo');
+        const word = Object.assign(document.createElement('strong'), {
+          lang: 'en',
+          textContent: q.target.word,
+        });
+        const ipa = Object.assign(document.createElement('span'), {
+          textContent: `/${q.target.ipa}/`,
+        });
+        li.append(mark, word, ipa);
+        return li;
+      }),
+    );
+    show('results');
+    $('[data-results-title]').focus();
+    renderSetup();
+  }
+
+  $('[data-start]').addEventListener('click', start);
+  $('[data-again]').addEventListener('click', start);
+  $('[data-play]').addEventListener('click', () => speak(round[index]!.target.word));
+  $('[data-next]').addEventListener('click', () => {
+    index++;
+    if (index >= round.length) finish();
+    else renderQuestion();
+  });
+  $('[data-quit]').addEventListener('click', () => (results.length ? finish() : show('setup')));
+  contrastSelect.addEventListener('change', renderSetup);
+  renderSetup();
+</script>
+
+<style>
+  .center {
+    text-align: center;
+  }
+  .ipa {
+    font-family:
+      'Charis SIL', 'Doulos SIL', 'Gentium Plus', 'Lucida Sans Unicode', 'Arial Unicode MS',
+      sans-serif;
+  }
+  [data-results-title]:focus {
+    outline: none;
+  }
+</style>

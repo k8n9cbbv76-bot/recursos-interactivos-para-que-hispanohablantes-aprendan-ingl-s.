@@ -120,3 +120,13 @@ Antes de hacer commit: `npm run format && npm run build && npm test && npm run c
 - `/mi-progreso/` lleva `noindex` y está fuera del sitemap.
 - Botones de audio: componente `SpeakButton` (Web Speech API, se ocultan si no hay soporte).
 - Las tablas y fichas se generan en el HTML (buenas para SEO) y el JavaScript solo filtra.
+- `GrammarExercise` sirve también para Cambridge: props `tool`, `store` y `sectionId` (único si
+  hay varios en la página). Los ejercicios de Cambridge son la colección `cambridge`
+  (`src/data/cambridge/<examen>-parte-<n>.json`, mismo esquema que gramática; la parte 4 usa
+  `context` y `keyword`). La estructura de los exámenes está en `src/data/cambridge-exams.json`.
+- Pronunciación: `src/lib/pronunciation.ts` (rondas de pares mínimos) y datos en
+  `phonemes.json` y `minimal-pairs.json`. Emite `ic:answer` con `pronunciacion`.
+- Fichas imprimibles: lógica pura en `src/lib/worksheets.ts` (semilla fija por ficha), catálogo
+  en `src/utils/worksheets.ts`, página `src/pages/fichas/[slug].astro`. Las reglas de impresión
+  comunes (`@media print`) están al final de `global.css`; usa `.no-print` para ocultar algo
+  al imprimir.

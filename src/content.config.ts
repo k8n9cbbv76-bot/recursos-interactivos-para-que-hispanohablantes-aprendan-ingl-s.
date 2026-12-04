@@ -37,6 +37,10 @@ const gapItem = z.object({
   prompt: z.string().includes('___'),
   answers: z.array(z.string()).min(1),
   explanation: z.string(),
+  /** Frase original (en las «key word transformations» de Cambridge). */
+  context: z.string().optional(),
+  /** Palabra clave obligatoria (en mayúsculas), también de Cambridge. */
+  keyword: z.string().optional(),
 });
 const choiceItem = z.object({
   type: z.literal('choice'),
@@ -46,18 +50,26 @@ const choiceItem = z.object({
   explanation: z.string(),
 });
 
+const exerciseSchema = z
+  .object({
+    title: z.string(),
+    instructions: z.string(),
+    items: z.array(z.discriminatedUnion('type', [gapItem, choiceItem])).min(5),
+  })
+  .refine((ex) => ex.items.every((i) => i.type !== 'choice' || i.options.includes(i.answer)), {
+    message: 'En las preguntas «choice», la respuesta debe estar entre las opciones',
+  });
+
 /** Ejercicios de gramática: src/data/grammar-exercises/<mismo-nombre-que-el-tema>.json */
 const grammarExercises = defineCollection({
   loader: glob({ pattern: '*.json', base: './src/data/grammar-exercises' }),
-  schema: z
-    .object({
-      title: z.string(),
-      instructions: z.string(),
-      items: z.array(z.discriminatedUnion('type', [gapItem, choiceItem])).min(5),
-    })
-    .refine((ex) => ex.items.every((i) => i.type !== 'choice' || i.options.includes(i.answer)), {
-      message: 'En las preguntas «choice», la respuesta debe estar entre las opciones',
-    }),
+  schema: exerciseSchema,
+});
+
+/** Use of English de Cambridge: src/data/cambridge/<examen>-parte-<n>.json */
+const cambridge = defineCollection({
+  loader: glob({ pattern: '*.json', base: './src/data/cambridge' }),
+  schema: exerciseSchema,
 });
 
 const categorySlugs = CATEGORIES.map((c) => c.slug) as [string, ...string[]];
@@ -88,4 +100,4 @@ const blog = defineCollection({
   }),
 });
 
-export const collections = { grammar, grammarExercises, blog };
+export const collections = { grammar, grammarExercises, cambridge, blog };

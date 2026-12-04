@@ -2,6 +2,8 @@
  * Acceso a las colecciones de contenido (depende de Astro, por eso no vive en src/lib).
  * Se prueba con los tests e2e.
  */
+import exams from '../data/cambridge-exams.json';
+import { getWorksheets } from './worksheets';
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { CATEGORIES } from '../config/blog';
 import { SECTIONS } from '../config/navigation';
@@ -86,6 +88,15 @@ export function getOgEntries(): Promise<Map<string, OgEntry>> {
       title: 'Lista completa de verbos irregulares en inglés con traducción',
     });
     map.set('/blog/', { kicker: 'Blog', title: 'Artículos y trucos para mejorar tu inglés' });
+    for (const exam of Object.values(exams)) {
+      map.set(`/cambridge/${exam.slug}/`, {
+        kicker: 'Exámenes Cambridge',
+        title: `${exam.name} (${exam.oldName}): el examen y práctica de Use of English`,
+      });
+    }
+    for (const ws of await getWorksheets()) {
+      map.set(`/fichas/${ws.slug}/`, { kicker: 'Ficha para imprimir', title: ws.heading });
+    }
     for (const t of await getCollection('grammar', ({ data }) => !data.draft)) {
       map.set(`/gramatica/${t.id}/`, { kicker: 'Gramática inglesa', title: t.data.heading });
     }

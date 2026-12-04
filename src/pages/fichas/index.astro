@@ -1,0 +1,117 @@
+---
+/** Índice de fichas imprimibles, agrupadas por tema. */
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import { getWorksheets, WORKSHEET_CATEGORIES } from '../../utils/worksheets';
+
+const sheets = await getWorksheets();
+const groups = WORKSHEET_CATEGORIES.map((c) => ({
+  name: c,
+  items: sheets.filter((s) => s.category === c),
+})).filter((g) => g.items.length > 0);
+
+const faq = [
+  {
+    q: '¿Puedo usar las fichas en clase?',
+    a: 'Sí. Puedes imprimirlas y repartirlas a tus alumnos o subirlas en PDF a tu aula virtual, siempre gratis y sin fines comerciales. Te agradeceremos que mantengas la dirección de la web que aparece al pie.',
+  },
+  {
+    q: '¿Cómo las guardo en PDF?',
+    a: 'Pulsa «Imprimir o guardar en PDF» y, en el cuadro de impresión, elige «Guardar como PDF» como impresora. Funciona en Chrome, Edge, Firefox y Safari, también en el móvil.',
+  },
+  {
+    q: '¿Dónde están las soluciones?',
+    a: 'Al final de cada ficha, en una hoja aparte. Así puedes imprimir solo la primera página para los alumnos y quedarte la de las soluciones.',
+  },
+  {
+    q: '¿Cambian las fichas con el tiempo?',
+    a: 'Se generan a partir de los mismos datos que las herramientas de la web. Cuando añadimos verbos, false friends o ejercicios nuevos, algunas fichas pueden cambiar ligeramente.',
+  },
+];
+---
+
+<ToolLayout
+  title="Fichas de inglés para imprimir gratis, con soluciones"
+  description="Fichas de inglés gratis para imprimir o guardar en PDF: verbos irregulares, false friends, phrasal verbs, gramática y Use of English de Cambridge, con soluciones."
+  heading="Fichas de inglés para imprimir"
+  lead="Hojas de ejercicios listas para clase o para estudiar en papel. Cada una lleva las soluciones en una hoja aparte."
+  breadcrumbs={[{ label: 'Fichas', href: '/fichas/' }]}
+  section="/fichas/"
+  faq={faq}
+>
+  <div class="ws-groups">
+    {groups.map((g) => (
+      <section aria-labelledby={`g-${g.items[0]!.slug}`}>
+        <h2 id={`g-${g.items[0]!.slug}`}>{g.name}</h2>
+        <ul class="ws-list" role="list">
+          {g.items.map((s) => (
+            <li>
+              <a href={`/fichas/${s.slug}/`}>
+                <span class="ws-title">{s.heading}</span>
+                <span class="level-tag">{s.level}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+
+  <Fragment slot="content">
+    <h2>Cómo usar estas fichas</h2>
+    <p>
+      Todas las fichas siguen el mismo formato: una hoja con espacio para el nombre y la fecha, las
+      instrucciones y los ejercicios, y una hoja final con las soluciones. Están pensadas para
+      imprimir en A4 en blanco y negro.
+    </p>
+    <ul>
+      <li>
+        <strong>Si estudias por tu cuenta:</strong> haz la ficha en papel sin mirar y corrígela con
+        la hoja de soluciones. Después, repasa los fallos con la herramienta interactiva, que guarda
+        tu progreso.
+      </li>
+      <li>
+        <strong>Si das clase:</strong> imprime solo la primera página para tus alumnos. Las fichas
+        de Cambridge te sirven como calentamiento antes de un examen de práctica.
+      </li>
+    </ul>
+    <p>
+      ¿Prefieres practicar en pantalla? Tienes los mismos contenidos con corrección automática en{' '}
+      <a href="/verbos-irregulares/">verbos irregulares</a>,{' '}
+      <a href="/false-friends/">false friends</a>, <a href="/phrasal-verbs/">phrasal verbs</a>,{' '}
+      <a href="/gramatica/">gramática</a> y <a href="/cambridge/">exámenes Cambridge</a>.
+    </p>
+  </Fragment>
+</ToolLayout>
+
+<style>
+  .ws-groups {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: var(--space-l);
+  }
+  .ws-groups h2 {
+    font-size: var(--step-1);
+  }
+  .ws-list {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    display: grid;
+    gap: var(--space-xs);
+  }
+  .ws-list a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-s);
+    min-height: 2.75rem;
+    padding: var(--space-xs) var(--space-s);
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    text-decoration: none;
+  }
+  .ws-list a:hover {
+    border-color: var(--ink);
+  }
+</style>

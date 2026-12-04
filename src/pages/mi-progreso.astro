@@ -15,6 +15,7 @@ import falseFriends from '../data/false-friends.json';
 import phrasalVerbs from '../data/phrasal-verbs.json';
 import '../styles/tools.css';
 
+const cambridgeParts = await getCollection('cambridge');
 const grammarTopics = (await getCollection('grammar', ({ data }) => !data.draft)).sort(
   (a, b) => a.data.order - b.data.order,
 );
@@ -54,6 +55,20 @@ const tools = [
     title: 'Test de nivel',
     href: '/test-de-nivel/',
     extraLabel: 'Último resultado',
+    extraTotal: 0,
+  },
+  {
+    key: 'cambridge',
+    title: 'Exámenes Cambridge',
+    href: '/cambridge/',
+    extraLabel: 'Partes practicadas',
+    extraTotal: cambridgeParts.length,
+  },
+  {
+    key: 'pronunciacion',
+    title: 'Pronunciación',
+    href: '/pronunciacion/',
+    extraLabel: 'Rondas hechas',
     extraTotal: 0,
   },
 ];
@@ -276,6 +291,10 @@ const weekdays = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
   // Datos de otras herramientas (para «dominados», temas y último test).
   const srsStore = (name: string) => createStore(name, () => ({ srs: {} as SrsMap }));
   const grammarStore = createStore('grammar', () => ({ results: {} as Record<string, unknown> }));
+  const cambridgeStore = createStore('cambridge', () => ({
+    results: {} as Record<string, unknown>,
+  }));
+  const pronunciationStore = createStore('pronunciation', () => ({ rounds: 0 }));
   const levelStore = createStore('level-test', () => ({
     history: [] as { level: string; date: number }[],
   }));
@@ -340,6 +359,7 @@ const weekdays = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
       'false-friends': String(masteredIn('false-friends')),
       'phrasal-verbs': String(masteredIn('phrasal-verbs')),
       gramatica: String(Object.keys(grammarStore.load().results).length),
+      cambridge: String(Object.keys(cambridgeStore.load().results).length),
     };
     for (const card of root.querySelectorAll<HTMLElement>('[data-tool]')) {
       const key = card.dataset.tool!;
@@ -353,6 +373,8 @@ const weekdays = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
         extraEl.textContent = last
           ? `${last.level} (${new Date(last.date).toLocaleDateString('es-ES')})`
           : '–';
+      } else if (key === 'pronunciacion') {
+        extraEl.textContent = nf.format(pronunciationStore.load().rounds);
       } else {
         extraEl.textContent = `${extra[key] ?? 0} / ${total}`;
       }

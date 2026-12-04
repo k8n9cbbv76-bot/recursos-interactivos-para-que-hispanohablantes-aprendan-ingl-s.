@@ -13,6 +13,9 @@ Cómo leer la tabla:
 
 Ya escritos como borradores: n.º 21, 41 y 42 (marcados con ✅).
 
+Idea extra: los artículos de gramática pueden enlazar también a su **ficha imprimible**
+(`/fichas/gramatica-<tema>/`), que suele buscarse como «ejercicios de … para imprimir».
+
 ## Gramática
 
 | N.º | Título propuesto                                           | Búsqueda principal                 | Enlaza a                                 | Prioridad |
@@ -60,13 +63,13 @@ Ya escritos como borradores: n.º 21, 41 y 42 (marcados con ✅).
 
 ## Pronunciación
 
-| N.º | Título propuesto                                              | Búsqueda principal               | Enlaza a               | Prioridad |
-| --- | ------------------------------------------------------------- | -------------------------------- | ---------------------- | --------- |
-| 36  | Cómo pronunciar la terminación «-ed» del pasado               | pronunciación ed pasado          | `/verbos-irregulares/` | ★★★       |
-| 37  | La «th» en inglés: los dos sonidos y cómo hacerlos            | pronunciar th                    | `/test-de-nivel/`      | ★★        |
-| 38  | «Ship» y «sheep»: la diferencia entre vocales cortas y largas | vocales largas y cortas inglés   | `/test-de-nivel/`      | ★★        |
-| 39  | El alfabeto fonético (IPA) explicado para hispanohablantes    | alfabeto fonético inglés         | `/phrasal-verbs/`      | ★★        |
-| 40  | Las palabras en inglés que (casi) todos pronunciamos mal      | palabras difíciles de pronunciar | `/false-friends/`      | ★★★       |
+| N.º | Título propuesto                                              | Búsqueda principal               | Enlaza a          | Prioridad |
+| --- | ------------------------------------------------------------- | -------------------------------- | ----------------- | --------- |
+| 36  | Cómo pronunciar la terminación «-ed» del pasado               | pronunciación ed pasado          | `/pronunciacion/` | ★★★       |
+| 37  | La «th» en inglés: los dos sonidos y cómo hacerlos            | pronunciar th                    | `/pronunciacion/` | ★★        |
+| 38  | «Ship» y «sheep»: la diferencia entre vocales cortas y largas | vocales largas y cortas inglés   | `/pronunciacion/` | ★★        |
+| 39  | El alfabeto fonético (IPA) explicado para hispanohablantes    | alfabeto fonético inglés         | `/pronunciacion/` | ★★        |
+| 40  | Las palabras en inglés que (casi) todos pronunciamos mal      | palabras difíciles de pronunciar | `/pronunciacion/` | ★★★       |
 
 ## Consejos para aprender
 
@@ -81,12 +84,12 @@ Ya escritos como borradores: n.º 21, 41 y 42 (marcados con ✅).
 
 ## Exámenes oficiales
 
-| N.º | Título propuesto                                           | Búsqueda principal         | Enlaza a          | Prioridad |
-| --- | ---------------------------------------------------------- | -------------------------- | ----------------- | --------- |
-| 47  | B2 First (FCE): estructura del examen y cómo aprobarlo     | b2 first estructura        | `/test-de-nivel/` | ★★★       |
-| 48  | C1 Advanced (CAE): todo lo que tienes que saber            | c1 advanced examen         | `/test-de-nivel/` | ★★★       |
-| 49  | Cómo escribir un «essay» para Cambridge B2 y C1            | essay b2 first             | `/gramatica/`     | ★★★       |
-| 50  | Cambridge, EOI o Aptis: ¿qué examen de inglés me conviene? | qué examen de inglés hacer | `/test-de-nivel/` | ★★        |
+| N.º | Título propuesto                                           | Búsqueda principal         | Enlaza a                  | Prioridad |
+| --- | ---------------------------------------------------------- | -------------------------- | ------------------------- | --------- |
+| 47  | B2 First (FCE): estructura del examen y cómo aprobarlo     | b2 first estructura        | `/cambridge/b2-first/`    | ★★★       |
+| 48  | C1 Advanced (CAE): todo lo que tienes que saber            | c1 advanced examen         | `/cambridge/c1-advanced/` | ★★★       |
+| 49  | Cómo escribir un «essay» para Cambridge B2 y C1            | essay b2 first             | `/cambridge/`             | ★★★       |
+| 50  | Cambridge, EOI o Aptis: ¿qué examen de inglés me conviene? | qué examen de inglés hacer | `/cambridge/`             | ★★        |
 
 ## Consejos para escribir cada artículo
 

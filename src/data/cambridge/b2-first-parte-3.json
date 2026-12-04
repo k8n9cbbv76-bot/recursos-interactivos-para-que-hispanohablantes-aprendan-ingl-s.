@@ -1,0 +1,54 @@
+{
+  "title": "B2 First · Part 3: Word formation",
+  "instructions": "Escribe la forma correcta de la palabra en mayúsculas (sustantivo, adjetivo, adverbio, con prefijo…).",
+  "items": [
+    {
+      "type": "gap",
+      "prompt": "The ___ of the new bridge took three years. (CONSTRUCT)",
+      "answers": ["construction"],
+      "explanation": "Después de «the» hace falta un sustantivo: construct → construction."
+    },
+    {
+      "type": "gap",
+      "prompt": "It was very ___ of you to leave the door open. (CARE)",
+      "answers": ["careless"],
+      "explanation": "El sentido es negativo: care → careless (descuidado)."
+    },
+    {
+      "type": "gap",
+      "prompt": "She gave a really ___ answer to the question. (IMPRESS)",
+      "answers": ["impressive"],
+      "explanation": "Antes de un sustantivo va un adjetivo: impressive."
+    },
+    {
+      "type": "gap",
+      "prompt": "There has been a big ___ in the number of tourists. (GROW)",
+      "answers": ["growth", "increase"],
+      "explanation": "Sustantivo de «grow»: growth (crecimiento)."
+    },
+    {
+      "type": "gap",
+      "prompt": "I'm afraid your answer is ___. (CORRECT)",
+      "answers": ["incorrect"],
+      "explanation": "«I'm afraid» anuncia algo negativo: prefijo in-."
+    },
+    {
+      "type": "gap",
+      "prompt": "He spoke ___ about his experiences abroad. (ENTHUSIASM)",
+      "answers": ["enthusiastically"],
+      "explanation": "Modifica al verbo «spoke»: adverbio terminado en -ally."
+    },
+    {
+      "type": "gap",
+      "prompt": "Air ___ is a serious problem in many cities. (POLLUTE)",
+      "answers": ["pollution"],
+      "explanation": "Sustantivo: pollute → pollution."
+    },
+    {
+      "type": "gap",
+      "prompt": "Everyone admired her ___ in such a difficult situation. (BRAVE)",
+      "answers": ["bravery"],
+      "explanation": "Sustantivo de «brave»: bravery (valentía)."
+    }
+  ]
+}

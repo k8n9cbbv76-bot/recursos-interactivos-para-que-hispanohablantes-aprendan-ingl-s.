@@ -38,6 +38,11 @@ npm run preview  # la sirve en http://localhost:4321
 | Temas de gramática (explicación)             | `src/content/grammar/*.mdx`         |
 | Ejercicios de cada tema de gramática         | `src/data/grammar-exercises/*.json` |
 | Preguntas del test de nivel                  | `src/data/level-test.json`          |
+| Exámenes Cambridge (estructura y notas)      | `src/data/cambridge-exams.json`     |
+| Ejercicios de Use of English                 | `src/data/cambridge/*.json`         |
+| Sonidos del inglés (tabla IPA)               | `src/data/phonemes.json`            |
+| Pares mínimos de pronunciación               | `src/data/minimal-pairs.json`       |
+| Fichas imprimibles (qué fichas hay)          | `src/utils/worksheets.ts`           |
 | Artículos del blog                           | `src/content/blog/*.mdx`            |
 | Categorías del blog                          | `src/config/blog.ts`                |
 | Ideas para nuevos artículos                  | `docs/ideas-para-el-blog.md`        |
@@ -211,6 +216,37 @@ Cada herramienta, tema de gramática y artículo tiene su propia imagen (la que 
 el enlace en WhatsApp, X o LinkedIn). Se dibujan solas al generar la web, con el título de la
 página, en la carpeta `/og/`. Las demás páginas usan `public/og-default.png`.
 
+### Ejercicios de Cambridge (Use of English)
+
+Hay un archivo por examen y parte: `src/data/cambridge/b2-first-parte-1.json` …
+`c1-advanced-parte-4.json`. Tienen la misma forma que los ejercicios de gramática:
+
+- **Parte 1** (elección múltiple): preguntas `choice` con cuatro opciones.
+- **Partes 2 y 3** (open cloze y word formation): preguntas `gap`. En la parte 3, la palabra de
+  partida va al final entre paréntesis y en mayúsculas: `"… (CARE)"`.
+- **Parte 4** (key word transformations): preguntas `gap` con dos campos más, `context` (la frase
+  original) y `keyword` (la palabra clave en mayúsculas). Todas las respuestas aceptadas deben
+  contener la palabra clave sin cambiarla.
+
+La estructura de cada examen (tiempos, partes, notas) está en `src/data/cambridge-exams.json`.
+Comprueba siempre los datos con la web oficial de Cambridge cuando cambie el formato.
+
+### Pronunciación
+
+- `src/data/phonemes.json`: los 44 sonidos, con su símbolo IPA, ejemplos y un consejo opcional
+  (`tip`) para hispanohablantes.
+- `src/data/minimal-pairs.json`: grupos de pares mínimos. Cada grupo tiene un `id` (minúsculas y
+  guiones), su nombre, un consejo y al menos 5 pares `{"a": {"word", "ipa"}, "b": {"word", "ipa"}}`.
+  Evita palabras con dos pronunciaciones (como _live_ o _read_), porque la voz del navegador
+  podría leer la otra.
+
+### Fichas imprimibles
+
+Se generan **solas** a partir de los datos de la web: si añades verbos, false friends, phrasal
+verbs, temas de gramática o ejercicios de Cambridge, las fichas los incluyen en la siguiente
+publicación. La lista de fichas (y sus títulos) está en `src/utils/worksheets.ts`. Cada ficha sale
+siempre igual al imprimirla, para que un profesor pueda repartirla varias veces.
+
 ### Puntos, rachas y medallas
 
 Cada respuesta en cualquier herramienta suma puntos (10 si aciertas, 2 si fallas, por
@@ -293,7 +329,7 @@ npm run build && npm test && npm run check:links && npm run test:e2e
 - [x] **Fase 4** · Blog (3 borradores y 50 ideas), imágenes para redes automáticas, RSS y SEO completo.
 - [x] **Fase 5** · Puntos, niveles, rachas, objetivo diario, 12 medallas, «Mi progreso» (con copia de seguridad) y botón de compartir.
 - [x] **Fase 6** · Anuncios (4 ubicaciones con espacio reservado), consentimiento (mensaje de Google + Consent Mode v2), GA4 tras el consentimiento, Cloudflare Web Analytics y `ads.txt` automático.
-- [ ] **Fase 7** · Cambridge, pronunciación y fichas imprimibles.
+- [x] **Fase 7** · Cambridge (B2 First y C1 Advanced, con 64 preguntas de Use of English), pronunciación (44 sonidos y 69 pares mínimos con audio) y 19 fichas imprimibles con soluciones.
 - [ ] **Fase 8** · Auditoría final y lista de pasos para solicitar AdSense.
 
 ## 6. Utilidades

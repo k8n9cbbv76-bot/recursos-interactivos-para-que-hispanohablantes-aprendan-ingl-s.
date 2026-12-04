@@ -1,0 +1,194 @@
+---
+/** Pronunciación: tabla de sonidos (IPA) y ejercicio de pares mínimos. */
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import MinimalPairsQuiz from '../../components/pronunciation/MinimalPairsQuiz.astro';
+import SpeakButton from '../../components/SpeakButton.astro';
+import phonemes from '../../data/phonemes.json';
+
+const GROUPS = [
+  { type: 'vowel', title: 'Vocales', id: 'vocales' },
+  { type: 'diphthong', title: 'Diptongos', id: 'diptongos' },
+  { type: 'consonant', title: 'Consonantes', id: 'consonantes' },
+] as const;
+
+const faq = [
+  {
+    q: '¿Qué acento enseñáis, británico o americano?',
+    a: 'Las transcripciones siguen el inglés británico estándar, que es el que suelen usar los diccionarios y libros de texto en España. Las diferencias con el americano están sobre todo en la «r» final y en algunas vocales, pero los contrastes de esta página son iguales en los dos acentos.',
+  },
+  {
+    q: '¿Por qué la voz suena un poco robótica?',
+    a: 'Porque usamos la voz sintética de tu propio dispositivo: así la página carga rápido y no envía nada a ningún servidor. Según el navegador y el sistema, la voz será más o menos natural. Si no oyes nada, prueba el modo «Leer la transcripción».',
+  },
+  {
+    q: '¿Merece la pena aprender el alfabeto fonético?',
+    a: 'Sí. Con solo los símbolos de esta tabla podrás leer la pronunciación de cualquier palabra en un diccionario, sin depender del audio. Es especialmente útil en inglés, donde la ortografía engaña tanto.',
+  },
+  {
+    q: '¿Cómo puedo mejorar mi pronunciación por mi cuenta?',
+    a: 'Escucha mucho y repite en voz alta imitando el ritmo (la técnica del «shadowing»). Grábate y compárate con el original. Y céntrate primero en los sonidos que cambian el significado, como los pares mínimos de esta página: son los que provocan malentendidos.',
+  },
+];
+---
+
+<ToolLayout
+  title="Pronunciación en inglés: sonidos, IPA y pares mínimos con audio"
+  description="Aprende la pronunciación inglesa: los 44 sonidos con su símbolo IPA y audio, consejos para hispanohablantes y un ejercicio de pares mínimos (ship / sheep)."
+  heading="Pronunciación en inglés"
+  lead="Los sonidos que más nos cuestan a los hispanohablantes, con su símbolo fonético, ejemplos con audio y un ejercicio para entrenar el oído."
+  breadcrumbs={[{ label: 'Pronunciación', href: '/pronunciacion/' }]}
+  section="/pronunciacion/"
+  faq={faq}
+  learning={{
+    teaches: 'Pronunciación inglesa: fonemas, alfabeto fonético internacional y pares mínimos',
+    levels: ['A1', 'A2', 'B1', 'B2', 'C1'],
+  }}
+>
+  <MinimalPairsQuiz />
+
+  <Fragment slot="content">
+    <h2>Por qué la pronunciación inglesa cuesta tanto</h2>
+    <p>
+      El español tiene 5 vocales; el inglés, según cómo se cuenten, unas 20 entre vocales y
+      diptongos. Además, en inglés la ortografía no dice cómo se pronuncia una palabra: la «ea»
+      suena distinto en
+      <span lang="en">bread</span>, <span lang="en">meat</span> y <span lang="en">great</span>. Por
+      eso los diccionarios usan el <strong>Alfabeto Fonético Internacional (IPA)</strong>: un
+      símbolo para cada sonido.
+    </p>
+
+    <h2>Los 44 sonidos del inglés</h2>
+    <p>
+      Pulsa el altavoz para oír el primer ejemplo de cada sonido. Los consejos están pensados para
+      hispanohablantes: compara con sonidos que ya conoces.
+    </p>
+    {GROUPS.map((g) => (
+      <>
+        <h3 id={g.id}>{g.title}</h3>
+        <div class="table-wrap">
+          <table class="phonemes">
+            <caption class="visually-hidden">{g.title} del inglés con ejemplos</caption>
+            <thead>
+              <tr>
+                <th scope="col">Sonido</th>
+                <th scope="col">Ejemplos</th>
+                <th scope="col">Consejo</th>
+              </tr>
+            </thead>
+            <tbody>
+              {phonemes
+                .filter((p) => p.type === g.type)
+                .map((p) => (
+                  <tr>
+                    <th scope="row" class="ipa">
+                      /{p.ipa}/
+                    </th>
+                    <td>
+                      <span class="examples">
+                        <SpeakButton text={p.examples[0]!} size="sm" />
+                        <span lang="en">{p.examples.join(', ')}</span>
+                      </span>
+                    </td>
+                    <td>{'tip' in p ? p.tip : ''}</td>
+                  </tr>
+                ))}
+            </tbody>
+          </table>
+        </div>
+      </>
+    ))}
+
+    <h2>La schwa /ə/: el sonido más frecuente</h2>
+    <p>
+      En inglés, las sílabas sin acento se «debilitan» y su vocal se convierte casi siempre en
+      <strong>schwa</strong>: un sonido neutro y relajado. Por eso <span lang="en">banana</span> no
+      suena «ba-na-na», sino /bəˈnɑːnə/, y <span lang="en">teacher</span> suena /ˈtiːtʃə/. Si
+      pronuncias todas las vocales con claridad, como en español, se te entenderá, pero sonarás muy
+      extranjero.
+    </p>
+
+    <h2>El acento de palabra</h2>
+    <p>
+      Cada palabra tiene una sílaba más fuerte, y cambiarla puede cambiar el significado:
+      <span lang="en">
+        a <strong>RE</strong>cord
+      </span>{' '}
+      (un disco, sustantivo) frente a
+      <span lang="en">
+        to re<strong>CORD</strong>
+      </span>{' '}
+      (grabar, verbo). En los diccionarios, el acento se marca con una comilla alta antes de la
+      sílaba fuerte: /ˈrekɔːd/ y /rɪˈkɔːd/.
+    </p>
+
+    <h2>Cómo se pronuncia la terminación -ed</h2>
+    <p>
+      El pasado de los verbos regulares tiene tres pronunciaciones, y depende del último sonido del
+      verbo:
+    </p>
+    <table>
+      <caption class="visually-hidden">Pronunciación de -ed</caption>
+      <thead>
+        <tr>
+          <th scope="col">Sonido</th>
+          <th scope="col">Cuándo</th>
+          <th scope="col">Ejemplos</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row" class="ipa">
+            /ɪd/
+          </th>
+          <td>Si el verbo acaba en /t/ o /d/ (se añade una sílaba)</td>
+          <td lang="en">wanted, needed, decided</td>
+        </tr>
+        <tr>
+          <th scope="row" class="ipa">
+            /t/
+          </th>
+          <td>Si acaba en sonido sordo: /p/, /k/, /f/, /s/, /ʃ/, /tʃ/</td>
+          <td lang="en">stopped, worked, laughed, watched</td>
+        </tr>
+        <tr>
+          <th scope="row" class="ipa">
+            /d/
+          </th>
+          <td>En el resto de casos (vocales y sonidos sonoros)</td>
+          <td lang="en">played, lived, opened, called</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>
+      El error más típico es añadir siempre una sílaba: «work-ed». Solo se hace con /ɪd/. Practica
+      los pasados en la herramienta de <a href="/verbos-irregulares/">verbos irregulares</a>, donde
+      además puedes escuchar cada forma.
+    </p>
+
+    <h2>Qué son los pares mínimos</h2>
+    <p>
+      Son dos palabras que solo se diferencian en un sonido, como <span lang="en">ship</span>{' '}
+      (barco) y<span lang="en">sheep</span> (oveja). Entrenar el oído con ellos es la forma más
+      rápida de aprender a distinguir —y después a pronunciar— los sonidos que no existen en
+      español.
+    </p>
+  </Fragment>
+</ToolLayout>
+
+<style>
+  .table-wrap {
+    overflow-x: auto;
+  }
+  .ipa {
+    font-family:
+      'Charis SIL', 'Doulos SIL', 'Gentium Plus', 'Lucida Sans Unicode', 'Arial Unicode MS',
+      sans-serif;
+    font-size: var(--step-1);
+    white-space: nowrap;
+  }
+  .examples {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2xs);
+  }
+</style>

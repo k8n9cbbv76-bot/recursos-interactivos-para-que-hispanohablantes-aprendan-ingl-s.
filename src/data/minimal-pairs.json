@@ -1,0 +1,790 @@
+{
+  "contrasts": [
+    {
+      "id": "i-ii",
+      "label": "/ɪ/ – /iː/",
+      "name": "Vocal corta y larga (ship / sheep)",
+      "tip": "La /iː/ es larga y con los labios estirados; la /ɪ/ es corta y relajada.",
+      "pairs": [
+        {
+          "a": {
+            "word": "ship",
+            "ipa": "ʃɪp"
+          },
+          "b": {
+            "word": "sheep",
+            "ipa": "ʃiːp"
+          }
+        },
+        {
+          "a": {
+            "word": "sit",
+            "ipa": "sɪt"
+          },
+          "b": {
+            "word": "seat",
+            "ipa": "siːt"
+          }
+        },
+        {
+          "a": {
+            "word": "fit",
+            "ipa": "fɪt"
+          },
+          "b": {
+            "word": "feet",
+            "ipa": "fiːt"
+          }
+        },
+        {
+          "a": {
+            "word": "fill",
+            "ipa": "fɪl"
+          },
+          "b": {
+            "word": "feel",
+            "ipa": "fiːl"
+          }
+        },
+        {
+          "a": {
+            "word": "hit",
+            "ipa": "hɪt"
+          },
+          "b": {
+            "word": "heat",
+            "ipa": "hiːt"
+          }
+        },
+        {
+          "a": {
+            "word": "bit",
+            "ipa": "bɪt"
+          },
+          "b": {
+            "word": "beat",
+            "ipa": "biːt"
+          }
+        },
+        {
+          "a": {
+            "word": "chip",
+            "ipa": "tʃɪp"
+          },
+          "b": {
+            "word": "cheap",
+            "ipa": "tʃiːp"
+          }
+        },
+        {
+          "a": {
+            "word": "still",
+            "ipa": "stɪl"
+          },
+          "b": {
+            "word": "steal",
+            "ipa": "stiːl"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ae-a",
+      "label": "/æ/ – /ʌ/",
+      "name": "«a» abierta y «a» relajada (cat / cut)",
+      "tip": "La /æ/ abre mucho la boca; la /ʌ/ es corta y relajada.",
+      "pairs": [
+        {
+          "a": {
+            "word": "cat",
+            "ipa": "kæt"
+          },
+          "b": {
+            "word": "cut",
+            "ipa": "kʌt"
+          }
+        },
+        {
+          "a": {
+            "word": "bag",
+            "ipa": "bæɡ"
+          },
+          "b": {
+            "word": "bug",
+            "ipa": "bʌɡ"
+          }
+        },
+        {
+          "a": {
+            "word": "hat",
+            "ipa": "hæt"
+          },
+          "b": {
+            "word": "hut",
+            "ipa": "hʌt"
+          }
+        },
+        {
+          "a": {
+            "word": "cap",
+            "ipa": "kæp"
+          },
+          "b": {
+            "word": "cup",
+            "ipa": "kʌp"
+          }
+        },
+        {
+          "a": {
+            "word": "ran",
+            "ipa": "ræn"
+          },
+          "b": {
+            "word": "run",
+            "ipa": "rʌn"
+          }
+        },
+        {
+          "a": {
+            "word": "match",
+            "ipa": "mætʃ"
+          },
+          "b": {
+            "word": "much",
+            "ipa": "mʌtʃ"
+          }
+        },
+        {
+          "a": {
+            "word": "bad",
+            "ipa": "bæd"
+          },
+          "b": {
+            "word": "bud",
+            "ipa": "bʌd"
+          }
+        }
+      ]
+    },
+    {
+      "id": "u-uu",
+      "label": "/ʊ/ – /uː/",
+      "name": "«u» corta y larga (full / fool)",
+      "tip": "La /uː/ es larga y con los labios apretados; la /ʊ/ es corta.",
+      "pairs": [
+        {
+          "a": {
+            "word": "full",
+            "ipa": "fʊl"
+          },
+          "b": {
+            "word": "fool",
+            "ipa": "fuːl"
+          }
+        },
+        {
+          "a": {
+            "word": "pull",
+            "ipa": "pʊl"
+          },
+          "b": {
+            "word": "pool",
+            "ipa": "puːl"
+          }
+        },
+        {
+          "a": {
+            "word": "look",
+            "ipa": "lʊk"
+          },
+          "b": {
+            "word": "Luke",
+            "ipa": "luːk"
+          }
+        },
+        {
+          "a": {
+            "word": "soot",
+            "ipa": "sʊt"
+          },
+          "b": {
+            "word": "suit",
+            "ipa": "suːt"
+          }
+        },
+        {
+          "a": {
+            "word": "hood",
+            "ipa": "hʊd"
+          },
+          "b": {
+            "word": "who'd",
+            "ipa": "huːd"
+          }
+        }
+      ]
+    },
+    {
+      "id": "e-ae",
+      "label": "/e/ – /æ/",
+      "name": "«e» y «a» abierta (bed / bad)",
+      "tip": "Para la /æ/ baja la mandíbula mucho más que para la /e/.",
+      "pairs": [
+        {
+          "a": {
+            "word": "bed",
+            "ipa": "bed"
+          },
+          "b": {
+            "word": "bad",
+            "ipa": "bæd"
+          }
+        },
+        {
+          "a": {
+            "word": "men",
+            "ipa": "men"
+          },
+          "b": {
+            "word": "man",
+            "ipa": "mæn"
+          }
+        },
+        {
+          "a": {
+            "word": "pen",
+            "ipa": "pen"
+          },
+          "b": {
+            "word": "pan",
+            "ipa": "pæn"
+          }
+        },
+        {
+          "a": {
+            "word": "said",
+            "ipa": "sed"
+          },
+          "b": {
+            "word": "sad",
+            "ipa": "sæd"
+          }
+        },
+        {
+          "a": {
+            "word": "lend",
+            "ipa": "lend"
+          },
+          "b": {
+            "word": "land",
+            "ipa": "lænd"
+          }
+        },
+        {
+          "a": {
+            "word": "then",
+            "ipa": "ðen"
+          },
+          "b": {
+            "word": "than",
+            "ipa": "ðæn"
+          }
+        }
+      ]
+    },
+    {
+      "id": "o-oo",
+      "label": "/ɒ/ – /ɔː/",
+      "name": "«o» corta y larga (cot / caught)",
+      "tip": "La /ɔː/ es larga y con los labios muy redondeados.",
+      "pairs": [
+        {
+          "a": {
+            "word": "cot",
+            "ipa": "kɒt"
+          },
+          "b": {
+            "word": "caught",
+            "ipa": "kɔːt"
+          }
+        },
+        {
+          "a": {
+            "word": "not",
+            "ipa": "nɒt"
+          },
+          "b": {
+            "word": "nought",
+            "ipa": "nɔːt"
+          }
+        },
+        {
+          "a": {
+            "word": "pot",
+            "ipa": "pɒt"
+          },
+          "b": {
+            "word": "port",
+            "ipa": "pɔːt"
+          }
+        },
+        {
+          "a": {
+            "word": "shot",
+            "ipa": "ʃɒt"
+          },
+          "b": {
+            "word": "short",
+            "ipa": "ʃɔːt"
+          }
+        },
+        {
+          "a": {
+            "word": "spot",
+            "ipa": "spɒt"
+          },
+          "b": {
+            "word": "sport",
+            "ipa": "spɔːt"
+          }
+        }
+      ]
+    },
+    {
+      "id": "b-v",
+      "label": "/b/ – /v/",
+      "name": "b y v (berry / very)",
+      "tip": "En la /v/ los dientes tocan el labio inferior; en la /b/ se juntan los dos labios.",
+      "pairs": [
+        {
+          "a": {
+            "word": "berry",
+            "ipa": "ˈberi"
+          },
+          "b": {
+            "word": "very",
+            "ipa": "ˈveri"
+          }
+        },
+        {
+          "a": {
+            "word": "ban",
+            "ipa": "bæn"
+          },
+          "b": {
+            "word": "van",
+            "ipa": "væn"
+          }
+        },
+        {
+          "a": {
+            "word": "best",
+            "ipa": "best"
+          },
+          "b": {
+            "word": "vest",
+            "ipa": "vest"
+          }
+        },
+        {
+          "a": {
+            "word": "boat",
+            "ipa": "bəʊt"
+          },
+          "b": {
+            "word": "vote",
+            "ipa": "vəʊt"
+          }
+        },
+        {
+          "a": {
+            "word": "bet",
+            "ipa": "bet"
+          },
+          "b": {
+            "word": "vet",
+            "ipa": "vet"
+          }
+        },
+        {
+          "a": {
+            "word": "curb",
+            "ipa": "kɜːb"
+          },
+          "b": {
+            "word": "curve",
+            "ipa": "kɜːv"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s-th",
+      "label": "/s/ – /θ/",
+      "name": "s y z española (sink / think)",
+      "tip": "Para la /θ/ saca un poco la lengua entre los dientes.",
+      "pairs": [
+        {
+          "a": {
+            "word": "sink",
+            "ipa": "sɪŋk"
+          },
+          "b": {
+            "word": "think",
+            "ipa": "θɪŋk"
+          }
+        },
+        {
+          "a": {
+            "word": "sick",
+            "ipa": "sɪk"
+          },
+          "b": {
+            "word": "thick",
+            "ipa": "θɪk"
+          }
+        },
+        {
+          "a": {
+            "word": "mouse",
+            "ipa": "maʊs"
+          },
+          "b": {
+            "word": "mouth",
+            "ipa": "maʊθ"
+          }
+        },
+        {
+          "a": {
+            "word": "sum",
+            "ipa": "sʌm"
+          },
+          "b": {
+            "word": "thumb",
+            "ipa": "θʌm"
+          }
+        },
+        {
+          "a": {
+            "word": "pass",
+            "ipa": "pɑːs"
+          },
+          "b": {
+            "word": "path",
+            "ipa": "pɑːθ"
+          }
+        },
+        {
+          "a": {
+            "word": "worse",
+            "ipa": "wɜːs"
+          },
+          "b": {
+            "word": "worth",
+            "ipa": "wɜːθ"
+          }
+        }
+      ]
+    },
+    {
+      "id": "d-dh",
+      "label": "/d/ – /ð/",
+      "name": "d y th sonora (day / they)",
+      "tip": "Para la /ð/ la lengua asoma entre los dientes, sin dar un golpe.",
+      "pairs": [
+        {
+          "a": {
+            "word": "day",
+            "ipa": "deɪ"
+          },
+          "b": {
+            "word": "they",
+            "ipa": "ðeɪ"
+          }
+        },
+        {
+          "a": {
+            "word": "dare",
+            "ipa": "deə"
+          },
+          "b": {
+            "word": "there",
+            "ipa": "ðeə"
+          }
+        },
+        {
+          "a": {
+            "word": "dough",
+            "ipa": "dəʊ"
+          },
+          "b": {
+            "word": "though",
+            "ipa": "ðəʊ"
+          }
+        },
+        {
+          "a": {
+            "word": "den",
+            "ipa": "den"
+          },
+          "b": {
+            "word": "then",
+            "ipa": "ðen"
+          }
+        },
+        {
+          "a": {
+            "word": "udder",
+            "ipa": "ˈʌdə"
+          },
+          "b": {
+            "word": "other",
+            "ipa": "ˈʌðə"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sh-ch",
+      "label": "/ʃ/ – /tʃ/",
+      "name": "sh y ch (ship / chip)",
+      "tip": "La /tʃ/ empieza con un pequeño golpe de lengua, como la «ch» española; la /ʃ/ es un soplo continuo.",
+      "pairs": [
+        {
+          "a": {
+            "word": "ship",
+            "ipa": "ʃɪp"
+          },
+          "b": {
+            "word": "chip",
+            "ipa": "tʃɪp"
+          }
+        },
+        {
+          "a": {
+            "word": "share",
+            "ipa": "ʃeə"
+          },
+          "b": {
+            "word": "chair",
+            "ipa": "tʃeə"
+          }
+        },
+        {
+          "a": {
+            "word": "shoes",
+            "ipa": "ʃuːz"
+          },
+          "b": {
+            "word": "choose",
+            "ipa": "tʃuːz"
+          }
+        },
+        {
+          "a": {
+            "word": "wash",
+            "ipa": "wɒʃ"
+          },
+          "b": {
+            "word": "watch",
+            "ipa": "wɒtʃ"
+          }
+        },
+        {
+          "a": {
+            "word": "cash",
+            "ipa": "kæʃ"
+          },
+          "b": {
+            "word": "catch",
+            "ipa": "kætʃ"
+          }
+        },
+        {
+          "a": {
+            "word": "sheep",
+            "ipa": "ʃiːp"
+          },
+          "b": {
+            "word": "cheap",
+            "ipa": "tʃiːp"
+          }
+        }
+      ]
+    },
+    {
+      "id": "j-dj",
+      "label": "/j/ – /dʒ/",
+      "name": "y y j inglesa (yet / jet)",
+      "tip": "La /j/ es suave, como la «i» de «hielo»; la /dʒ/ es una «ch» con vibración.",
+      "pairs": [
+        {
+          "a": {
+            "word": "yet",
+            "ipa": "jet"
+          },
+          "b": {
+            "word": "jet",
+            "ipa": "dʒet"
+          }
+        },
+        {
+          "a": {
+            "word": "yes",
+            "ipa": "jes"
+          },
+          "b": {
+            "word": "Jess",
+            "ipa": "dʒes"
+          }
+        },
+        {
+          "a": {
+            "word": "yolk",
+            "ipa": "jəʊk"
+          },
+          "b": {
+            "word": "joke",
+            "ipa": "dʒəʊk"
+          }
+        },
+        {
+          "a": {
+            "word": "year",
+            "ipa": "jɪə"
+          },
+          "b": {
+            "word": "jeer",
+            "ipa": "dʒɪə"
+          }
+        },
+        {
+          "a": {
+            "word": "Yale",
+            "ipa": "jeɪl"
+          },
+          "b": {
+            "word": "jail",
+            "ipa": "dʒeɪl"
+          }
+        }
+      ]
+    },
+    {
+      "id": "s-z",
+      "label": "/s/ – /z/",
+      "name": "s sorda y sonora (price / prize)",
+      "tip": "La /z/ hace vibrar la garganta: pon la mano en el cuello y nótalo.",
+      "pairs": [
+        {
+          "a": {
+            "word": "price",
+            "ipa": "praɪs"
+          },
+          "b": {
+            "word": "prize",
+            "ipa": "praɪz"
+          }
+        },
+        {
+          "a": {
+            "word": "bus",
+            "ipa": "bʌs"
+          },
+          "b": {
+            "word": "buzz",
+            "ipa": "bʌz"
+          }
+        },
+        {
+          "a": {
+            "word": "sip",
+            "ipa": "sɪp"
+          },
+          "b": {
+            "word": "zip",
+            "ipa": "zɪp"
+          }
+        },
+        {
+          "a": {
+            "word": "rice",
+            "ipa": "raɪs"
+          },
+          "b": {
+            "word": "rise",
+            "ipa": "raɪz"
+          }
+        },
+        {
+          "a": {
+            "word": "place",
+            "ipa": "pleɪs"
+          },
+          "b": {
+            "word": "plays",
+            "ipa": "pleɪz"
+          }
+        }
+      ]
+    },
+    {
+      "id": "n-ng",
+      "label": "/n/ – /ŋ/",
+      "name": "n y ng (thin / thing)",
+      "tip": "En la /ŋ/ la parte de atrás de la lengua toca el paladar; no se pronuncia la «g».",
+      "pairs": [
+        {
+          "a": {
+            "word": "thin",
+            "ipa": "θɪn"
+          },
+          "b": {
+            "word": "thing",
+            "ipa": "θɪŋ"
+          }
+        },
+        {
+          "a": {
+            "word": "win",
+            "ipa": "wɪn"
+          },
+          "b": {
+            "word": "wing",
+            "ipa": "wɪŋ"
+          }
+        },
+        {
+          "a": {
+            "word": "ran",
+            "ipa": "ræn"
+          },
+          "b": {
+            "word": "rang",
+            "ipa": "ræŋ"
+          }
+        },
+        {
+          "a": {
+            "word": "sin",
+            "ipa": "sɪn"
+          },
+          "b": {
+            "word": "sing",
+            "ipa": "sɪŋ"
+          }
+        },
+        {
+          "a": {
+            "word": "ban",
+            "ipa": "bæn"
+          },
+          "b": {
+            "word": "bang",
+            "ipa": "bæŋ"
+          }
+        }
+      ]
+    }
+  ]
+}

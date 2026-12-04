@@ -1,0 +1,62 @@
+{
+  "title": "C1 Advanced · Part 1: Multiple-choice cloze",
+  "instructions": "Elige la palabra que completa cada frase. En C1 se evalúan sobre todo expresiones fijas (collocations) y matices de significado.",
+  "items": [
+    {
+      "type": "choice",
+      "prompt": "The proposal was rejected out of ___.",
+      "options": ["hand", "mind", "place", "order"],
+      "answer": "hand",
+      "explanation": "«Reject out of hand» = rechazar de plano, sin pensarlo."
+    },
+    {
+      "type": "choice",
+      "prompt": "His comments were taken out of ___ by the press.",
+      "options": ["context", "situation", "background", "setting"],
+      "answer": "context",
+      "explanation": "«Take something out of context» = sacar de contexto."
+    },
+    {
+      "type": "choice",
+      "prompt": "We'll have to ___ do with what we've got.",
+      "options": ["make", "get", "put", "take"],
+      "answer": "make",
+      "explanation": "«Make do with» = apañárselas con lo que hay."
+    },
+    {
+      "type": "choice",
+      "prompt": "The results of the study ___ doubt on the original theory.",
+      "options": ["cast", "threw", "put", "laid"],
+      "answer": "cast",
+      "explanation": "«Cast doubt on» = poner en duda."
+    },
+    {
+      "type": "choice",
+      "prompt": "It goes without ___ that safety comes first.",
+      "options": ["saying", "telling", "speaking", "mentioning"],
+      "answer": "saying",
+      "explanation": "«It goes without saying» = ni que decir tiene."
+    },
+    {
+      "type": "choice",
+      "prompt": "He was in two ___ about accepting the job.",
+      "options": ["minds", "thoughts", "heads", "opinions"],
+      "answer": "minds",
+      "explanation": "«Be in two minds» = estar indeciso."
+    },
+    {
+      "type": "choice",
+      "prompt": "Few people ___ the significance of his discovery at the time.",
+      "options": ["grasped", "held", "caught", "seized"],
+      "answer": "grasped",
+      "explanation": "«Grasp» = comprender (una idea, su importancia)."
+    },
+    {
+      "type": "choice",
+      "prompt": "The police promised to leave no stone ___ in their search.",
+      "options": ["unturned", "unmoved", "untouched", "unseen"],
+      "answer": "unturned",
+      "explanation": "«Leave no stone unturned» = no dejar piedra sin mover."
+    }
+  ]
+}

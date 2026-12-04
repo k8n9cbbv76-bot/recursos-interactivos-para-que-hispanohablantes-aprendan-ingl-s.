@@ -9,8 +9,25 @@ interface Props {
   exercise: CollectionEntry<'grammarExercises'>['data'];
   /** Identificador del tema para guardar el resultado (p. ej. «condicionales»). */
   topic: string;
+  /** Nombre que se envía a la gamificación (por defecto «gramatica:<tema>»). */
+  tool?: string;
+  /** Almacén donde se guarda el mejor resultado (por defecto «grammar»). */
+  store?: string;
+  /** id de la sección; cambia si hay varios ejercicios en la misma página. */
+  sectionId?: string;
+  /** Nivel del título del ejercicio. */
+  headingLevel?: 'h2' | 'h3';
 }
-const { exercise, topic } = Astro.props;
+const {
+  exercise,
+  topic,
+  tool = `gramatica:${topic}`,
+  store = 'grammar',
+  sectionId = 'ejercicio',
+  headingLevel = 'h2',
+} = Astro.props;
+const Heading = headingLevel;
+const uid = sectionId;
 const split = (p: string) => {
   const i = p.indexOf('___');
   return [p.slice(0, i), p.slice(i + 3)] as const;
@@ -19,12 +36,14 @@ const split = (p: string) => {
 
 <section
   class="tool grammar-exercise"
-  id="ejercicio"
-  aria-labelledby="ge-title"
+  id={sectionId}
+  aria-labelledby={`${uid}-title`}
   data-grammar-exercise
   data-topic={topic}
+  data-tool={tool}
+  data-store={store}
 >
-  <h2 id="ge-title">{exercise.title}</h2>
+  <Heading id={`${uid}-title`}>{exercise.title}</Heading>
   <p>{exercise.instructions}</p>
   <form novalidate autocomplete="off">
     <ol class="items">
@@ -34,14 +53,25 @@ const split = (p: string) => {
           data-type={item.type}
           data-answers={JSON.stringify(item.type === 'gap' ? item.answers : [item.answer])}
         >
+          {item.type === 'gap' && item.context && (
+            <p class="context" lang="en">
+              {item.context}
+            </p>
+          )}
+          {item.type === 'gap' && item.keyword && (
+            <p class="keyword" lang="en">
+              <span class="visually-hidden">Palabra clave: </span>
+              {item.keyword}
+            </p>
+          )}
           {item.type === 'gap' ? (
             <p class="prompt" lang="en">
               {split(item.prompt)[0]}
-              <label class="visually-hidden" for={`ge-${i}`}>
+              <label class="visually-hidden" for={`${uid}-${i}`}>
                 Respuesta {i + 1}
               </label>
               <input
-                id={`ge-${i}`}
+                id={`${uid}-${i}`}
                 type="text"
                 class="gap"
                 autocapitalize="off"
@@ -52,19 +82,19 @@ const split = (p: string) => {
               {split(item.prompt)[1]}
             </p>
           ) : (
-            <fieldset class="choice">
-              <legend class="prompt" lang="en">
+            <div class="choice">
+              <p class="prompt" lang="en" id={`${uid}-${i}-q`}>
                 {item.prompt}
-              </legend>
-              <div class="choice-options">
+              </p>
+              <div class="choice-options" role="radiogroup" aria-labelledby={`${uid}-${i}-q`}>
                 {item.options.map((opt) => (
                   <label class="choice-option" lang="en">
-                    <input type="radio" name={`ge-${i}`} value={opt} />
+                    <input type="radio" name={`${uid}-${i}`} value={opt} />
                     <span>{opt}</span>
                   </label>
                 ))}
               </div>
-            </fieldset>
+            </div>
           )}
           <div class="explanation" hidden>
             <p class="verdict" />
@@ -90,9 +120,10 @@ const split = (p: string) => {
   import { createStore } from '../../lib/storage';
   import { animate, emitAnswer } from '../../scripts/feedback';
 
-  const store = createStore('grammar', () => ({
-    results: {} as Record<string, { best: number; total: number; last: number; date: number }>,
-  }));
+  const storeFor = (name: string) =>
+    createStore(name, () => ({
+      results: {} as Record<string, { best: number; total: number; last: number; date: number }>,
+    }));
 
   for (const root of document.querySelectorAll<HTMLElement>('[data-grammar-exercise]')) {
     const form = root.querySelector('form')!;
@@ -101,6 +132,8 @@ const split = (p: string) => {
     const retryBtn = root.querySelector<HTMLButtonElement>('[data-retry]')!;
     const scoreEl = root.querySelector<HTMLElement>('[data-score]')!;
     const topic = root.dataset.topic!;
+    const tool = root.dataset.tool!;
+    const store = storeFor(root.dataset.store!);
 
     form.addEventListener('submit', (e) => {
       e.preventDefault();
@@ -134,7 +167,7 @@ const split = (p: string) => {
           }
         }
         if (ok) correct++;
-        emitAnswer(`gramatica:${topic}`, ok);
+        emitAnswer(tool, ok);
         verdict.textContent = ok
           ? '✓ Correcto.'
           : `✗ ${almost ? 'Casi (revisa la ortografía). ' : given.trim() ? '' : 'Sin responder. '}Respuesta: ${answers[0]}`;
@@ -201,6 +234,19 @@ const split = (p: string) => {
     font-size: var(--step-0);
     line-height: 2.2;
   }
+  .context {
+    margin: 0;
+    line-height: 1.6;
+  }
+  .keyword {
+    display: inline-block;
+    margin: var(--space-2xs) 0;
+    padding: 0 var(--space-xs);
+    border: 2px solid var(--ink);
+    border-radius: var(--radius-s);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+  }
   .gap {
     font: inherit;
     color: var(--ink);
@@ -215,13 +261,7 @@ const split = (p: string) => {
   .gap:focus-visible {
     border-bottom-color: var(--focus);
   }
-  .choice {
-    border: 0;
-    padding: 0;
-    margin: 0;
-  }
-  .choice legend {
-    padding: 0;
+  .choice .prompt {
     line-height: 1.6;
     margin-bottom: var(--space-xs);
   }
