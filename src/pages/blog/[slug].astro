@@ -13,6 +13,8 @@ import FAQ from '../../components/FAQ.astro';
 import JsonLd from '../../components/JsonLd.astro';
 import PostList from '../../components/blog/PostList.astro';
 import Mistake from '../../components/grammar/Mistake.astro';
+import AdSlot from '../../components/ads/AdSlot.astro';
+import Anuncio from '../../components/ads/Anuncio.astro';
 import { WORDS_PER_MINUTE } from '../../config/blog';
 import { OWNER, SITE } from '../../config/site';
 import {
@@ -140,7 +142,9 @@ const extraToc = data.faq.length ? [{ slug: 'faq-title', text: 'Preguntas frecue
 
     <div class="prose">
       <TableOfContents headings={headings} extra={extraToc} />
-      <Content components={{ Mistake }} />
+      <Content components={{ Mistake, Anuncio }} />
+
+      <AdSlot placement="blog" />
 
       {practice.length > 0 && (
         <aside class="practice" aria-labelledby="practice-title">

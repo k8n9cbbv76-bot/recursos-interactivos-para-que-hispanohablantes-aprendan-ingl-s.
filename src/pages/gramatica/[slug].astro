@@ -11,6 +11,7 @@ import FAQ from '../../components/FAQ.astro';
 import JsonLd from '../../components/JsonLd.astro';
 import RelatedTools from '../../components/RelatedTools.astro';
 import RelatedPosts from '../../components/blog/RelatedPosts.astro';
+import AdSlot from '../../components/ads/AdSlot.astro';
 import Mistake from '../../components/grammar/Mistake.astro';
 import GrammarExercise from '../../components/grammar/GrammarExercise.astro';
 import { SITE } from '../../config/site';
@@ -86,6 +87,8 @@ const extraToc = [
         <FAQ items={data.faq} />
       </div>
     )}
+
+    <AdSlot placement="gramatica" />
 
     <nav class="more" aria-labelledby="more-title">
       <h2 id="more-title">Más temas de gramática</h2>

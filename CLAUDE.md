@@ -28,8 +28,8 @@ Antes de hacer commit: `npm run format && npm run build && npm test && npm run c
 
 ## Estructura
 
-- `src/config/` · configuración editable por la propietaria (`site.ts`, `navigation.ts`; en fases
-  posteriores `ads.ts` y `analytics.ts`). Un único sitio para cada ajuste.
+- `src/config/` · configuración editable por la propietaria (`site.ts`, `navigation.ts`, `blog.ts`, `ads.ts`,
+  `analytics.ts`). Un único sitio para cada ajuste.
 - `src/data/*.json` · datos de ejercicios, separados del código para que se puedan ampliar sin
   programar. Cada archivo debe tener un test que valide su forma.
 - `src/content/` · artículos y temas de gramática en Markdown/MDX. Esquemas en
@@ -81,10 +81,18 @@ Antes de hacer commit: `npm run format && npm run build && npm test && npm run c
 - Los tests e2e pasan axe-core en cada página: añade cada página nueva importante a `PAGES` en
   `tests/e2e/pages.spec.ts`.
 
-## Anuncios (cuando se implementen, fase 6)
+## Anuncios y analítica
 
-- Nunca cerca de botones de ejercicios, nunca tapando contenido, siempre con altura reservada
-  (CLS ≈ 0). Sin ID de editor configurado no se carga nada de publicidad.
+- Configuración en `src/config/ads.ts` y `src/config/analytics.ts`; guía para la propietaria en
+  `docs/anuncios-y-analitica.md`. Sin ID de editor no se escribe nada (ni scripts ni huecos);
+  un test e2e (`ads.spec.ts`) lo comprueba.
+- Huecos con `<AdSlot placement="…" />` (altura reservada, CLS ≈ 0). Nunca cerca de botones de
+  ejercicios ni tapando contenido. En MDX del blog: `<Anuncio />`. En `npm run dev` se ven
+  recuadros de vista previa.
+- `ThirdPartyHead` (en `BaseLayout`): Consent Mode v2 con todo denegado por defecto, AdSense
+  (trae el mensaje de consentimiento de Google, TCF) y Cloudflare. GA4 lo carga `Ga4Loader` solo
+  cuando `__tcfapi` confirma el consentimiento (`src/lib/consent.ts`). `ads.txt` se genera solo.
+- Si añades otro servicio con cookies, añádelo a la tabla de la Política de cookies.
 
 ## Almacenamiento local
 

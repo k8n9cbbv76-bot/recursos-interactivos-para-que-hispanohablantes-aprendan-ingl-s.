@@ -42,6 +42,8 @@ npm run preview  # la sirve en http://localhost:4321
 | Categorías del blog                          | `src/config/blog.ts`                |
 | Ideas para nuevos artículos                  | `docs/ideas-para-el-blog.md`        |
 | Puntos, nombres de niveles y medallas        | `src/lib/gamification.ts`           |
+| Anuncios (AdSense)                           | `src/config/ads.ts`                 |
+| Analítica (Google Analytics y Cloudflare)    | `src/config/analytics.ts`           |
 | Colores, tipografías y tamaños               | `src/styles/global.css`             |
 | Textos legales                               | `src/pages/aviso-legal.astro`, etc. |
 | Página «Sobre mí»                            | `src/pages/sobre-mi.astro`          |
@@ -222,6 +224,13 @@ En `src/lib/gamification.ts` puedes cambiar sin miedo:
 - el nombre, la descripción y el símbolo de cada medalla (`BADGES`, campos `name`,
   `description` e `icon`). No cambies el `id`: es lo que se guarda en el navegador de la gente.
 
+### Anuncios y analítica
+
+Están **preparados pero apagados**: mientras los identificadores estén vacíos no se carga nada de
+Google ni de Cloudflare. La guía paso a paso para activarlos (AdSense, mensaje de consentimiento,
+bloques de anuncios, Google Analytics 4 y Cloudflare Web Analytics, y en qué se diferencian) está
+en **`docs/anuncios-y-analitica.md`**.
+
 ### Activar una sección nueva en el menú
 
 En `src/config/navigation.ts`, cambia `available: false` por `available: true` en la sección
@@ -283,7 +292,7 @@ npm run build && npm test && npm run check:links && npm run test:e2e
 - [x] **Fase 3** · Phrasal verbs (155), gramática (8 temas con ejercicios) y test de nivel (72 preguntas).
 - [x] **Fase 4** · Blog (3 borradores y 50 ideas), imágenes para redes automáticas, RSS y SEO completo.
 - [x] **Fase 5** · Puntos, niveles, rachas, objetivo diario, 12 medallas, «Mi progreso» (con copia de seguridad) y botón de compartir.
-- [ ] **Fase 6** · Anuncios, consentimiento (CMP de Google + Consent Mode v2) y analítica.
+- [x] **Fase 6** · Anuncios (4 ubicaciones con espacio reservado), consentimiento (mensaje de Google + Consent Mode v2), GA4 tras el consentimiento, Cloudflare Web Analytics y `ads.txt` automático.
 - [ ] **Fase 7** · Cambridge, pronunciación y fichas imprimibles.
 - [ ] **Fase 8** · Auditoría final y lista de pasos para solicitar AdSense.
 

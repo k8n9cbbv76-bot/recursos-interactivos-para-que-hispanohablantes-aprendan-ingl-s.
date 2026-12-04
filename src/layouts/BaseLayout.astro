@@ -14,6 +14,7 @@ import SEO, { type SEOProps } from '../components/SEO.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import ProgressToasts from '../components/ProgressToasts.astro';
+import ThirdPartyHead from '../components/ads/ThirdPartyHead.astro';
 import { SITE } from '../config/site';
 import { getOgEntries, ogImagePath } from '../utils/content';
 
@@ -50,6 +51,7 @@ if (!seo.image) {
     />
     <meta name="generator" content={Astro.generator} />
     <SEO {...seo} />
+    <ThirdPartyHead />
     <slot name="head" />
   </head>
   <body>
