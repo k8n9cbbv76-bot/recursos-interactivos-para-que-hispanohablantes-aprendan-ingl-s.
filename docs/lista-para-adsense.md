@@ -40,7 +40,7 @@ Abre `src/config/site.ts` (o dímelos y lo hago yo). Cambia todo lo que está en
 - [x] `shortBio`: revisa tu presentación. Escríbela con tu voz.
 - [x] Revisa y personaliza la página **«Sobre mí»** (`src/pages/sobre-mi.astro`). AdSense valora
       saber quién está detrás de una web educativa.
-- [ ] **Formulario de contacto:** entra en <https://web3forms.com>, escribe tu correo y pega la
+- [x] **Formulario de contacto:** entra en <https://web3forms.com>, escribe tu correo y pega la
       clave que te envían en `web3formsAccessKey`.
 
 Cuando los datos estén puestos, el recuadro amarillo «Pendiente» desaparece solo de las páginas
