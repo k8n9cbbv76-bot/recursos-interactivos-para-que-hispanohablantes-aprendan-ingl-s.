@@ -42,7 +42,7 @@ export const OWNER = {
  * Mientras esté vacía, el formulario mostrará un aviso en lugar de enviarse.
  */
 export const CONTACT_FORM = {
-  web3formsAccessKey: '',
+  web3formsAccessKey: '57a8cb15-4153-4708-8322-48b32bd05f69',
 } as const;
 
 /** Fecha de la última revisión de los textos legales (AAAA-MM-DD). */
