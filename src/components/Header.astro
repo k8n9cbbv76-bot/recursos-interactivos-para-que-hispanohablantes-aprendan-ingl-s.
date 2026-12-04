@@ -1,0 +1,209 @@
+---
+import LogoMark from './LogoMark.astro';
+import { SECTIONS } from '../config/navigation';
+
+const current = Astro.url.pathname;
+const links = [
+  ...SECTIONS.filter((s) => s.available && s.inMainNav).map((s) => ({
+    title: s.title,
+    href: s.href,
+  })),
+  // Mientras no haya herramientas publicadas, el menú lleva a la lista de la portada.
+  ...(SECTIONS.some((s) => s.available && s.inMainNav)
+    ? []
+    : [{ title: 'Herramientas', href: '/#herramientas' }]),
+  { title: 'Mi progreso', href: '/mi-progreso/' },
+];
+const isCurrent = (href: string) => href !== '/' && !href.includes('#') && current.startsWith(href);
+---
+
+<header class="site-header">
+  <div class="container bar">
+    <a href="/" class="brand">
+      <LogoMark size={38} class="brand-mark" />
+      <span class="brand-name">
+        Inglés <span class="marker">Claro</span>
+      </span>
+    </a>
+
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" hidden>
+      <span class="menu-icon" aria-hidden="true"></span>
+      <span>Menú</span>
+    </button>
+
+    <nav id="main-nav" class="main-nav" aria-label="Principal">
+      <ul>
+        {links.map((link) => (
+          <li>
+            <a href={link.href} aria-current={isCurrent(link.href) ? 'page' : undefined}>
+              {link.title}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+  // Menú desplegable en móvil. Sin JavaScript el menú se ve siempre (mejora progresiva).
+  const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
+  const nav = document.getElementById('main-nav');
+  if (toggle && nav) {
+    const mq = window.matchMedia('(max-width: 47.99rem)');
+    const setOpen = (open: boolean) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      nav.dataset.open = String(open);
+    };
+    const sync = () => {
+      toggle.hidden = !mq.matches;
+      setOpen(false);
+    };
+    toggle.addEventListener('click', () =>
+      setOpen(toggle.getAttribute('aria-expanded') !== 'true'),
+    );
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+    nav.addEventListener('click', (e) => {
+      if ((e.target as HTMLElement).closest('a')) setOpen(false);
+    });
+    mq.addEventListener('change', sync);
+    sync();
+  }
+</script>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: color-mix(in srgb, var(--paper) 92%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--rule);
+  }
+  .bar {
+    min-height: var(--header-height);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-m);
+    flex-wrap: wrap;
+  }
+  .brand {
+    --logo-ink: var(--ink);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    color: var(--ink);
+    text-decoration: none;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.35rem;
+    letter-spacing: -0.01em;
+  }
+  .brand :global(.brand-mark) {
+    transition: rotate 0.3s ease;
+  }
+  .brand:hover :global(.brand-mark) {
+    rotate: -6deg;
+  }
+  .main-nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2xs) var(--space-m);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .main-nav a {
+    display: inline-block;
+    padding: var(--space-xs) var(--space-2xs);
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: var(--step--1);
+    border-bottom: 2px solid transparent;
+  }
+  .main-nav a:hover,
+  .main-nav a[aria-current='page'] {
+    border-bottom-color: var(--red-pen);
+  }
+  .menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    min-height: 2.75rem;
+    padding: 0 var(--space-s);
+    border: 2px solid var(--ink);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    font-weight: 700;
+    font-size: var(--step--1);
+    cursor: pointer;
+  }
+  .menu-toggle[hidden] {
+    display: none;
+  }
+  .menu-icon,
+  .menu-icon::before,
+  .menu-icon::after {
+    display: block;
+    width: 1.1rem;
+    height: 2px;
+    background: currentColor;
+    border-radius: 2px;
+    transition:
+      transform 0.2s ease,
+      opacity 0.2s ease;
+  }
+  .menu-icon {
+    position: relative;
+  }
+  .menu-icon::before,
+  .menu-icon::after {
+    content: '';
+    position: absolute;
+    left: 0;
+  }
+  .menu-icon::before {
+    top: -6px;
+  }
+  .menu-icon::after {
+    top: 6px;
+  }
+  [aria-expanded='true'] .menu-icon {
+    background: transparent;
+  }
+  [aria-expanded='true'] .menu-icon::before {
+    transform: translateY(6px) rotate(45deg);
+  }
+  [aria-expanded='true'] .menu-icon::after {
+    transform: translateY(-6px) rotate(-45deg);
+  }
+
+  @media (max-width: 47.99rem) {
+    .main-nav[data-open='false'] {
+      display: none;
+    }
+    .main-nav {
+      flex-basis: 100%;
+      padding-bottom: var(--space-s);
+    }
+    .main-nav ul {
+      flex-direction: column;
+      gap: 0;
+    }
+    .main-nav a {
+      display: block;
+      padding: var(--space-s) 0;
+      font-size: var(--step-0);
+      border-bottom: 1px solid var(--rule);
+    }
+  }
+</style>

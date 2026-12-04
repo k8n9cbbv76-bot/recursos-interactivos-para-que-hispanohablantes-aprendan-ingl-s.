@@ -1,0 +1,30 @@
+---
+/** Una página por categoría con artículos publicados: /blog/categoria/<slug>/ */
+import type { GetStaticPaths } from 'astro';
+import BlogListLayout from '../../../layouts/BlogListLayout.astro';
+import { CATEGORIES } from '../../../config/blog';
+import { getListedPosts } from '../../../utils/content';
+
+export const getStaticPaths = (async () => {
+  const posts = await getListedPosts();
+  return CATEGORIES.map((category) => ({
+    params: { category: category.slug },
+    props: { category, posts: posts.filter((p) => p.data.category === category.slug) },
+  })).filter((p) => p.props.posts.length > 0);
+}) satisfies GetStaticPaths;
+
+const { category, posts } = Astro.props;
+---
+
+<BlogListLayout
+  title={`${category.name}: artículos para aprender inglés`}
+  description={category.description}
+  heading={category.name}
+  lead={category.description}
+  breadcrumbs={[
+    { label: 'Blog', href: '/blog/' },
+    { label: category.name, href: `/blog/categoria/${category.slug}/` },
+  ]}
+  posts={posts}
+  currentCategory={category.slug}
+/>

@@ -1,0 +1,88 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import FalseFriendsQuiz from '../../components/false-friends/FalseFriendsQuiz.astro';
+import FalseFriendsCards from '../../components/false-friends/FalseFriendsCards.astro';
+import data from '../../data/false-friends.json';
+
+const total = data.length;
+const faq = [
+  {
+    q: '¿Qué son los false friends?',
+    a: 'Son palabras inglesas que se parecen mucho a una palabra española, pero significan otra cosa. En español se llaman «falsos amigos». Por ejemplo, <em>embarrassed</em> no es «embarazada», sino «avergonzado».',
+  },
+  {
+    q: '¿Cuál es el false friend más famoso?',
+    a: 'Probablemente <em>embarrassed</em> («avergonzado») y <em>actually</em> («en realidad», no «actualmente»). También son muy comunes <em>library</em> («biblioteca»), <em>carpet</em> («alfombra») y <em>exit</em> («salida»).',
+  },
+  {
+    q: '¿Hay falsos amigos que solo lo son a medias?',
+    a: 'Sí. Algunas palabras comparten un significado pero no otros. <em>Argument</em> puede ser «argumento» en el sentido de razonamiento, pero muy a menudo significa «discusión»; y <em>exciting</em> significa «emocionante», mientras que «excitante» en español puede tener un matiz que en inglés no tiene.',
+  },
+  {
+    q: '¿Cómo puedo dejar de cometer estos errores?',
+    a: 'Leyendo las fichas con sus ejemplos y, sobre todo, haciendo el quiz varias veces: las trampas que falles volverán a salir hasta que dejes de caer en ellas.',
+  },
+];
+---
+
+<ToolLayout
+  title="False friends en inglés: lista con ejemplos y quiz"
+  description={`Los ${total} false friends (falsos amigos) más comunes entre inglés y español, con su significado real, ejemplos y un quiz interactivo para no volver a confundirlos.`}
+  heading="False friends: los falsos amigos del inglés"
+  lead={`«Actually» no es «actualmente» y «embarrassed» no es «embarazada». Descubre ${total} falsos amigos con ejemplos y comprueba en el quiz si aún caes en la trampa.`}
+  breadcrumbs={[{ label: 'False friends', href: '/false-friends/' }]}
+  section="/false-friends/"
+  faq={faq}
+  learning={{
+    teaches: 'Falsos amigos (false friends) entre inglés y español',
+    levels: ['A1', 'A2', 'B1', 'B2', 'C1'],
+  }}
+>
+  <FalseFriendsQuiz />
+  <FalseFriendsCards />
+
+  <Fragment slot="content">
+    <h2>Por qué los false friends nos engañan</h2>
+    <p>
+      El inglés y el español comparten miles de palabras de origen latino:{' '}
+      <em lang="en">hospital, animal, important</em>… Por eso nuestro cerebro tiende a pensar que,
+      si una palabra se parece, significa lo mismo. Casi siempre acierta, y precisamente por eso los
+      falsos amigos son tan traicioneros: nos confiamos.
+    </p>
+    <p>
+      Muchos de ellos tienen una historia común. <em lang="en">Library</em> y «librería» vienen del
+      latín <em>liber</em> (libro), pero cada lengua especializó la palabra de forma distinta. Saber
+      esto ayuda a recordarlos.
+    </p>
+
+    <h2>Tipos de falsos amigos</h2>
+    <ul>
+      <li>
+        <strong>Totales:</strong> no comparten ningún significado. <em lang="en">Carpet</em> nunca
+        es «carpeta», y <em lang="en">rope</em> nunca es «ropa».
+      </li>
+      <li>
+        <strong>Parciales:</strong> coinciden en algún sentido, pero no en el más habitual.
+        <em lang="en">Argument</em> es sobre todo «discusión», aunque también «argumento» como
+        razonamiento.
+      </li>
+      <li>
+        <strong>De registro:</strong> significan algo parecido, pero se usan en contextos distintos.
+        <em lang="en">Casual</em> es «informal», no «por casualidad».
+      </li>
+    </ul>
+
+    <h2>Tres consejos para no caer</h2>
+    <ol>
+      <li>Desconfía de las palabras «demasiado fáciles», sobre todo si el contexto no encaja.</li>
+      <li>
+        Aprende cada falso amigo junto con la palabra correcta: <em lang="en">actually</em> ≠{' '}
+        <em lang="en">currently</em>.
+      </li>
+      <li>
+        Repasa con frases completas, no con palabras sueltas: el contexto es lo que se queda en la
+        memoria.
+      </li>
+    </ol>
+  </Fragment>
+</ToolLayout>

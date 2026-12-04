@@ -1,0 +1,91 @@
+---
+import type { Section } from '../config/navigation';
+interface Props {
+  section: Section;
+}
+const { section } = Astro.props;
+const Tag = section.available ? 'a' : 'div';
+---
+
+<li class="card-wrap">
+  <Tag
+    class:list={['card', { soon: !section.available }]}
+    href={section.available ? section.href : undefined}
+  >
+    <span class="icon" aria-hidden="true">
+      {section.icon}
+    </span>
+    <h3>{section.title}</h3>
+    <p>{section.description}</p>
+    {!section.available && <span class="badge">Próximamente</span>}
+  </Tag>
+</li>
+
+<style>
+  .card-wrap {
+    display: flex;
+  }
+  .card {
+    position: relative;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xs);
+    padding: var(--space-l);
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    color: var(--ink);
+    text-decoration: none;
+    transition:
+      transform 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+  a.card:hover {
+    transform: translateY(-3px) rotate(-0.4deg);
+    box-shadow:
+      var(--shadow),
+      4px 4px 0 var(--highlight);
+  }
+  .icon {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    background: var(--highlight);
+    color: #1e2a4a;
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: var(--space-xs);
+  }
+  h3 {
+    font-size: var(--step-1);
+    margin: 0;
+  }
+  p {
+    margin: 0;
+    color: var(--ink-muted);
+    font-size: var(--step--1);
+  }
+  .soon {
+    background: transparent;
+    box-shadow: none;
+    border-style: dashed;
+  }
+  .badge {
+    position: absolute;
+    top: var(--space-m);
+    right: var(--space-m);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--error);
+    border: 1.5px solid currentColor;
+    border-radius: 999px;
+    padding: 0.1rem 0.55rem;
+    rotate: 3deg;
+  }
+</style>

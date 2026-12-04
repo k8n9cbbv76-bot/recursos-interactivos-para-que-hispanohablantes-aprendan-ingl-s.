@@ -1,0 +1,429 @@
+/*
+ * Estilos compartidos por las herramientas interactivas
+ * (entrenadores, quizzes, fichas). Se importa desde ToolLayout.
+ */
+
+/* ---------- Contenedor del ejercicio ---------- */
+.tool {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: var(--space-l);
+  margin-bottom: var(--space-xl);
+}
+@media (max-width: 30rem) {
+  .tool {
+    padding: var(--space-m);
+    margin-inline: -0.5rem;
+  }
+}
+.tool [hidden] {
+  display: none !important;
+}
+.tool h2 {
+  font-size: var(--step-2);
+}
+
+/* ---------- Selector de modo (radios con aspecto de tarjeta) ---------- */
+.mode-picker {
+  border: 0;
+  padding: 0;
+  margin: 0 0 var(--space-l);
+}
+.mode-picker legend {
+  font-weight: 700;
+  margin-bottom: var(--space-s);
+}
+.mode-options {
+  display: grid;
+  gap: var(--space-s);
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+}
+.mode-option {
+  position: relative;
+  display: block;
+}
+.mode-option input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: pointer;
+}
+.mode-option .mode-card {
+  display: block;
+  height: 100%;
+  padding: var(--space-m);
+  border: 2px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--paper);
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+.mode-option .mode-card strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+}
+.mode-option .mode-card span {
+  display: block;
+  font-size: var(--step--1);
+  color: var(--ink-muted);
+}
+.mode-option input:checked + .mode-card {
+  border-color: var(--ink);
+  box-shadow: 4px 4px 0 var(--highlight);
+}
+.mode-option input:focus-visible + .mode-card {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+.mode-option input:disabled + .mode-card {
+  opacity: 0.55;
+}
+.mode-option input:disabled {
+  cursor: not-allowed;
+}
+
+/* ---------- Controles de formulario ---------- */
+.control-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-m);
+  align-items: flex-end;
+  margin-bottom: var(--space-m);
+}
+.control {
+  display: grid;
+  gap: var(--space-2xs);
+  min-width: 0;
+  max-width: 100%;
+}
+.control select {
+  max-width: 100%;
+}
+.control label {
+  font-weight: 700;
+  font-size: var(--step--1);
+}
+.tool select,
+.tool input[type='text'],
+.tool input[type='search'],
+.filters select,
+.filters input[type='search'] {
+  font: inherit;
+  color: var(--ink);
+  background: var(--paper);
+  border: 2px solid var(--rule);
+  border-radius: var(--radius-s);
+  padding: 0.5rem 0.75rem;
+  min-height: 2.75rem;
+}
+.tool input:focus-visible,
+.tool select:focus-visible,
+.filters input:focus-visible,
+.filters select:focus-visible {
+  border-color: var(--focus);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-s);
+  margin-top: var(--space-l);
+}
+
+.link-btn {
+  background: none;
+  border: 0;
+  padding: var(--space-xs);
+  min-height: 2.75rem;
+  font: inherit;
+  font-size: var(--step--1);
+  color: var(--link);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.info-text {
+  color: var(--ink-muted);
+  font-size: var(--step--1);
+}
+
+/* ---------- Tarjeta de pregunta ---------- */
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-s);
+  font-size: var(--step--1);
+  color: var(--ink-muted);
+  margin-bottom: var(--space-m);
+}
+.topbar strong {
+  color: var(--ink);
+}
+.progress-bar {
+  height: 0.4rem;
+  border-radius: 999px;
+  background: var(--paper-2);
+  overflow: hidden;
+  margin-bottom: var(--space-m);
+}
+.progress-bar.big {
+  height: 0.75rem;
+}
+.progress-bar span {
+  display: block;
+  height: 100%;
+  background: var(--ink);
+  border-radius: inherit;
+  transition: width 0.3s ease;
+}
+.question-card {
+  padding: var(--space-l);
+  border-radius: var(--radius);
+  background: var(--paper);
+  border: 2px solid var(--rule);
+  text-align: center;
+}
+.question-word {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-s);
+  font-family: var(--font-display);
+  font-size: var(--step-4);
+  font-weight: 700;
+  line-height: 1.1;
+  margin: 0;
+  word-break: break-word;
+}
+.question-sub {
+  color: var(--ink-muted);
+  margin: var(--space-2xs) 0 var(--space-m);
+}
+
+/* ---------- Corrección ---------- */
+.is-correct {
+  border-color: var(--correct) !important;
+  background: var(--correct-bg) !important;
+}
+.is-wrong {
+  border-color: var(--error) !important;
+  background: var(--error-bg) !important;
+}
+.feedback {
+  min-height: 1.5rem;
+  margin-top: var(--space-m);
+  text-align: left;
+}
+.feedback:empty {
+  display: none;
+}
+.feedback .verdict {
+  font-weight: 700;
+  font-size: var(--step-1);
+  font-family: var(--font-display);
+  margin-bottom: var(--space-2xs);
+}
+.feedback.ok .verdict {
+  color: var(--correct);
+}
+.feedback.ko .verdict {
+  color: var(--error);
+}
+.feedback p {
+  margin-bottom: var(--space-2xs);
+}
+
+/* ---------- Animaciones de acierto y fallo ---------- */
+@keyframes ic-pop {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.035);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes ic-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20%,
+  60% {
+    transform: translateX(-6px);
+  }
+  40%,
+  80% {
+    transform: translateX(6px);
+  }
+}
+.anim-correct {
+  animation: ic-pop 0.35s ease;
+}
+.anim-wrong {
+  animation: ic-shake 0.4s ease;
+}
+
+/* ---------- Estadísticas ---------- */
+.stats {
+  display: grid;
+  gap: var(--space-s);
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  margin: 0 0 var(--space-m);
+}
+.stat {
+  padding: var(--space-m);
+  border-radius: var(--radius);
+  background: var(--paper);
+  border: 1px solid var(--rule);
+}
+.stat dt {
+  font-size: var(--step--1);
+  color: var(--ink-muted);
+}
+.stat dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  font-weight: 700;
+}
+
+/* ---------- Lista de resultados ---------- */
+.results-list {
+  list-style: none;
+  padding: 0;
+  margin: var(--space-m) 0 0;
+  display: grid;
+  gap: var(--space-2xs);
+}
+.results-list li {
+  display: flex;
+  gap: var(--space-s);
+  align-items: baseline;
+  padding: var(--space-xs) var(--space-s);
+  border-radius: var(--radius-s);
+  background: var(--paper);
+}
+.results-list .mark {
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.results-list .ok .mark {
+  color: var(--correct);
+}
+.results-list .ko .mark {
+  color: var(--error);
+}
+
+/* ---------- Botón de audio ---------- */
+.speak-btn {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border-radius: 50%;
+  border: 2px solid var(--ink);
+  background: var(--highlight);
+  color: #1e2a4a;
+  cursor: pointer;
+  vertical-align: middle;
+}
+.speak-btn svg {
+  width: 1.3rem;
+  height: 1.3rem;
+}
+.speak-btn.sm {
+  width: 2.25rem;
+  height: 2.25rem;
+  border-width: 1.5px;
+}
+.speak-btn.sm svg {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+.speak-btn:active {
+  transform: scale(0.94);
+}
+
+/* ---------- Filtros de listas ---------- */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-m);
+  align-items: flex-end;
+  margin-bottom: var(--space-m);
+}
+.filters .control {
+  flex: 1 1 12rem;
+}
+.filter-count {
+  font-size: var(--step--1);
+  color: var(--ink-muted);
+  margin-bottom: var(--space-m);
+}
+
+.level-tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.05rem 0.45rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--ink-muted);
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+/* ---------- Opciones de respuesta (preguntas tipo test) ---------- */
+.options {
+  display: grid;
+  gap: var(--space-s);
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  margin-top: var(--space-m);
+}
+.option {
+  min-height: 3rem;
+  padding: var(--space-s) var(--space-m);
+  border: 2px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    transform 0.15s ease;
+}
+.option:hover:not(:disabled) {
+  border-color: var(--ink);
+  transform: translateY(-1px);
+}
+.option:disabled {
+  cursor: default;
+  color: var(--ink);
+}
+.feedback .example {
+  font-style: italic;
+}
+.stats.compact {
+  margin-top: var(--space-l);
+}
+.stats.compact dd {
+  font-size: var(--step-1);
+}
+.center {
+  justify-content: center;
+}

@@ -1,0 +1,54 @@
+{
+  "title": "C1 Advanced · Part 2: Open cloze",
+  "instructions": "Escribe UNA palabra en cada hueco. En C1 aparecen inversiones, conectores formales y expresiones fijas.",
+  "items": [
+    {
+      "type": "gap",
+      "prompt": "Hardly ___ I sat down when the phone rang.",
+      "answers": ["had"],
+      "explanation": "Inversión con «hardly»: Hardly + had + sujeto + participio… when."
+    },
+    {
+      "type": "gap",
+      "prompt": "Not ___ did she apologise, but she also paid for the damage.",
+      "answers": ["only"],
+      "explanation": "«Not only… but also» con inversión al principio de la frase."
+    },
+    {
+      "type": "gap",
+      "prompt": "The project failed ___ all our efforts.",
+      "answers": ["despite"],
+      "explanation": "«Despite» + sustantivo = a pesar de (sin «of»)."
+    },
+    {
+      "type": "gap",
+      "prompt": "He acted as ___ nothing had happened.",
+      "answers": ["if", "though"],
+      "explanation": "«As if / as though» = como si."
+    },
+    {
+      "type": "gap",
+      "prompt": "It's high time we ___ something about the problem.",
+      "answers": ["did"],
+      "explanation": "«It's high time + pasado»: ya va siendo hora de que…"
+    },
+    {
+      "type": "gap",
+      "prompt": "___ to popular belief, bats are not blind.",
+      "answers": ["contrary"],
+      "explanation": "«Contrary to popular belief» = al contrario de lo que se cree."
+    },
+    {
+      "type": "gap",
+      "prompt": "She is by ___ the best candidate we have interviewed.",
+      "answers": ["far"],
+      "explanation": "«By far» refuerza un superlativo: con diferencia."
+    },
+    {
+      "type": "gap",
+      "prompt": "The museum is well worth ___ if you're in the area.",
+      "answers": ["visiting", "seeing"],
+      "explanation": "«Be worth + -ing» = merecer la pena."
+    }
+  ]
+}

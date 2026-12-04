@@ -1,0 +1,22 @@
+---
+/** Botón de altavoz que lee un texto en inglés. Se oculta si el navegador no tiene voz. */
+interface Props {
+  text: string;
+  label?: string;
+  size?: 'sm' | 'md';
+}
+const { text, label = `Escuchar «${text}»`, size = 'md' } = Astro.props;
+---
+
+<button type="button" class:list={['speak-btn', size]} data-speak={text} aria-label={label} hidden>
+  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+    <path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"></path>
+    <path
+      d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+    ></path>
+  </svg>
+</button>

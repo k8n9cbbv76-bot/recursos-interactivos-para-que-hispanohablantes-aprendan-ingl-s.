@@ -1,0 +1,70 @@
+{
+  "title": "Ejercicio: condicionales",
+  "instructions": "Completa con la forma correcta del verbo entre paréntesis o elige la opción correcta.",
+  "items": [
+    {
+      "type": "gap",
+      "prompt": "If you heat water to 100 °C, it ___ (boil).",
+      "answers": ["boils"],
+      "explanation": "Zero conditional (verdad general): present simple en las dos partes."
+    },
+    {
+      "type": "gap",
+      "prompt": "If it ___ (rain) tomorrow, we'll stay at home.",
+      "answers": ["rains"],
+      "explanation": "First conditional: present simple después de «if»."
+    },
+    {
+      "type": "gap",
+      "prompt": "If I had more money, I ___ (buy) a new car.",
+      "answers": ["would buy", "'d buy"],
+      "explanation": "Second conditional: would + infinitivo en el resultado."
+    },
+    {
+      "type": "choice",
+      "prompt": "If I ___ you, I'd talk to her.",
+      "options": ["am", "were", "would be"],
+      "answer": "were",
+      "explanation": "Expresión fija para dar consejos: If I were you."
+    },
+    {
+      "type": "gap",
+      "prompt": "If she ___ (study) harder, she would have passed.",
+      "answers": ["had studied", "'d studied"],
+      "explanation": "Third conditional: had + participio en la condición."
+    },
+    {
+      "type": "choice",
+      "prompt": "If we had left earlier, we ___ the train.",
+      "options": ["wouldn't miss", "wouldn't have missed", "didn't miss"],
+      "answer": "wouldn't have missed",
+      "explanation": "Third conditional: would have + participio."
+    },
+    {
+      "type": "choice",
+      "prompt": "I won't go ___ you come with me.",
+      "options": ["if", "unless", "when"],
+      "answer": "unless",
+      "explanation": "«Unless» = a menos que (if… not)."
+    },
+    {
+      "type": "gap",
+      "prompt": "What would you do if you ___ (win) the lottery?",
+      "answers": ["won"],
+      "explanation": "Situación hipotética: past simple en la condición."
+    },
+    {
+      "type": "choice",
+      "prompt": "If I had taken that job, I ___ in London now.",
+      "options": ["would live", "would have lived", "will live"],
+      "answer": "would live",
+      "explanation": "Condicional mixto: condición pasada, resultado presente (now)."
+    },
+    {
+      "type": "gap",
+      "prompt": "If you ___ (not / hurry), you'll be late.",
+      "answers": ["don't hurry", "do not hurry"],
+      "explanation": "First conditional: presente en la condición."
+    }
+  ]
+}

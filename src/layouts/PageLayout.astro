@@ -1,0 +1,64 @@
+---
+/**
+ * Plantilla para páginas de texto (legales, «Sobre mí»…):
+ * migas de pan, título, entradilla y contenido con ancho de lectura cómodo.
+ */
+import BaseLayout from './BaseLayout.astro';
+import Breadcrumbs, { type Crumb } from '../components/Breadcrumbs.astro';
+import type { SEOProps } from '../components/SEO.astro';
+
+interface Props extends SEOProps {
+  heading: string;
+  lead?: string;
+  breadcrumbs?: Crumb[];
+  /** Fecha de última actualización visible (AAAA-MM-DD). */
+  updated?: string;
+}
+const { heading, lead, breadcrumbs, updated, ...seo } = Astro.props;
+const crumbs = breadcrumbs ?? [{ label: heading, href: Astro.url.pathname }];
+const updatedText = updated
+  ? new Date(updated + 'T12:00:00').toLocaleDateString('es-ES', { dateStyle: 'long' })
+  : undefined;
+---
+
+<BaseLayout {...seo}>
+  <article class="container page">
+    <Breadcrumbs items={crumbs} />
+    <header class="page-header">
+      <h1>{heading}</h1>
+      {lead && <p class="lead">{lead}</p>}
+      {updated && (
+        <p class="updated">
+          Última actualización: <time datetime={updated}>{updatedText}</time>
+        </p>
+      )}
+    </header>
+    <div class="prose">
+      <slot />
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .page {
+    padding-top: var(--space-l);
+  }
+  .page-header {
+    max-width: var(--content-width);
+    margin-bottom: var(--space-xl);
+    padding-left: var(--space-m);
+    border-left: 3px solid var(--margin-line);
+  }
+  .page-header h1 {
+    font-size: var(--step-3);
+  }
+  .lead {
+    font-size: var(--step-1);
+    color: var(--ink-muted);
+  }
+  .updated {
+    font-size: var(--step--1);
+    color: var(--ink-muted);
+    margin: 0;
+  }
+</style>

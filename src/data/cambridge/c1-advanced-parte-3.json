@@ -1,0 +1,54 @@
+{
+  "title": "C1 Advanced · Part 3: Word formation",
+  "instructions": "Escribe la forma correcta de la palabra en mayúsculas. En C1 suele hacer falta más de un cambio (prefijo y sufijo).",
+  "items": [
+    {
+      "type": "gap",
+      "prompt": "Engineers have raised concerns about the ___ of the old bridge. (SAFE)",
+      "answers": ["safety"],
+      "explanation": "Sustantivo de «safe»: safety."
+    },
+    {
+      "type": "gap",
+      "prompt": "His ___ to compromise led to the failure of the talks. (WILLING)",
+      "answers": ["unwillingness"],
+      "explanation": "Dos cambios: prefijo un- (sentido negativo) y sufijo -ness (sustantivo)."
+    },
+    {
+      "type": "gap",
+      "prompt": "Some of the paintings in the collection are ___. (PRICE)",
+      "answers": ["priceless"],
+      "explanation": "«Priceless» = de valor incalculable (¡no significa «sin valor»!)."
+    },
+    {
+      "type": "gap",
+      "prompt": "There was a wide ___ of opinion among the experts. (DIVERGE)",
+      "answers": ["divergence"],
+      "explanation": "Sustantivo de «diverge»: divergence."
+    },
+    {
+      "type": "gap",
+      "prompt": "She is ___ regarded as the best surgeon in the country. (WIDE)",
+      "answers": ["widely"],
+      "explanation": "Adverbio delante de un participio: widely regarded."
+    },
+    {
+      "type": "gap",
+      "prompt": "The new law has had some ___ consequences. (FORESEE)",
+      "answers": ["unforeseen", "unforeseeable"],
+      "explanation": "Prefijo negativo + participio: unforeseen (imprevistas)."
+    },
+    {
+      "type": "gap",
+      "prompt": "Their ___ to detail is impressive. (ATTEND)",
+      "answers": ["attention"],
+      "explanation": "«Attention to detail» = atención al detalle."
+    },
+    {
+      "type": "gap",
+      "prompt": "The company's heavy ___ on foreign markets is risky. (RELY)",
+      "answers": ["reliance", "dependence"],
+      "explanation": "Sustantivo de «rely»: reliance (dependencia)."
+    }
+  ]
+}

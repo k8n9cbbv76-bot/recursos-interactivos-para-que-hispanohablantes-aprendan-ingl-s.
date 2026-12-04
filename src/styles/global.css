@@ -1,0 +1,371 @@
+/*
+ * SISTEMA DE DISEÑO · «Cuaderno de clase»
+ * ----------------------------------------------------------------
+ * Todos los colores, tamaños y espacios se definen aquí como variables.
+ * Para cambiar un color en toda la web, cámbialo solo en este archivo.
+ * Contrastes comprobados para WCAG 2.2 AA (texto normal ≥ 4,5:1).
+ */
+
+:root {
+  color-scheme: light dark;
+
+  /* Paleta · modo claro */
+  --paper: #fbf7ef; /* fondo: papel crema */
+  --paper-2: #f3ecdd; /* fondo alternativo */
+  --surface: #ffffff; /* tarjetas */
+  --ink: #1e2a4a; /* texto principal: tinta azul marino (13,2:1) */
+  --ink-muted: #5a6378; /* texto secundario (5,6:1) */
+  --link: #2c4aa8; /* enlaces (7,4:1) */
+  --rule: #d9cfbb; /* líneas del cuaderno y bordes */
+  --margin-line: #e8a29c; /* línea roja del margen (decorativa) */
+  --highlight: #f6de7a; /* subrayador amarillo */
+  --correct: #1f6e43; /* verde para aciertos (texto, 5,8:1) */
+  --correct-bg: #e3f2e8;
+  --error: #b3261e; /* rojo corrector (texto, 6,1:1) */
+  --error-bg: #fbe5e2;
+  --red-pen: #d6453d; /* rojo decorativo (no usar para texto pequeño) */
+  --focus: #2c4aa8;
+  --shadow: 0 1px 2px rgb(30 42 74 / 0.06), 0 4px 16px rgb(30 42 74 / 0.06);
+
+  /* Tipografía */
+  --font-display: 'Fraunces Variable', 'Iowan Old Style', Georgia, serif;
+  --font-body: 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+
+  /* Escala fluida: crece suavemente entre móvil y escritorio */
+  --step--1: clamp(0.875rem, 0.85rem + 0.1vw, 0.938rem);
+  --step-0: clamp(1.063rem, 1.02rem + 0.2vw, 1.188rem);
+  --step-1: clamp(1.25rem, 1.15rem + 0.45vw, 1.5rem);
+  --step-2: clamp(1.5rem, 1.3rem + 0.9vw, 2rem);
+  --step-3: clamp(1.85rem, 1.5rem + 1.6vw, 2.75rem);
+  --step-4: clamp(2.2rem, 1.7rem + 2.6vw, 3.6rem);
+
+  /* Espaciado */
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-s: 0.75rem;
+  --space-m: 1rem;
+  --space-l: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+
+  --radius: 0.75rem;
+  --radius-s: 0.4rem;
+  --content-width: 42rem; /* ancho ideal de lectura (~70 caracteres) */
+  --page-width: 72rem;
+  --header-height: 4rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* Paleta · modo oscuro: «pizarra de noche» */
+    --paper: #141a2e;
+    --paper-2: #192036;
+    --surface: #1d2540;
+    --ink: #ede6d6;
+    --ink-muted: #a9b0c2;
+    --link: #9db4ff;
+    --rule: #2f3a5c;
+    --margin-line: #7a3b45;
+    --highlight: #f6de7a;
+    --correct: #7fd4a0;
+    --correct-bg: #183528;
+    --error: #ff8a80;
+    --error-bg: #3d1f26;
+    --red-pen: #ff8a80;
+    --focus: #f6de7a;
+    --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 4px 16px rgb(0 0 0 / 0.25);
+  }
+}
+
+/* ---------- Base ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--header-height) + 1rem);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--step-0);
+  line-height: 1.65;
+  text-rendering: optimizeLegibility;
+}
+
+main {
+  flex: 1;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 650;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  margin: 0 0 var(--space-m);
+}
+
+h1 {
+  font-size: var(--step-4);
+}
+h2 {
+  font-size: var(--step-3);
+}
+h3 {
+  font-size: var(--step-2);
+}
+h4 {
+  font-size: var(--step-1);
+}
+
+p,
+ul,
+ol {
+  margin: 0 0 var(--space-m);
+}
+
+a {
+  color: var(--link);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+img,
+svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Foco visible y claro para quien navega con teclado (WCAG 2.4.7 y 2.4.11) */
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+::selection {
+  background: var(--highlight);
+  color: #1e2a4a;
+}
+
+/* ---------- Utilidades ---------- */
+
+.container {
+  width: min(100% - 2rem, var(--page-width));
+  margin-inline: auto;
+}
+
+.prose {
+  max-width: var(--content-width);
+}
+.prose h2 {
+  font-size: var(--step-2);
+  margin-top: var(--space-xl);
+}
+.prose h3 {
+  font-size: var(--step-1);
+  margin-top: var(--space-l);
+}
+.prose li {
+  margin-bottom: var(--space-2xs);
+}
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--step--1);
+}
+/* Contenedor que permite desplazar tablas anchas en móvil (accesible con teclado) */
+.table-wrap {
+  overflow-x: auto;
+  margin-bottom: var(--space-l);
+}
+.table-wrap table {
+  min-width: 36rem;
+}
+.prose th,
+.prose td {
+  border: 1px solid var(--rule);
+  padding: var(--space-xs);
+  text-align: left;
+  vertical-align: top;
+}
+.prose th {
+  background: var(--paper-2);
+}
+
+/* Texto solo para lectores de pantalla */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Subrayado de rotulador amarillo */
+.marker {
+  --marker-color: color-mix(in srgb, var(--highlight) 75%, transparent);
+  background: linear-gradient(
+    to bottom,
+    transparent 58%,
+    var(--marker-color) 58%,
+    var(--marker-color) 92%,
+    transparent 92%
+  );
+  padding-inline: 0.1em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* En modo oscuro el texto es claro: el subrayado se atenúa para mantener el contraste. */
+@media (prefers-color-scheme: dark) {
+  .marker {
+    --marker-color: color-mix(in srgb, var(--highlight) 28%, transparent);
+  }
+}
+
+/* Botones */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  min-height: 2.75rem; /* objetivo táctil ≥ 44 px */
+  padding: 0.6rem 1.25rem;
+  border-radius: 999px;
+  border: 2px solid var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+.btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 3px 3px 0 var(--red-pen);
+}
+.btn--ghost {
+  background: transparent;
+  color: var(--ink);
+}
+
+/* Aviso de texto pendiente de rellenar (solo visible mientras haya huecos) */
+.placeholder-note {
+  border-left: 4px solid var(--red-pen);
+  background: var(--error-bg);
+  padding: var(--space-s) var(--space-m);
+  border-radius: var(--radius-s);
+  font-size: var(--step--1);
+}
+
+/* ---------- Movimiento reducido ---------- */
+/* Si la persona ha pedido menos animaciones en su sistema, las desactivamos. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Transcripciones fonéticas: fuentes con buenos símbolos IPA */
+.ipa {
+  font-family:
+    'Charis SIL', 'Doulos SIL', 'Gentium Plus', 'Lucida Sans Unicode', 'Segoe UI', system-ui,
+    sans-serif;
+  font-style: normal;
+  color: var(--ink-muted);
+}
+
+/* ---------- Anuncios (src/components/ads/) ---------- */
+.ad {
+  margin-block: var(--space-2xl);
+  max-width: calc(var(--content-width) + 4rem);
+  clear: both;
+}
+.ad-label {
+  margin: 0 0 var(--space-2xs);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+/* Altura reservada: la de un anuncio adaptable típico (hasta 280 px). */
+.ad ins.adsbygoogle,
+.ad-box {
+  min-height: 280px;
+  background: var(--paper-2);
+  border-radius: var(--radius-s);
+}
+.ad-box {
+  display: grid;
+  place-items: center;
+  padding: var(--space-m);
+  border: 2px dashed var(--rule);
+  color: var(--ink-muted);
+  text-align: center;
+  font-size: var(--step--1);
+}
+@media (min-width: 48rem) {
+  .ad ins.adsbygoogle,
+  .ad-box {
+    min-height: 250px;
+  }
+}
+
+/* ---------- Impresión (fichas y cualquier página) ---------- */
+@media print {
+  :root {
+    color-scheme: light;
+  }
+  body {
+    background: #fff !important;
+    color: #000 !important;
+    font-size: 11pt;
+  }
+  .site-header,
+  .site-footer,
+  .skip-link,
+  .breadcrumbs,
+  .ad,
+  .ad-box,
+  #ic-toasts,
+  #ic-xp,
+  .no-print {
+    display: none !important;
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+}

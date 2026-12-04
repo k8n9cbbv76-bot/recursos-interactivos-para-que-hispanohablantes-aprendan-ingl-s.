@@ -1,0 +1,62 @@
+{
+  "title": "B2 First · Part 1: Multiple-choice cloze",
+  "instructions": "Elige la palabra que completa cada frase. En el examen real son 8 huecos dentro de un mismo texto; aquí practicas con frases sueltas.",
+  "items": [
+    {
+      "type": "choice",
+      "prompt": "Could you ___ an eye on my bag while I go to the toilet?",
+      "options": ["keep", "hold", "take", "watch"],
+      "answer": "keep",
+      "explanation": "«Keep an eye on» = vigilar. Es una expresión fija."
+    },
+    {
+      "type": "choice",
+      "prompt": "The film was so boring that I ___ asleep halfway through.",
+      "options": ["fell", "went", "got", "became"],
+      "answer": "fell",
+      "explanation": "«Fall asleep» = quedarse dormido."
+    },
+    {
+      "type": "choice",
+      "prompt": "She has a very good ___ of humour.",
+      "options": ["sense", "feeling", "sentiment", "idea"],
+      "answer": "sense",
+      "explanation": "«Sense of humour» = sentido del humor."
+    },
+    {
+      "type": "choice",
+      "prompt": "Our flight was cancelled, so we had to ___ the night at the airport.",
+      "options": ["spend", "pass", "stay", "live"],
+      "answer": "spend",
+      "explanation": "El tiempo se «spend» (pasar). «Pass the night» suena a calco del español."
+    },
+    {
+      "type": "choice",
+      "prompt": "Prices have risen ___ in the last few months.",
+      "options": ["sharply", "deeply", "highly", "strongly"],
+      "answer": "sharply",
+      "explanation": "«Rise sharply» = subir mucho y de golpe."
+    },
+    {
+      "type": "choice",
+      "prompt": "He ___ to have been a famous footballer when he was young.",
+      "options": ["claims", "says", "tells", "insists"],
+      "answer": "claims",
+      "explanation": "Solo «claim» admite «to have been» detrás: asegura haber sido…"
+    },
+    {
+      "type": "choice",
+      "prompt": "Don't forget to ___ the lights off before you leave.",
+      "options": ["turn", "put", "close", "shut"],
+      "answer": "turn",
+      "explanation": "«Turn off» (o «switch off») = apagar."
+    },
+    {
+      "type": "choice",
+      "prompt": "Can you ___ me how to get to the station?",
+      "options": ["tell", "say", "explain", "speak"],
+      "answer": "tell",
+      "explanation": "«Tell» lleva la persona detrás; «explain me» y «say me» son incorrectos."
+    }
+  ]
+}

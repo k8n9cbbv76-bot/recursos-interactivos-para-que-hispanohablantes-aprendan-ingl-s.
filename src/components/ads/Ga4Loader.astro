@@ -1,0 +1,54 @@
+---
+/**
+ * Carga Google Analytics 4 SOLO cuando el mensaje de consentimiento de Google
+ * (estándar TCF) confirma que la persona lo ha aceptado. Si no hay mensaje
+ * o no responde, GA4 no se carga.
+ */
+interface Props {
+  id: string;
+}
+const { id } = Astro.props;
+---
+
+<meta name="ic-ga4" content={id} />
+
+<script>
+  import { analyticsAllowed, consentResolved, type TcDataLike } from '../../lib/consent';
+
+  type TcfApi = (
+    command: string,
+    version: number,
+    callback: (tcData: TcDataLike, success: boolean) => void,
+  ) => void;
+  const w = window as unknown as { __tcfapi?: TcfApi; gtag?: (...args: unknown[]) => void };
+  const id = document.querySelector<HTMLMetaElement>('meta[name="ic-ga4"]')?.content;
+  let loaded = false;
+
+  function loadGa() {
+    if (loaded || !id || !w.gtag) return;
+    loaded = true;
+    w.gtag('consent', 'update', { analytics_storage: 'granted' });
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(id)}`;
+    document.head.append(script);
+    w.gtag('js', new Date());
+    w.gtag('config', id);
+  }
+
+  function listen() {
+    w.__tcfapi!('addEventListener', 2, (tc, success) => {
+      if (!success || !consentResolved(tc)) return;
+      if (analyticsAllowed(tc)) loadGa();
+      // Si retira el consentimiento más tarde, dejamos de medir.
+      else if (loaded) w.gtag?.('consent', 'update', { analytics_storage: 'denied' });
+    });
+  }
+
+  // El mensaje de Google tarda un poco en estar disponible: lo esperamos hasta 10 s.
+  let tries = 0;
+  (function waitForCmp() {
+    if (typeof w.__tcfapi === 'function') return listen();
+    if (++tries < 50) window.setTimeout(waitForCmp, 200);
+  })();
+</script>

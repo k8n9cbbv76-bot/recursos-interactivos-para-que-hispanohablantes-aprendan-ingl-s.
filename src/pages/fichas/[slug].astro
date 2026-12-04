@@ -1,0 +1,402 @@
+---
+/**
+ * Ficha imprimible. Pantalla: explicación + vista previa de la hoja.
+ * Impresora: solo la hoja de ejercicios y, en otra página, las soluciones.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import JsonLd from '../../components/JsonLd.astro';
+import { SITE } from '../../config/site';
+import { getWorksheets, type Worksheet } from '../../utils/worksheets';
+
+export async function getStaticPaths() {
+  return (await getWorksheets()).map((ws) => ({ params: { slug: ws.slug }, props: { ws } }));
+}
+
+interface Props {
+  ws: Worksheet;
+}
+const { ws } = Astro.props;
+const { body } = ws;
+const host = new URL(SITE.url).host;
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'LearningResource',
+  name: ws.heading,
+  description: ws.description,
+  url: new URL(Astro.url.pathname, Astro.site ?? SITE.url).href,
+  inLanguage: 'es',
+  isAccessibleForFree: true,
+  learningResourceType: 'Ficha de ejercicios imprimible',
+  educationalLevel: ws.level,
+  provider: { '@type': 'Organization', name: SITE.name, url: SITE.url + '/' },
+};
+/** Número de la primera pregunta de cada parte (la numeración sigue entre partes). */
+const starts =
+  body.kind === 'exercise'
+    ? body.parts.map((_, i) => 1 + body.parts.slice(0, i).reduce((t, p) => t + p.items.length, 0))
+    : [];
+---
+
+<BaseLayout title={ws.title} description={ws.description}>
+  <JsonLd slot="head" data={schema} />
+  <div class="container worksheet-page">
+    <Breadcrumbs
+      items={[
+        { label: 'Fichas', href: '/fichas/' },
+        { label: ws.heading, href: `/fichas/${ws.slug}/` },
+      ]}
+    />
+    <div class="screen-intro no-print">
+      <p class="kicker">
+        {ws.category} · {ws.level}
+      </p>
+      <h1>Ficha: {ws.heading}</h1>
+      <p class="lead">
+        Imprímela o guárdala en PDF. Las soluciones salen en una hoja aparte, al final, para que
+        puedas repartir solo la primera.
+      </p>
+      <div class="actions">
+        <button type="button" class="btn" data-print hidden>
+          Imprimir o guardar en PDF
+        </button>
+        <a class="btn btn--ghost" href={ws.practice.href}>
+          {ws.practice.label}
+        </a>
+      </div>
+      <p class="info-text">
+        Consejo: en el cuadro de impresión, elige «Guardar como PDF» si quieres enviarla por correo
+        o subirla a tu aula virtual.
+      </p>
+    </div>
+
+    <article class="sheet" aria-labelledby="sheet-title">
+      <header class="sheet-head">
+        <p class="sheet-name">
+          <span>
+            Name: <span class="line" aria-hidden="true"></span>
+          </span>
+          <span>
+            Date: <span class="line short" aria-hidden="true"></span>
+          </span>
+        </p>
+        <h2 id="sheet-title">
+          {ws.heading} <span class="sheet-level">({ws.level})</span>
+        </h2>
+        <p class="sheet-instructions">{ws.instructions}</p>
+      </header>
+
+      {body.kind === 'verbs' && (
+        <table class="sheet-table">
+          <caption class="visually-hidden">Verbos para completar</caption>
+          <thead>
+            <tr>
+              <th scope="col">Infinitive</th>
+              <th scope="col">Español</th>
+              <th scope="col">Past simple</th>
+              <th scope="col">Past participle</th>
+            </tr>
+          </thead>
+          <tbody>
+            {body.rows.map((r) => (
+              <tr>
+                <th scope="row" lang="en">
+                  {r.base}
+                </th>
+                <td>{r.es}</td>
+                <td class="blank" />
+                <td class="blank" />
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+
+      {body.kind === 'matching' && (
+        <div class="matching">
+          <ol class="match-left" lang="en">
+            {body.sheet.left.map((w) => (
+              <li>
+                <strong>{w}</strong> <span class="answer-box" aria-hidden="true" />
+              </li>
+            ))}
+          </ol>
+          <ol class="match-right" type="a">
+            {body.sheet.right.map((m) => (
+              <li>{m}</li>
+            ))}
+          </ol>
+        </div>
+      )}
+
+      {body.kind === 'phrasal' && (
+        <>
+          <p class="bank" lang="en">
+            <span class="visually-hidden">Partículas: </span>
+            {body.bank.join(' · ')}
+          </p>
+          <ol class="sheet-list" lang="en">
+            {body.items.map((i) => (
+              <li>{i.sentence}</li>
+            ))}
+          </ol>
+        </>
+      )}
+
+      {body.kind === 'exercise' &&
+        body.parts.map((part, pi) => (
+          <section class="sheet-part">
+            {part.title && <h3>{part.title}</h3>}
+            {part.instructions && <p class="sheet-instructions">{part.instructions}</p>}
+            <ol class="sheet-list" start={starts[pi]}>
+              {part.items.map((item) => (
+                <li>
+                  {item.context && (
+                    <p lang="en" class="ctx">
+                      {item.context}
+                    </p>
+                  )}
+                  {item.keyword && (
+                    <p lang="en" class="kw">
+                      {item.keyword}
+                    </p>
+                  )}
+                  <p lang="en">{item.text}</p>
+                  {item.options && (
+                    <p lang="en" class="opts">
+                      {item.options.join('   ')}
+                    </p>
+                  )}
+                </li>
+              ))}
+            </ol>
+          </section>
+        ))}
+      <p class="sheet-foot">
+        {SITE.name} · {host}/fichas/{ws.slug}/
+      </p>
+    </article>
+
+    <section class="sheet answers" aria-labelledby="answers-title">
+      <h2 id="answers-title">Soluciones: {ws.heading}</h2>
+      {body.kind === 'verbs' && (
+        <ol class="answers-list" lang="en">
+          {body.rows.map((r) => (
+            <li>
+              <strong>{r.base}</strong> – {r.past} – {r.participle}
+            </li>
+          ))}
+        </ol>
+      )}
+      {body.kind === 'matching' && (
+        <ol class="answers-list cols">
+          {body.sheet.answers.map((a, i) => (
+            <li>
+              <span lang="en">{body.sheet.left[i]}</span> → {a}){' '}
+              {body.sheet.right[a.charCodeAt(0) - 97]}
+            </li>
+          ))}
+        </ol>
+      )}
+      {body.kind === 'phrasal' && (
+        <ol class="answers-list cols">
+          {body.items.map((i) => (
+            <li>
+              <strong lang="en">{i.answer}</strong> ({i.meaning})
+            </li>
+          ))}
+        </ol>
+      )}
+      {body.kind === 'exercise' && (
+        <ol class="answers-list cols" lang="en">
+          {body.parts
+            .flatMap((p) => p.items)
+            .map((item) => (
+              <li>{item.solution}</li>
+            ))}
+        </ol>
+      )}
+      <p class="sheet-foot">
+        {SITE.name} · {host}
+      </p>
+    </section>
+  </div>
+</BaseLayout>
+
+<script>
+  for (const btn of document.querySelectorAll<HTMLButtonElement>('[data-print]')) {
+    btn.hidden = false;
+    btn.addEventListener('click', () => window.print());
+  }
+</script>
+
+<style>
+  .worksheet-page {
+    padding-top: var(--space-l);
+    padding-bottom: var(--space-xl);
+  }
+  .screen-intro {
+    max-width: var(--content-width);
+    margin-bottom: var(--space-l);
+  }
+  .kicker {
+    font-weight: 700;
+    color: var(--ink-muted);
+    margin: 0;
+  }
+  .lead {
+    font-size: var(--step-1);
+    color: var(--ink-muted);
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s);
+    margin: var(--space-m) 0;
+  }
+  /* La hoja: en pantalla, un folio blanco */
+  .sheet {
+    max-width: 48rem;
+    margin: 0 auto var(--space-l);
+    padding: var(--space-l);
+    background: #fff;
+    color: #1a1a1a;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+  }
+  .sheet :global(a) {
+    color: inherit;
+  }
+  .sheet h2 {
+    font-size: var(--step-2);
+    margin: var(--space-s) 0;
+    color: #1a1a1a;
+  }
+  .sheet h3 {
+    font-size: var(--step-1);
+    margin: var(--space-m) 0 var(--space-2xs);
+    color: #1a1a1a;
+  }
+  .sheet-level {
+    font-weight: 400;
+    font-size: 0.7em;
+  }
+  .sheet-name {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-m);
+    margin: 0;
+  }
+  .sheet-name > span {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 0.3rem;
+  }
+  .line {
+    display: inline-block;
+    width: 14rem;
+    max-width: 50vw;
+    border-bottom: 1px solid #1a1a1a;
+  }
+  .line.short {
+    width: 7rem;
+  }
+  .sheet-instructions {
+    font-style: italic;
+  }
+  .sheet-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .sheet-table th,
+  .sheet-table td {
+    border: 1px solid #555;
+    padding: 0.35rem 0.5rem;
+    text-align: left;
+    color: #1a1a1a;
+    background: #fff;
+  }
+  .sheet-table thead th {
+    background: #eee;
+  }
+  .sheet-table .blank {
+    width: 25%;
+  }
+  .matching {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: var(--space-m);
+  }
+  .matching ol {
+    margin: 0;
+    line-height: 2.2;
+  }
+  .answer-box {
+    display: inline-block;
+    width: 1.6rem;
+    height: 1.3rem;
+    border: 1px solid #1a1a1a;
+    vertical-align: middle;
+    margin-left: 0.4rem;
+  }
+  .bank {
+    padding: var(--space-xs) var(--space-s);
+    border: 1px dashed #1a1a1a;
+    font-weight: 700;
+    text-align: center;
+  }
+  .sheet-list {
+    line-height: 2;
+  }
+  .sheet-list li {
+    margin-bottom: var(--space-2xs);
+    break-inside: avoid;
+  }
+  .sheet-list p {
+    margin: 0;
+  }
+  .ctx {
+    font-style: italic;
+  }
+  .kw {
+    display: inline-block;
+    padding: 0 0.4rem;
+    border: 1.5px solid #1a1a1a;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    line-height: 1.5;
+  }
+  .opts {
+    white-space: pre-wrap;
+  }
+  .answers-list.cols {
+    columns: 2 14rem;
+  }
+  .answers-list li {
+    break-inside: avoid;
+  }
+  .sheet-foot {
+    margin: var(--space-m) 0 0;
+    font-size: 0.8rem;
+    color: #555;
+    text-align: right;
+  }
+
+  @media print {
+    .worksheet-page {
+      padding: 0;
+      max-width: none;
+    }
+    .sheet {
+      max-width: none;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      box-shadow: none;
+    }
+    .answers {
+      break-before: page;
+    }
+  }
+</style>

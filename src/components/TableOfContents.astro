@@ -1,0 +1,55 @@
+---
+/** Índice automático a partir de los títulos h2 (y h3) del contenido. */
+import type { MarkdownHeading } from 'astro';
+interface Props {
+  headings: MarkdownHeading[];
+  extra?: { slug: string; text: string }[];
+}
+const { headings, extra = [] } = Astro.props;
+const items = [
+  ...headings.filter((h) => h.depth === 2).map((h) => ({ slug: h.slug, text: h.text })),
+  ...extra,
+];
+---
+
+{items.length > 2 && (
+  <nav class="toc" aria-labelledby="toc-title">
+    <p id="toc-title" class="toc-title">
+      En esta página
+    </p>
+    <ol>
+      {items.map((h) => (
+        <li>
+          <a href={`#${h.slug}`}>{h.text}</a>
+        </li>
+      ))}
+    </ol>
+  </nav>
+)}
+
+<style>
+  .toc {
+    padding: var(--space-m) var(--space-l);
+    border: 1px dashed var(--rule);
+    border-radius: var(--radius);
+    margin-bottom: var(--space-l);
+    font-size: var(--step--1);
+  }
+  .toc-title {
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+    margin-bottom: var(--space-xs);
+  }
+  ol {
+    margin: 0;
+    padding-left: 1.25rem;
+    columns: 2 14rem;
+    column-gap: var(--space-l);
+  }
+  li {
+    margin-bottom: var(--space-2xs);
+    break-inside: avoid;
+  }
+</style>

@@ -1,0 +1,822 @@
+[
+  {
+    "id": "actually",
+    "en": "actually",
+    "looksLike": "actualmente",
+    "meaning": "en realidad, de hecho",
+    "toSay": "currently, nowadays",
+    "example": "Actually, I've never been to London.",
+    "exampleEs": "En realidad, nunca he estado en Londres.",
+    "level": "A2"
+  },
+  {
+    "id": "actual",
+    "en": "actual",
+    "looksLike": "actual",
+    "meaning": "real, verdadero",
+    "toSay": "current, present",
+    "example": "The actual cost was much higher than expected.",
+    "exampleEs": "El coste real fue mucho más alto de lo esperado.",
+    "level": "B1"
+  },
+  {
+    "id": "advice",
+    "en": "advice",
+    "looksLike": "aviso",
+    "meaning": "consejo(s)",
+    "toSay": "warning, notice",
+    "example": "Can you give me some advice about the exam?",
+    "exampleEs": "¿Me puedes dar algún consejo sobre el examen?",
+    "level": "A2"
+  },
+  {
+    "id": "agenda",
+    "en": "agenda",
+    "looksLike": "agenda",
+    "meaning": "orden del día",
+    "toSay": "diary, planner",
+    "example": "What's on the agenda for today's meeting?",
+    "exampleEs": "¿Qué hay en el orden del día de la reunión de hoy?",
+    "level": "B2"
+  },
+  {
+    "id": "apology",
+    "en": "apology",
+    "looksLike": "apología",
+    "meaning": "disculpa",
+    "toSay": "defence, praise",
+    "example": "He made a public apology for his comments.",
+    "exampleEs": "Pidió disculpas públicamente por sus comentarios.",
+    "level": "C1"
+  },
+  {
+    "id": "argument",
+    "en": "argument",
+    "looksLike": "argumento (de una película)",
+    "meaning": "discusión, pelea; razonamiento",
+    "toSay": "plot",
+    "example": "They had an argument about money.",
+    "exampleEs": "Discutieron por dinero.",
+    "level": "B1"
+  },
+  {
+    "id": "assist",
+    "en": "assist",
+    "looksLike": "asistir (a un evento)",
+    "meaning": "ayudar",
+    "toSay": "attend",
+    "example": "Our staff will assist you with your luggage.",
+    "exampleEs": "Nuestro personal le ayudará con el equipaje.",
+    "level": "B2"
+  },
+  {
+    "id": "assume",
+    "en": "assume",
+    "looksLike": "asumir",
+    "meaning": "suponer, dar por hecho",
+    "toSay": "take on, accept",
+    "example": "I assume you've already had lunch.",
+    "exampleEs": "Supongo que ya has comido.",
+    "level": "B2"
+  },
+  {
+    "id": "attempt",
+    "en": "attempt",
+    "looksLike": "atentado",
+    "meaning": "intento",
+    "toSay": "attack",
+    "example": "It was his third attempt to pass the driving test.",
+    "exampleEs": "Era su tercer intento de aprobar el examen de conducir.",
+    "level": "B2"
+  },
+  {
+    "id": "attend",
+    "en": "attend",
+    "looksLike": "atender",
+    "meaning": "asistir a",
+    "toSay": "pay attention to, serve, deal with",
+    "example": "Over 200 people attended the conference.",
+    "exampleEs": "Más de 200 personas asistieron al congreso.",
+    "level": "B1"
+  },
+  {
+    "id": "balloon",
+    "en": "balloon",
+    "looksLike": "balón",
+    "meaning": "globo",
+    "toSay": "ball",
+    "example": "The children were playing with balloons.",
+    "exampleEs": "Los niños jugaban con globos.",
+    "level": "A2"
+  },
+  {
+    "id": "billion",
+    "en": "billion",
+    "looksLike": "billón",
+    "meaning": "mil millones",
+    "toSay": "trillion",
+    "example": "The company is worth two billion dollars.",
+    "exampleEs": "La empresa vale dos mil millones de dólares.",
+    "level": "B1"
+  },
+  {
+    "id": "bland",
+    "en": "bland",
+    "looksLike": "blando",
+    "meaning": "soso, insípido",
+    "toSay": "soft",
+    "example": "The soup was a bit bland, so I added salt.",
+    "exampleEs": "La sopa estaba un poco sosa, así que le eché sal.",
+    "level": "B2"
+  },
+  {
+    "id": "career",
+    "en": "career",
+    "looksLike": "carrera (universitaria)",
+    "meaning": "trayectoria profesional",
+    "toSay": "degree",
+    "example": "She had a long career in journalism.",
+    "exampleEs": "Tuvo una larga trayectoria en el periodismo.",
+    "level": "B1"
+  },
+  {
+    "id": "carpet",
+    "en": "carpet",
+    "looksLike": "carpeta",
+    "meaning": "alfombra, moqueta",
+    "toSay": "folder",
+    "example": "We need to clean the carpet.",
+    "exampleEs": "Tenemos que limpiar la alfombra.",
+    "level": "A2"
+  },
+  {
+    "id": "cart",
+    "en": "cart",
+    "looksLike": "carta",
+    "meaning": "carro, carrito",
+    "toSay": "letter",
+    "example": "She pushed the shopping cart to the car.",
+    "exampleEs": "Empujó el carro de la compra hasta el coche.",
+    "level": "B1"
+  },
+  {
+    "id": "casual",
+    "en": "casual",
+    "looksLike": "casual",
+    "meaning": "informal, despreocupado",
+    "toSay": "accidental, chance",
+    "example": "You can wear casual clothes on Fridays.",
+    "exampleEs": "Los viernes puedes llevar ropa informal.",
+    "level": "B1"
+  },
+  {
+    "id": "casualty",
+    "en": "casualty",
+    "looksLike": "casualidad",
+    "meaning": "víctima, herido (de un accidente o guerra)",
+    "toSay": "coincidence, chance",
+    "example": "There were no casualties in the accident.",
+    "exampleEs": "No hubo víctimas en el accidente.",
+    "level": "C1"
+  },
+  {
+    "id": "collar",
+    "en": "collar",
+    "looksLike": "collar",
+    "meaning": "cuello (de una prenda); collar (de un perro)",
+    "toSay": "necklace",
+    "example": "The collar of my shirt is too tight.",
+    "exampleEs": "El cuello de mi camisa me aprieta demasiado.",
+    "level": "B1"
+  },
+  {
+    "id": "college",
+    "en": "college",
+    "looksLike": "colegio",
+    "meaning": "universidad, centro de estudios superiores",
+    "toSay": "school",
+    "example": "My sister is at college studying law.",
+    "exampleEs": "Mi hermana está en la universidad estudiando Derecho.",
+    "level": "A2"
+  },
+  {
+    "id": "complexion",
+    "en": "complexion",
+    "looksLike": "complexión",
+    "meaning": "cutis, tez",
+    "toSay": "build",
+    "example": "She has a pale complexion.",
+    "exampleEs": "Tiene la tez pálida.",
+    "level": "C1"
+  },
+  {
+    "id": "comprehensive",
+    "en": "comprehensive",
+    "looksLike": "comprensivo",
+    "meaning": "exhaustivo, completo",
+    "toSay": "understanding",
+    "example": "This is a comprehensive guide to English grammar.",
+    "exampleEs": "Esta es una guía completa de gramática inglesa.",
+    "level": "C1"
+  },
+  {
+    "id": "compromise",
+    "en": "compromise",
+    "looksLike": "compromiso",
+    "meaning": "acuerdo con cesiones mutuas; término medio",
+    "toSay": "commitment",
+    "example": "After hours of talks, they reached a compromise.",
+    "exampleEs": "Tras horas de negociación, llegaron a un acuerdo.",
+    "level": "B2"
+  },
+  {
+    "id": "conductor",
+    "en": "conductor",
+    "looksLike": "conductor",
+    "meaning": "director de orquesta; revisor (de tren o autobús)",
+    "toSay": "driver",
+    "example": "The conductor raised his baton and the music began.",
+    "exampleEs": "El director levantó la batuta y empezó la música.",
+    "level": "B2"
+  },
+  {
+    "id": "constipated",
+    "en": "constipated",
+    "looksLike": "constipado",
+    "meaning": "estreñido",
+    "toSay": "to have a cold",
+    "example": "If you're constipated, eat more fibre.",
+    "exampleEs": "Si estás estreñido, come más fibra.",
+    "level": "B1"
+  },
+  {
+    "id": "contest",
+    "en": "contest",
+    "looksLike": "contestar",
+    "meaning": "concurso, competición",
+    "toSay": "answer, reply",
+    "example": "She won a singing contest.",
+    "exampleEs": "Ganó un concurso de canto.",
+    "level": "B1"
+  },
+  {
+    "id": "costume",
+    "en": "costume",
+    "looksLike": "costumbre",
+    "meaning": "disfraz; traje típico",
+    "toSay": "custom, habit",
+    "example": "What costume are you wearing for Halloween?",
+    "exampleEs": "¿De qué te vas a disfrazar en Halloween?",
+    "level": "B1"
+  },
+  {
+    "id": "deception",
+    "en": "deception",
+    "looksLike": "decepción",
+    "meaning": "engaño",
+    "toSay": "disappointment",
+    "example": "The whole plan was based on deception.",
+    "exampleEs": "Todo el plan se basaba en un engaño.",
+    "level": "C1"
+  },
+  {
+    "id": "disgust",
+    "en": "disgust",
+    "looksLike": "disgusto",
+    "meaning": "asco, repugnancia",
+    "toSay": "upset, displeasure",
+    "example": "She looked at the food with disgust.",
+    "exampleEs": "Miró la comida con asco.",
+    "level": "B2"
+  },
+  {
+    "id": "diversion",
+    "en": "diversion",
+    "looksLike": "diversión",
+    "meaning": "desvío (de tráfico); distracción",
+    "toSay": "fun",
+    "example": "There's a diversion because of the roadworks.",
+    "exampleEs": "Hay un desvío por las obras.",
+    "level": "B2"
+  },
+  {
+    "id": "educated",
+    "en": "educated",
+    "looksLike": "educado",
+    "meaning": "culto, con estudios",
+    "toSay": "polite, well-mannered",
+    "example": "He's a highly educated man.",
+    "exampleEs": "Es un hombre muy culto.",
+    "level": "B2"
+  },
+  {
+    "id": "embarrassed",
+    "en": "embarrassed",
+    "looksLike": "embarazada",
+    "meaning": "avergonzado",
+    "toSay": "pregnant",
+    "example": "I was so embarrassed when I fell over.",
+    "exampleEs": "Me dio muchísima vergüenza cuando me caí.",
+    "level": "B1"
+  },
+  {
+    "id": "eventually",
+    "en": "eventually",
+    "looksLike": "eventualmente",
+    "meaning": "finalmente, al final",
+    "toSay": "possibly, occasionally",
+    "example": "We eventually found the hotel.",
+    "exampleEs": "Al final encontramos el hotel.",
+    "level": "B1"
+  },
+  {
+    "id": "excited",
+    "en": "excited",
+    "looksLike": "excitado",
+    "meaning": "emocionado, ilusionado",
+    "toSay": "aroused",
+    "example": "I'm so excited about the trip!",
+    "exampleEs": "¡Qué ilusión me hace el viaje!",
+    "level": "A2"
+  },
+  {
+    "id": "exit",
+    "en": "exit",
+    "looksLike": "éxito",
+    "meaning": "salida",
+    "toSay": "success",
+    "example": "Please use the emergency exit.",
+    "exampleEs": "Por favor, utilice la salida de emergencia.",
+    "level": "A2"
+  },
+  {
+    "id": "fabric",
+    "en": "fabric",
+    "looksLike": "fábrica",
+    "meaning": "tela, tejido",
+    "toSay": "factory",
+    "example": "This fabric is very soft.",
+    "exampleEs": "Esta tela es muy suave.",
+    "level": "B1"
+  },
+  {
+    "id": "genial",
+    "en": "genial",
+    "looksLike": "genial",
+    "meaning": "afable, cordial",
+    "toSay": "great, brilliant",
+    "example": "Our host was a genial old man.",
+    "exampleEs": "Nuestro anfitrión era un anciano muy afable.",
+    "level": "C1"
+  },
+  {
+    "id": "gracious",
+    "en": "gracious",
+    "looksLike": "gracioso",
+    "meaning": "cortés, amable, elegante",
+    "toSay": "funny",
+    "example": "She was gracious in defeat.",
+    "exampleEs": "Fue elegante en la derrota.",
+    "level": "C1"
+  },
+  {
+    "id": "idiom",
+    "en": "idiom",
+    "looksLike": "idioma",
+    "meaning": "modismo, expresión idiomática",
+    "toSay": "language",
+    "example": "«Break a leg» is an idiom that means «good luck».",
+    "exampleEs": "«Break a leg» es una expresión que significa «buena suerte».",
+    "level": "B2"
+  },
+  {
+    "id": "injury",
+    "en": "injury",
+    "looksLike": "injuria",
+    "meaning": "lesión, herida",
+    "toSay": "insult",
+    "example": "He missed the match because of a knee injury.",
+    "exampleEs": "Se perdió el partido por una lesión de rodilla.",
+    "level": "B1"
+  },
+  {
+    "id": "introduce",
+    "en": "introduce",
+    "looksLike": "introducir",
+    "meaning": "presentar (a alguien)",
+    "toSay": "insert, put in",
+    "example": "Let me introduce you to my brother.",
+    "exampleEs": "Déjame presentarte a mi hermano.",
+    "level": "A2"
+  },
+  {
+    "id": "journal",
+    "en": "journal",
+    "looksLike": "jornal",
+    "meaning": "revista especializada; diario personal",
+    "toSay": "daily wage",
+    "example": "The study was published in a medical journal.",
+    "exampleEs": "El estudio se publicó en una revista médica.",
+    "level": "C1"
+  },
+  {
+    "id": "large",
+    "en": "large",
+    "looksLike": "largo",
+    "meaning": "grande",
+    "toSay": "long",
+    "example": "Can I have a large coffee, please?",
+    "exampleEs": "¿Me pone un café grande, por favor?",
+    "level": "A1"
+  },
+  {
+    "id": "lecture",
+    "en": "lecture",
+    "looksLike": "lectura",
+    "meaning": "conferencia, clase magistral",
+    "toSay": "reading",
+    "example": "The lecture lasted two hours.",
+    "exampleEs": "La conferencia duró dos horas.",
+    "level": "B1"
+  },
+  {
+    "id": "library",
+    "en": "library",
+    "looksLike": "librería",
+    "meaning": "biblioteca",
+    "toSay": "bookshop",
+    "example": "I borrowed this book from the library.",
+    "exampleEs": "He sacado este libro de la biblioteca.",
+    "level": "A1"
+  },
+  {
+    "id": "mayor",
+    "en": "mayor",
+    "looksLike": "mayor",
+    "meaning": "alcalde, alcaldesa",
+    "toSay": "older, bigger",
+    "example": "The mayor opened the new park.",
+    "exampleEs": "La alcaldesa inauguró el nuevo parque.",
+    "level": "B2"
+  },
+  {
+    "id": "miserable",
+    "en": "miserable",
+    "looksLike": "miserable",
+    "meaning": "triste, deprimido; desagradable",
+    "toSay": "wretched, mean, stingy",
+    "example": "I felt miserable when I had the flu.",
+    "exampleEs": "Me sentía fatal cuando tuve la gripe.",
+    "level": "B2"
+  },
+  {
+    "id": "molest",
+    "en": "molest",
+    "looksLike": "molestar",
+    "meaning": "abusar sexualmente de",
+    "toSay": "bother, annoy",
+    "example": "Don't use «molest» to say «molestar»: say «Stop bothering me!» instead.",
+    "exampleEs": "No uses «molest» para decir «molestar»: di «Stop bothering me!» («¡Deja de molestarme!»).",
+    "level": "B2"
+  },
+  {
+    "id": "notice",
+    "en": "notice",
+    "looksLike": "noticia",
+    "meaning": "aviso, cartel; darse cuenta",
+    "toSay": "news",
+    "example": "Did you notice anything strange?",
+    "exampleEs": "¿Te diste cuenta de algo raro?",
+    "level": "B1"
+  },
+  {
+    "id": "office",
+    "en": "office",
+    "looksLike": "oficio",
+    "meaning": "oficina",
+    "toSay": "trade, job",
+    "example": "I work in an office in the city centre.",
+    "exampleEs": "Trabajo en una oficina en el centro.",
+    "level": "A1"
+  },
+  {
+    "id": "parents",
+    "en": "parents",
+    "looksLike": "parientes",
+    "meaning": "padres (madre y padre)",
+    "toSay": "relatives",
+    "example": "My parents live in Seville.",
+    "exampleEs": "Mis padres viven en Sevilla.",
+    "level": "A1"
+  },
+  {
+    "id": "particular",
+    "en": "particular",
+    "looksLike": "particular",
+    "meaning": "concreto, específico; exigente",
+    "toSay": "private",
+    "example": "Is there a particular reason you called?",
+    "exampleEs": "¿Hay algún motivo concreto por el que llamaste?",
+    "level": "B2"
+  },
+  {
+    "id": "petrol",
+    "en": "petrol",
+    "looksLike": "petróleo",
+    "meaning": "gasolina",
+    "toSay": "oil, crude oil",
+    "example": "We need to stop for petrol.",
+    "exampleEs": "Tenemos que parar a echar gasolina.",
+    "level": "B1"
+  },
+  {
+    "id": "policy",
+    "en": "policy",
+    "looksLike": "policía",
+    "meaning": "política (norma, directriz)",
+    "toSay": "police",
+    "example": "The company has a strict no-smoking policy.",
+    "exampleEs": "La empresa tiene una política estricta antitabaco.",
+    "level": "B2"
+  },
+  {
+    "id": "preservative",
+    "en": "preservative",
+    "looksLike": "preservativo",
+    "meaning": "conservante",
+    "toSay": "condom",
+    "example": "This bread contains no preservatives.",
+    "exampleEs": "Este pan no lleva conservantes.",
+    "level": "B2"
+  },
+  {
+    "id": "presume",
+    "en": "presume",
+    "looksLike": "presumir",
+    "meaning": "suponer",
+    "toSay": "show off, boast",
+    "example": "I presume you're the new teacher.",
+    "exampleEs": "Supongo que usted es el nuevo profesor.",
+    "level": "C1"
+  },
+  {
+    "id": "pretend",
+    "en": "pretend",
+    "looksLike": "pretender",
+    "meaning": "fingir",
+    "toSay": "intend, aim",
+    "example": "He pretended to be asleep.",
+    "exampleEs": "Fingió que estaba dormido.",
+    "level": "B1"
+  },
+  {
+    "id": "quiet",
+    "en": "quiet",
+    "looksLike": "quieto",
+    "meaning": "callado, tranquilo, silencioso",
+    "toSay": "still",
+    "example": "Please be quiet, the baby is sleeping.",
+    "exampleEs": "Silencio, por favor, el bebé está durmiendo.",
+    "level": "A2"
+  },
+  {
+    "id": "rare",
+    "en": "rare",
+    "looksLike": "raro",
+    "meaning": "poco común; poco hecho (carne)",
+    "toSay": "strange, weird",
+    "example": "I'd like my steak rare, please.",
+    "exampleEs": "Quiero el filete poco hecho, por favor.",
+    "level": "B1"
+  },
+  {
+    "id": "realize",
+    "en": "realize",
+    "looksLike": "realizar",
+    "meaning": "darse cuenta",
+    "toSay": "carry out, do",
+    "example": "I didn't realize it was so late.",
+    "exampleEs": "No me di cuenta de que era tan tarde.",
+    "level": "B1"
+  },
+  {
+    "id": "receipt",
+    "en": "receipt",
+    "looksLike": "receta",
+    "meaning": "recibo, tique de compra",
+    "toSay": "recipe; prescription",
+    "example": "Keep the receipt in case you want to return it.",
+    "exampleEs": "Guarda el tique por si quieres devolverlo.",
+    "level": "B1"
+  },
+  {
+    "id": "recipient",
+    "en": "recipient",
+    "looksLike": "recipiente",
+    "meaning": "destinatario",
+    "toSay": "container",
+    "example": "The recipient of the award was a young scientist.",
+    "exampleEs": "La destinataria del premio fue una joven científica.",
+    "level": "C1"
+  },
+  {
+    "id": "record",
+    "en": "record",
+    "looksLike": "recordar",
+    "meaning": "grabar; récord; registro",
+    "toSay": "remember",
+    "example": "We recorded the song in one day.",
+    "exampleEs": "Grabamos la canción en un día.",
+    "level": "B1"
+  },
+  {
+    "id": "remove",
+    "en": "remove",
+    "looksLike": "remover",
+    "meaning": "quitar, eliminar",
+    "toSay": "stir",
+    "example": "Remove the pan from the heat.",
+    "exampleEs": "Retira la sartén del fuego.",
+    "level": "B1"
+  },
+  {
+    "id": "resume",
+    "en": "resume",
+    "looksLike": "resumir",
+    "meaning": "reanudar",
+    "toSay": "summarise",
+    "example": "The meeting will resume after lunch.",
+    "exampleEs": "La reunión se reanudará después de comer.",
+    "level": "C1"
+  },
+  {
+    "id": "retire",
+    "en": "retire",
+    "looksLike": "retirar",
+    "meaning": "jubilarse",
+    "toSay": "withdraw, remove",
+    "example": "My grandfather retired at 65.",
+    "exampleEs": "Mi abuelo se jubiló a los 65.",
+    "level": "B1"
+  },
+  {
+    "id": "rope",
+    "en": "rope",
+    "looksLike": "ropa",
+    "meaning": "cuerda",
+    "toSay": "clothes",
+    "example": "Tie the boat with a rope.",
+    "exampleEs": "Ata el barco con una cuerda.",
+    "level": "A2"
+  },
+  {
+    "id": "sane",
+    "en": "sane",
+    "looksLike": "sano",
+    "meaning": "cuerdo, sensato",
+    "toSay": "healthy",
+    "example": "No sane person would do that.",
+    "exampleEs": "Nadie en su sano juicio haría eso.",
+    "level": "C1"
+  },
+  {
+    "id": "sensible",
+    "en": "sensible",
+    "looksLike": "sensible",
+    "meaning": "sensato",
+    "toSay": "sensitive",
+    "example": "That's a very sensible decision.",
+    "exampleEs": "Es una decisión muy sensata.",
+    "level": "B1"
+  },
+  {
+    "id": "soap",
+    "en": "soap",
+    "looksLike": "sopa",
+    "meaning": "jabón",
+    "toSay": "soup",
+    "example": "Wash your hands with soap and water.",
+    "exampleEs": "Lávate las manos con agua y jabón.",
+    "level": "A1"
+  },
+  {
+    "id": "stranger",
+    "en": "stranger",
+    "looksLike": "extranjero",
+    "meaning": "desconocido",
+    "toSay": "foreigner",
+    "example": "Don't talk to strangers.",
+    "exampleEs": "No hables con desconocidos.",
+    "level": "A2"
+  },
+  {
+    "id": "suburb",
+    "en": "suburb",
+    "looksLike": "suburbio",
+    "meaning": "barrio residencial de las afueras",
+    "toSay": "slum, poor district",
+    "example": "They live in a quiet suburb of Madrid.",
+    "exampleEs": "Viven en una tranquila zona residencial a las afueras de Madrid.",
+    "level": "B2"
+  },
+  {
+    "id": "success",
+    "en": "success",
+    "looksLike": "suceso",
+    "meaning": "éxito",
+    "toSay": "event, incident",
+    "example": "The party was a great success.",
+    "exampleEs": "La fiesta fue todo un éxito.",
+    "level": "A2"
+  },
+  {
+    "id": "support",
+    "en": "support",
+    "looksLike": "soportar",
+    "meaning": "apoyar",
+    "toSay": "stand, put up with",
+    "example": "My family always supports me.",
+    "exampleEs": "Mi familia siempre me apoya.",
+    "level": "B1"
+  },
+  {
+    "id": "sympathetic",
+    "en": "sympathetic",
+    "looksLike": "simpático",
+    "meaning": "comprensivo, compasivo",
+    "toSay": "nice, friendly",
+    "example": "She was very sympathetic when I told her the news.",
+    "exampleEs": "Fue muy comprensiva cuando le di la noticia.",
+    "level": "B2"
+  },
+  {
+    "id": "target",
+    "en": "target",
+    "looksLike": "tarjeta",
+    "meaning": "objetivo, meta",
+    "toSay": "card",
+    "example": "Our target is to sell 1,000 copies.",
+    "exampleEs": "Nuestro objetivo es vender 1000 ejemplares.",
+    "level": "B1"
+  },
+  {
+    "id": "terrific",
+    "en": "terrific",
+    "looksLike": "terrorífico",
+    "meaning": "estupendo, genial",
+    "toSay": "terrifying",
+    "example": "You look terrific in that dress!",
+    "exampleEs": "¡Estás estupenda con ese vestido!",
+    "level": "B2"
+  },
+  {
+    "id": "topic",
+    "en": "topic",
+    "looksLike": "tópico",
+    "meaning": "tema",
+    "toSay": "cliché",
+    "example": "What's the topic of your essay?",
+    "exampleEs": "¿Cuál es el tema de tu redacción?",
+    "level": "B1"
+  },
+  {
+    "id": "tuna",
+    "en": "tuna",
+    "looksLike": "tuna",
+    "meaning": "atún",
+    "toSay": "student music group",
+    "example": "I had a tuna sandwich for lunch.",
+    "exampleEs": "Comí un bocadillo de atún.",
+    "level": "A2"
+  },
+  {
+    "id": "ultimately",
+    "en": "ultimately",
+    "looksLike": "últimamente",
+    "meaning": "en última instancia, al final",
+    "toSay": "lately, recently",
+    "example": "Ultimately, the decision is yours.",
+    "exampleEs": "En última instancia, la decisión es tuya.",
+    "level": "B2"
+  },
+  {
+    "id": "vase",
+    "en": "vase",
+    "looksLike": "vaso",
+    "meaning": "jarrón, florero",
+    "toSay": "glass",
+    "example": "She put the flowers in a vase.",
+    "exampleEs": "Puso las flores en un jarrón.",
+    "level": "B1"
+  },
+  {
+    "id": "vicious",
+    "en": "vicious",
+    "looksLike": "vicioso",
+    "meaning": "cruel, feroz, despiadado",
+    "toSay": "depraved; addicted",
+    "example": "It was a vicious attack.",
+    "exampleEs": "Fue un ataque brutal.",
+    "level": "C1"
+  }
+]

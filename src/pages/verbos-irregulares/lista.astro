@@ -1,0 +1,70 @@
+---
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import VerbTable from '../../components/verbs/VerbTable.astro';
+import verbsData from '../../data/irregular-verbs.json';
+
+const total = verbsData.length;
+const faq = [
+  {
+    q: '¿Cuál es la diferencia entre el past simple y el past participle?',
+    a: 'El <em>past simple</em> se usa solo, para acciones terminadas: «I <strong>saw</strong> him». El <em>past participle</em> va siempre con un auxiliar: con <em>have</em> en los tiempos perfectos («I have <strong>seen</strong> him») o con <em>be</em> en la pasiva («He was <strong>seen</strong>»).',
+  },
+  {
+    q: '¿Por qué algunos verbos tienen dos formas?',
+    a: 'Porque el inglés británico y el americano no siempre coinciden. «Learnt», «dreamt» o «spelt» son más británicas; «learned», «dreamed» o «spelled», más americanas. Ambas son correctas.',
+  },
+  {
+    q: '¿Cómo puedo memorizarlos?',
+    a: 'Agrúpalos por patrón (usa el filtro «Patrón»), escucha la pronunciación y practica unos minutos al día con el <a href="/verbos-irregulares/">entrenador de verbos irregulares</a>, que te pregunta más los que fallas.',
+  },
+];
+---
+
+<ToolLayout
+  title={`Lista de verbos irregulares en inglés (${total}) con traducción`}
+  description={`Lista completa de ${total} verbos irregulares en inglés con pasado, participio, traducción al español, nivel y pronunciación. Busca y filtra por nivel o patrón.`}
+  heading="Lista de verbos irregulares en inglés"
+  lead={`Los ${total} verbos irregulares más usados con su pasado, su participio y su traducción. Pulsa el altavoz para escuchar las tres formas.`}
+  breadcrumbs={[
+    { label: 'Verbos irregulares', href: '/verbos-irregulares/' },
+    { label: 'Lista completa', href: '/verbos-irregulares/lista/' },
+  ]}
+  section="/verbos-irregulares/lista/"
+  faq={faq}
+  learning={{ teaches: 'Verbos irregulares en inglés', levels: ['A1', 'A2', 'B1', 'B2', 'C1'] }}
+>
+  <p class="cta-box">
+    <strong>¿Listo para ponerte a prueba?</strong>
+    <a class="btn" href="/verbos-irregulares/#entrenador">
+      Practicar con el entrenador
+    </a>
+  </p>
+
+  <VerbTable />
+
+  <Fragment slot="content">
+    <h2>Cómo leer esta lista</h2>
+    <p>
+      Cada fila muestra el <strong>infinitivo</strong>, el <strong>pasado simple</strong> y el
+      <strong>participio</strong>. Cuando hay dos formas separadas por una barra (por ejemplo,
+      <em lang="en">learnt / learned</em>), las dos son correctas. El nivel indica, de forma
+      orientativa, cuándo se suele aprender cada verbo según el Marco Común Europeo (MCER).
+    </p>
+  </Fragment>
+</ToolLayout>
+
+<style>
+  .cta-box {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s) var(--space-m);
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-m) var(--space-l);
+    border-radius: var(--radius);
+    background: var(--paper-2);
+    border: 1px solid var(--rule);
+    border-left: 6px solid var(--highlight);
+    margin-bottom: var(--space-l);
+  }
+</style>

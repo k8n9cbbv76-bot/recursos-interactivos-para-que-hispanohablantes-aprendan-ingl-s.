@@ -1,0 +1,70 @@
+{
+  "title": "B2 First · Part 4: Key word transformations",
+  "instructions": "Completa la segunda frase para que signifique lo mismo que la primera. Usa la palabra clave sin cambiarla y escribe entre dos y cinco palabras (incluida la palabra clave).",
+  "items": [
+    {
+      "type": "gap",
+      "context": "I haven't seen Tom for three years.",
+      "keyword": "LAST",
+      "prompt": "The ___ Tom was three years ago.",
+      "answers": ["last time i saw"],
+      "explanation": "«The last time I saw…» equivale a «I haven't seen… for…»."
+    },
+    {
+      "type": "gap",
+      "context": "It's possible that she missed the bus.",
+      "keyword": "MAY",
+      "prompt": "She ___ the bus.",
+      "answers": ["may have missed"],
+      "explanation": "Posibilidad en el pasado: may + have + participio."
+    },
+    {
+      "type": "gap",
+      "context": "'Don't touch the paintings,' the guide told us.",
+      "keyword": "NOT",
+      "prompt": "The guide told us ___ the paintings.",
+      "answers": ["not to touch"],
+      "explanation": "Orden negativa en estilo indirecto: told + persona + not to + infinitivo."
+    },
+    {
+      "type": "gap",
+      "context": "I regret not studying harder at school.",
+      "keyword": "WISH",
+      "prompt": "I ___ harder at school.",
+      "answers": ["wish i had studied", "wish i'd studied"],
+      "explanation": "Lamentar el pasado: wish + past perfect."
+    },
+    {
+      "type": "gap",
+      "context": "They're building a new hospital in my town.",
+      "keyword": "BUILT",
+      "prompt": "A new hospital ___ in my town.",
+      "answers": ["is being built"],
+      "explanation": "Pasiva del present continuous: is being + participio."
+    },
+    {
+      "type": "gap",
+      "context": "It wasn't necessary for you to bring a present.",
+      "keyword": "HAVE",
+      "prompt": "You ___ a present.",
+      "answers": ["didn't have to bring", "did not have to bring"],
+      "explanation": "Falta de obligación en el pasado: didn't have to."
+    },
+    {
+      "type": "gap",
+      "context": "The concert was cancelled because of the rain.",
+      "keyword": "DUE",
+      "prompt": "The concert was cancelled ___ the rain.",
+      "answers": ["due to"],
+      "explanation": "«Due to» = debido a (como «because of»)."
+    },
+    {
+      "type": "gap",
+      "context": "He started playing the guitar ten years ago.",
+      "keyword": "BEEN",
+      "prompt": "He ___ the guitar for ten years.",
+      "answers": ["has been playing"],
+      "explanation": "Acción que empezó en el pasado y continúa: present perfect continuous."
+    }
+  ]
+}

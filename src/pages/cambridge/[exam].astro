@@ -1,0 +1,249 @@
+---
+/**
+ * Página de cada examen de Cambridge (B2 First y C1 Advanced).
+ * La estructura del examen está en src/data/cambridge-exams.json y los ejercicios
+ * en src/data/cambridge/<examen>-parte-<n>.json.
+ */
+import { getEntry } from 'astro:content';
+import ToolLayout from '../../layouts/ToolLayout.astro';
+import GrammarExercise from '../../components/grammar/GrammarExercise.astro';
+import OfficialNotice from '../../components/cambridge/OfficialNotice.astro';
+import exams from '../../data/cambridge-exams.json';
+
+type Exam = (typeof exams)[keyof typeof exams];
+
+export function getStaticPaths() {
+  return Object.values(exams).map((exam) => ({ params: { exam: exam.slug }, props: { exam } }));
+}
+
+interface Props {
+  exam: Exam;
+}
+const { exam } = Astro.props;
+const other = Object.values(exams).find((e) => e.slug !== exam.slug)!;
+
+const exercises = await Promise.all(
+  exam.useOfEnglish.map(async (p) => {
+    const id = `${exam.slug}-parte-${p.part}`;
+    const entry = await getEntry('cambridge', id);
+    if (!entry) throw new Error(`Falta src/data/cambridge/${id}.json`);
+    return { id, part: p, data: entry.data };
+  }),
+);
+
+const isB2 = exam.level === 'B2';
+const faq = [
+  {
+    q: `¿Qué nota necesito para aprobar el ${exam.name}?`,
+    a: isB2
+      ? 'Necesitas 160 puntos sobre 190 en la Cambridge English Scale. Es la media de las cuatro destrezas (Reading y Use of English cuentan juntos como una), así que puedes compensar una parte floja con otra más fuerte.'
+      : 'Necesitas 180 puntos sobre 210 en la Cambridge English Scale. Es la media de las destrezas, así que puedes compensar una parte floja con otra más fuerte. Con 160–179 recibes un certificado de nivel B2.',
+  },
+  {
+    q: `¿Caduca el certificado ${exam.name}?`,
+    a: 'El certificado de Cambridge no caduca. Sin embargo, algunas universidades, empresas o procesos de selección solo aceptan certificados obtenidos en los últimos dos o tres años: consulta siempre sus requisitos.',
+  },
+  {
+    q: '¿Es mejor el examen en papel o por ordenador?',
+    a: 'El contenido y la dificultad son los mismos. En ordenador sueles tener los resultados antes y puedes corregir el Writing con más facilidad; en papel, algunas personas se concentran mejor. Elige el formato con el que hayas practicado.',
+  },
+  {
+    q: `¿Cuánto tiempo necesito para preparar el ${exam.name}?`,
+    a: `Depende de tu nivel de partida. Si ya tienes un ${exam.level} sólido, unos tres meses de práctica con exámenes suelen bastar para acostumbrarte al formato. Si estás un nivel por debajo, cuenta con un curso completo. Haz nuestro test de nivel para orientarte.`,
+  },
+];
+---
+
+<ToolLayout
+  title={exam.title}
+  description={exam.description}
+  heading={`${exam.name} (${exam.oldName}): el examen y práctica de Use of English`}
+  lead={exam.lead}
+  breadcrumbs={[
+    { label: 'Exámenes Cambridge', href: '/cambridge/' },
+    { label: exam.name, href: `/cambridge/${exam.slug}/` },
+  ]}
+  section="/cambridge/"
+  faq={faq}
+  learning={{
+    teaches: `Preparación del examen Cambridge ${exam.name}: Use of English`,
+    levels: [exam.level],
+  }}
+>
+  <section class="practice" aria-labelledby="practica-title">
+    <h2 id="practica-title">Practica las cuatro partes de Use of English</h2>
+    <p>
+      Pulsa «Corregir» al final de cada parte. Verás la respuesta correcta y una explicación en
+      español. Guardamos tu mejor resultado en este navegador.
+    </p>
+    <nav aria-label="Partes del ejercicio">
+      <ul class="part-links">
+        {exercises.map(({ id, part }) => (
+          <li>
+            <a href={`#${id}`}>
+              <span lang="en">{`Part ${part.part}: ${part.name}`}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    {exercises.map(({ id, data }) => (
+      <GrammarExercise
+        exercise={data}
+        topic={id}
+        tool={`cambridge:${id}`}
+        store="cambridge"
+        sectionId={id}
+        headingLevel="h3"
+      />
+    ))}
+  </section>
+
+  <Fragment slot="content">
+    <OfficialNotice />
+
+    <h2>Cómo es el examen {exam.name}</h2>
+    <p>
+      El {exam.name} (antes llamado <em>{exam.oldName}</em>) certifica un nivel {exam.level} del
+      Marco Común Europeo. Tiene cuatro pruebas y dura en total {exam.totalTime.toLowerCase()}. El
+      Speaking suele hacerse otro día.
+    </p>
+    <table>
+      <caption>Pruebas del{exam.name}</caption>
+      <thead>
+        <tr>
+          <th scope="col">Prueba</th>
+          <th scope="col">Tiempo</th>
+          <th scope="col">Partes</th>
+          <th scope="col">Qué hay</th>
+        </tr>
+      </thead>
+      <tbody>
+        {exam.papers.map((p) => (
+          <tr>
+            <th scope="row" lang="en">
+              {p.name}
+            </th>
+            <td>{p.time}</td>
+            <td>{p.parts}</td>
+            <td>{p.what}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+
+    <h2>Las partes de Use of English</h2>
+    <p>
+      Use of English es la parte que más asusta, pero también la que mejor se entrena: las preguntas
+      repiten los mismos tipos de estructuras año tras año.
+    </p>
+    <table>
+      <caption>Use of English en el{exam.name}</caption>
+      <thead>
+        <tr>
+          <th scope="col">Parte</th>
+          <th scope="col">Preguntas</th>
+          <th scope="col">En qué consiste</th>
+        </tr>
+      </thead>
+      <tbody>
+        {exam.useOfEnglish.map((p) => (
+          <tr>
+            <th scope="row">
+              {p.part}. <span lang="en">{p.name}</span>
+            </th>
+            <td>{p.questions}</td>
+            <td>{p.what}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+
+    <h2>Cómo se puntúa</h2>
+    <p>
+      Cada destreza (Reading, Use of English, Writing, Listening y Speaking) vale lo mismo: un 20 %.
+      La nota final es la media en la <em>Cambridge English Scale</em>:
+    </p>
+    <table>
+      <caption>Resultados del{exam.name}</caption>
+      <thead>
+        <tr>
+          <th scope="col">Puntuación</th>
+          <th scope="col">Resultado</th>
+        </tr>
+      </thead>
+      <tbody>
+        {exam.scores.map((s) => (
+          <tr>
+            <td>{s.range}</td>
+            <td>{s.result}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+
+    <h2>Trucos para Use of English</h2>
+    <ul>
+      <li>
+        <strong>Lee el texto entero antes de responder.</strong> Muchas respuestas dependen de la
+        frase anterior o de la siguiente.
+      </li>
+      <li>
+        <strong>En la parte 1, piensa en combinaciones, no en significados.</strong> Las cuatro
+        opciones suelen significar casi lo mismo; solo una «suena bien» con las palabras de
+        alrededor.
+      </li>
+      <li>
+        <strong>En la parte 2, mira qué tipo de palabra falta.</strong> Antes de un sustantivo suele
+        faltar un artículo o una preposición; antes de un verbo, un auxiliar o un pronombre.
+      </li>
+      <li>
+        <strong>En la parte 3, decide primero la categoría gramatical</strong> (sustantivo,
+        adjetivo, adverbio) y después si el sentido es positivo o negativo, o si va en plural.
+      </li>
+      <li>
+        <strong>En la parte 4, no cambies la palabra clave</strong> y cuenta las palabras: las
+        contracciones cuentan como dos (<span lang="en">didn't</span> ={' '}
+        <span lang="en">did not</span>).
+      </li>
+    </ul>
+    <p>
+      ¿No tienes claro si estás listo para el {exam.level}? Haz el{' '}
+      <a href="/test-de-nivel/">test de nivel</a>. ¿Te interesa el otro examen? Mira el{' '}
+      <a href={`/cambridge/${other.slug}/`}>{other.name}</a> o la{' '}
+      <a href="/cambridge/">comparativa entre los dos</a>. Y para la gramática que más se repite,
+      repasa la <a href="/gramatica/voz-pasiva/">voz pasiva</a>, los{' '}
+      <a href="/gramatica/condicionales/">condicionales</a> y el{' '}
+      <a href="/gramatica/estilo-indirecto/">estilo indirecto</a>.
+    </p>
+  </Fragment>
+</ToolLayout>
+
+<style>
+  .practice > p {
+    max-width: var(--content-width);
+  }
+  .part-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+    padding: 0;
+    margin: 0 0 var(--space-l);
+    list-style: none;
+  }
+  .part-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0.25rem 0.9rem;
+    border: 2px solid var(--rule);
+    border-radius: 999px;
+    text-decoration: none;
+  }
+  .part-links a:hover {
+    border-color: var(--ink);
+  }
+  .practice :global(.grammar-exercise) {
+    margin-bottom: var(--space-l);
+  }
+</style>

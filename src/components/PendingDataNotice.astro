@@ -1,0 +1,12 @@
+---
+/** Aviso visible solo mientras queden datos del titular sin rellenar en src/config/site.ts. */
+import { OWNER } from '../config/site';
+const pending = Object.values(OWNER).some((v) => v.startsWith('['));
+---
+
+{pending && (
+  <p class="placeholder-note" role="note">
+    <strong>Pendiente:</strong> rellena tus datos en <code>src/config/site.ts</code> (los textos
+    entre corchetes) antes de solicitar AdSense.
+  </p>
+)}

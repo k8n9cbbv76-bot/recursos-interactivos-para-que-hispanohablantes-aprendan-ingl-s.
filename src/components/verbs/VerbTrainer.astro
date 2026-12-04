@@ -1,0 +1,700 @@
+---
+/**
+ * Entrenador de verbos irregulares.
+ * Modos: estudio (fichas), test (10 verbos), contrarreloj (60 s) y repaso de fallos.
+ * El progreso se guarda en el navegador con repetición espaciada (src/lib/srs.ts).
+ */
+import SpeakButton from '../SpeakButton.astro';
+import ShareButton from '../ShareButton.astro';
+import { LEVEL_GROUPS } from '../../lib/levels';
+
+const levelOptions = Object.entries(LEVEL_GROUPS);
+---
+
+<section class="tool verb-trainer" id="entrenador" aria-labelledby="vt-title" data-verb-trainer>
+  <h2 id="vt-title" class="visually-hidden">
+    Entrenador de verbos irregulares
+  </h2>
+
+  <!-- 1. Configuración -->
+  <div data-view="setup">
+    <fieldset class="mode-picker">
+      <legend>¿Cómo quieres practicar?</legend>
+      <div class="mode-options">
+        <label class="mode-option">
+          <input type="radio" name="vt-mode" value="study" checked />
+          <span class="mode-card">
+            <strong>Estudio</strong>
+            <span>Fichas: intenta recordar las formas y comprueba si las sabías.</span>
+          </span>
+        </label>
+        <label class="mode-option">
+          <input type="radio" name="vt-mode" value="test" />
+          <span class="mode-card">
+            <strong>Test</strong>
+            <span>Escribe el pasado y el participio de 10 verbos.</span>
+          </span>
+        </label>
+        <label class="mode-option">
+          <input type="radio" name="vt-mode" value="timed" />
+          <span class="mode-card">
+            <strong>Contrarreloj</strong>
+            <span>¿Cuántos verbos aciertas en 60 segundos?</span>
+          </span>
+        </label>
+        <label class="mode-option">
+          <input type="radio" name="vt-mode" value="review" />
+          <span class="mode-card">
+            <strong>Repaso de fallos</strong>
+            <span data-failed-label>Practica solo los verbos que has fallado.</span>
+          </span>
+        </label>
+      </div>
+    </fieldset>
+
+    <div class="control-row">
+      <div class="control">
+        <label for="vt-level">Nivel</label>
+        <select id="vt-level">
+          {levelOptions.map(([value, g]) => (
+            <option value={value}>{g.label}</option>
+          ))}
+        </select>
+      </div>
+      <button type="button" class="btn" data-start>
+        Empezar
+      </button>
+    </div>
+    <p class="info-text" data-setup-info aria-live="polite"></p>
+  </div>
+
+  <!-- 2. Fichas de estudio -->
+  <div data-view="study" hidden>
+    <div class="topbar">
+      <span>
+        Ficha <strong data-progress></strong>
+      </span>
+      <button type="button" class="link-btn" data-quit>
+        Terminar
+      </button>
+    </div>
+    <div class="progress-bar" aria-hidden="true">
+      <span data-progress-bar></span>
+    </div>
+    <div class="question-card" data-card>
+      <p class="question-word">
+        <span lang="en" data-base></span>
+        <SpeakButton text="" label="Escuchar el verbo" />
+      </p>
+      <p class="question-sub" data-es></p>
+      <div data-answer hidden>
+        <dl class="forms">
+          <div>
+            <dt>Past simple</dt>
+            <dd lang="en" data-past></dd>
+          </div>
+          <div>
+            <dt>Past participle</dt>
+            <dd lang="en" data-participle></dd>
+          </div>
+        </dl>
+        <p class="note" data-note></p>
+      </div>
+    </div>
+    <div class="actions center">
+      <button type="button" class="btn" data-reveal>
+        Mostrar la respuesta
+      </button>
+      <button type="button" class="btn btn--ghost" data-grade="wrong" hidden>
+        No lo sabía
+      </button>
+      <button type="button" class="btn" data-grade="right" hidden>
+        ¡Lo sabía!
+      </button>
+    </div>
+  </div>
+
+  <!-- 3. Preguntas escritas (test, contrarreloj y repaso) -->
+  <form data-view="quiz" hidden novalidate autocomplete="off">
+    <div class="topbar">
+      <span data-quiz-progress-wrap>
+        Verbo <strong data-progress></strong>
+      </span>
+      <span role="timer" aria-live="off" data-timer hidden>
+        Tiempo: <strong data-time>60</strong> s
+      </span>
+      <span>
+        Aciertos: <strong data-score>0</strong>
+      </span>
+      <button type="button" class="link-btn" data-quit>
+        Terminar
+      </button>
+    </div>
+    <div class="progress-bar" aria-hidden="true">
+      <span data-progress-bar></span>
+    </div>
+    <div class="question-card" data-card>
+      <p class="question-word">
+        <span lang="en" data-base></span>
+        <SpeakButton text="" label="Escuchar el verbo" />
+      </p>
+      <p class="question-sub" data-es></p>
+      <div class="fields">
+        <div class="control">
+          <label for="vt-past">Past simple</label>
+          <input
+            id="vt-past"
+            type="text"
+            lang="en"
+            autocapitalize="off"
+            autocorrect="off"
+            spellcheck="false"
+            enterkeyhint="next"
+          />
+        </div>
+        <div class="control">
+          <label for="vt-participle">Past participle</label>
+          <input
+            id="vt-participle"
+            type="text"
+            lang="en"
+            autocapitalize="off"
+            autocorrect="off"
+            spellcheck="false"
+            enterkeyhint="done"
+          />
+        </div>
+      </div>
+      <div class="feedback" data-feedback role="status" aria-live="polite"></div>
+    </div>
+    <div class="actions center">
+      <button type="submit" class="btn" data-check>
+        Comprobar
+      </button>
+      <button type="button" class="btn" data-next hidden>
+        Siguiente
+      </button>
+    </div>
+  </form>
+
+  <!-- 4. Resultados -->
+  <div data-view="results" hidden>
+    <h3 data-results-title tabindex="-1"></h3>
+    <p data-results-summary></p>
+    <ul class="results-list" data-results-list></ul>
+    <div class="actions">
+      <button type="button" class="btn" data-again>
+        Otra ronda
+      </button>
+      <button type="button" class="btn btn--ghost" data-to-setup>
+        Cambiar de modo
+      </button>
+      <ShareButton />
+    </div>
+  </div>
+</section>
+
+<section class="tool verb-stats" aria-labelledby="vt-stats-title" data-verb-stats>
+  <h2 id="vt-stats-title">Tu progreso con los verbos</h2>
+  <div class="progress-bar big" aria-hidden="true">
+    <span data-stat-bar></span>
+  </div>
+  <dl class="stats">
+    <div class="stat">
+      <dt>Dominados</dt>
+      <dd data-stat="mastered">0</dd>
+    </div>
+    <div class="stat">
+      <dt>Practicados</dt>
+      <dd data-stat="practised">0</dd>
+    </div>
+    <div class="stat">
+      <dt>Toca repasar hoy</dt>
+      <dd data-stat="due">0</dd>
+    </div>
+    <div class="stat">
+      <dt>Precisión</dt>
+      <dd data-stat="accuracy">–</dd>
+    </div>
+    <div class="stat">
+      <dt>Récord contrarreloj</dt>
+      <dd data-stat="best">0</dd>
+    </div>
+  </dl>
+  <p class="info-text">
+    Un verbo está «dominado» cuando lo aciertas varias veces seguidas en días distintos. Tu progreso
+    se guarda solo en este navegador.
+    <button type="button" class="link-btn" data-reset>
+      Borrar mi progreso
+    </button>
+  </p>
+</section>
+
+<script>
+  import verbsData from '../../data/irregular-verbs.json';
+  import { checkAnswer, type AnswerResult } from '../../lib/answers';
+  import { inLevelGroup, type LevelGroup } from '../../lib/levels';
+  import { shuffle } from '../../lib/random';
+  import { failedIds, pickSession, review, summarize, type SrsMap } from '../../lib/srs';
+  import { createStore } from '../../lib/storage';
+  import { formatForms, type IrregularVerb } from '../../lib/verbs';
+  import { animate, emitAnswer } from '../../scripts/feedback';
+
+  type Mode = 'study' | 'test' | 'timed' | 'review';
+  interface Answered {
+    verb: IrregularVerb;
+    ok: boolean;
+  }
+
+  const SESSION_SIZE = 10;
+  const TIMED_SECONDS = 60;
+  const verbs = verbsData as IrregularVerb[];
+  const byBase = new Map(verbs.map((v) => [v.base, v]));
+  const allIds = verbs.map((v) => v.base);
+
+  const store = createStore('verbs', () => ({ srs: {} as SrsMap, bestTimed: 0, sessions: 0 }));
+  let data = store.load();
+
+  const root = document.querySelector<HTMLElement>('[data-verb-trainer]')!;
+  const statsRoot = document.querySelector<HTMLElement>('[data-verb-stats]')!;
+  const $ = <T extends Element = HTMLElement>(sel: string, scope: ParentNode = root) =>
+    scope.querySelector<T>(sel)!;
+
+  const views = {
+    setup: $('[data-view="setup"]'),
+    study: $('[data-view="study"]'),
+    quiz: $<HTMLFormElement>('[data-view="quiz"]'),
+    results: $('[data-view="results"]'),
+  };
+  const levelSelect = $<HTMLSelectElement>('#vt-level');
+  const pastInput = $<HTMLInputElement>('#vt-past');
+  const partInput = $<HTMLInputElement>('#vt-participle');
+
+  let mode: Mode = 'study';
+  let queue: string[] = [];
+  let index = 0;
+  let answered: Answered[] = [];
+  let timer: number | undefined;
+  let timeLeft = TIMED_SECONDS;
+  let locked = false;
+  /** true mientras hay una ronda en marcha (evita acciones pendientes tras terminar). */
+  let running = false;
+
+  function show(view: keyof typeof views) {
+    for (const [name, el] of Object.entries(views)) el.hidden = name !== view;
+  }
+
+  function selectedMode(): Mode {
+    return ($('input[name="vt-mode"]:checked') as HTMLInputElement).value as Mode;
+  }
+
+  function levelIds(): string[] {
+    const group = levelSelect.value as LevelGroup;
+    return allIds.filter((id) => inLevelGroup(byBase.get(id)!.level, group));
+  }
+
+  /* ---------- Estadísticas ---------- */
+  function renderStats() {
+    const s = summarize(allIds, data.srs, Date.now());
+    const set = (key: string, value: string) => {
+      $(`[data-stat="${key}"]`, statsRoot).textContent = value;
+    };
+    set('mastered', `${s.mastered} / ${s.total}`);
+    set('practised', String(s.practised));
+    set('due', String(s.due));
+    set('accuracy', s.accuracy === null ? '–' : `${s.accuracy} %`);
+    set('best', String(data.bestTimed));
+    $('[data-stat-bar]', statsRoot).style.width = `${(s.mastered / s.total) * 100}%`;
+
+    const failed = s.failed;
+    const reviewRadio = $<HTMLInputElement>('input[value="review"]');
+    reviewRadio.disabled = failed === 0;
+    if (failed === 0 && reviewRadio.checked) {
+      $<HTMLInputElement>('input[value="study"]').checked = true;
+    }
+    $('[data-failed-label]').textContent =
+      failed === 0
+        ? 'Aquí aparecerán los verbos que falles.'
+        : failed === 1
+          ? 'Practica el verbo que has fallado.'
+          : `Practica los ${failed} verbos que has fallado.`;
+    updateSetupInfo();
+  }
+
+  function updateSetupInfo() {
+    const ids = levelIds();
+    const s = summarize(ids, data.srs, Date.now());
+    const info = $('[data-setup-info]');
+    const m = selectedMode();
+    if (m === 'timed') info.textContent = `Verbos al azar entre ${ids.length} del nivel elegido.`;
+    else if (m === 'review')
+      info.textContent = 'El repaso incluye los fallos de todos los niveles.';
+    else
+      info.textContent =
+        s.due > 0
+          ? `Hoy te toca repasar ${s.due} verbo${s.due === 1 ? '' : 's'} de este nivel; saldrán primero.`
+          : `${ids.length} verbos en este nivel. Empezaremos por los que aún no has practicado.`;
+  }
+
+  function persist(verb: IrregularVerb, ok: boolean) {
+    data.srs[verb.base] = review(data.srs[verb.base], ok, Date.now());
+    store.save(data);
+    emitAnswer('verbos-irregulares', ok);
+  }
+
+  /* ---------- Inicio de sesión ---------- */
+  function start() {
+    mode = selectedMode();
+    index = 0;
+    answered = [];
+    locked = false;
+    const now = Date.now();
+    if (mode === 'review') queue = shuffle(failedIds(allIds, data.srs)).slice(0, SESSION_SIZE);
+    else if (mode === 'timed') queue = shuffle(levelIds());
+    else queue = pickSession(levelIds(), data.srs, now, SESSION_SIZE);
+    if (queue.length === 0) return;
+    running = true;
+
+    if (mode === 'study') {
+      show('study');
+      renderStudy();
+    } else {
+      show('quiz');
+      const timed = mode === 'timed';
+      $('[data-timer]', views.quiz).hidden = !timed;
+      $('[data-quiz-progress-wrap]', views.quiz).hidden = timed;
+      $('.progress-bar', views.quiz).hidden = timed;
+      $('[data-score]', views.quiz).textContent = '0';
+      if (timed) startTimer();
+      renderQuestion();
+    }
+  }
+
+  function current(): IrregularVerb {
+    return byBase.get(queue[index % queue.length]!)!;
+  }
+
+  function fillCommon(view: HTMLElement, verb: IrregularVerb) {
+    $('[data-base]', view).textContent = verb.base;
+    $('[data-es]', view).textContent = verb.es;
+    $<HTMLButtonElement>('[data-speak]', view).dataset.speak = verb.base;
+    $<HTMLButtonElement>('[data-speak]', view).setAttribute(
+      'aria-label',
+      `Escuchar «${verb.base}»`,
+    );
+    const progress = $('[data-progress]', view);
+    progress.textContent = `${index + 1} de ${queue.length}`;
+    $('[data-progress-bar]', view).style.width = `${(index / queue.length) * 100}%`;
+  }
+
+  /* ---------- Modo estudio ---------- */
+  function renderStudy() {
+    const verb = current();
+    const v = views.study;
+    fillCommon(v, verb);
+    $('[data-past]', v).textContent = formatForms(verb.past);
+    $('[data-participle]', v).textContent = formatForms(verb.participle);
+    $('[data-note]', v).textContent = verb.note ?? '';
+    $('[data-answer]', v).hidden = true;
+    $('[data-reveal]', v).hidden = false;
+    for (const b of v.querySelectorAll<HTMLButtonElement>('[data-grade]')) b.hidden = true;
+    $('[data-card]', v).classList.remove('is-correct', 'is-wrong');
+  }
+
+  function reveal() {
+    const v = views.study;
+    $('[data-answer]', v).hidden = false;
+    $('[data-reveal]', v).hidden = true;
+    for (const b of v.querySelectorAll<HTMLButtonElement>('[data-grade]')) b.hidden = false;
+    $<HTMLButtonElement>('[data-grade="right"]', v).focus();
+  }
+
+  function grade(ok: boolean) {
+    const verb = current();
+    persist(verb, ok);
+    answered.push({ verb, ok });
+    next();
+  }
+
+  /* ---------- Preguntas escritas ---------- */
+  function renderQuestion() {
+    const verb = current();
+    const v = views.quiz;
+    fillCommon(v, verb);
+    for (const input of [pastInput, partInput]) {
+      input.value = '';
+      input.readOnly = false;
+      input.classList.remove('is-correct', 'is-wrong');
+      input.removeAttribute('aria-invalid');
+    }
+    const fb = $('[data-feedback]', v);
+    fb.textContent = '';
+    fb.className = 'feedback';
+    $('[data-check]', v).hidden = false;
+    $('[data-next]', v).hidden = true;
+    locked = false;
+    pastInput.focus();
+  }
+
+  function markInput(input: HTMLInputElement, result: AnswerResult) {
+    const ok = result === 'correct';
+    input.classList.add(ok ? 'is-correct' : 'is-wrong');
+    input.setAttribute('aria-invalid', String(!ok));
+    input.readOnly = true;
+  }
+
+  function check() {
+    if (locked) return;
+    // Si el primer campo está vacío y se pulsa Intro, pasamos al segundo en vez de corregir.
+    if (document.activeElement === pastInput && !partInput.value.trim()) {
+      partInput.focus();
+      return;
+    }
+    locked = true;
+    const verb = current();
+    const rPast = checkAnswer(pastInput.value, verb.past);
+    const rPart = checkAnswer(partInput.value, verb.participle);
+    const ok = rPast === 'correct' && rPart === 'correct';
+    const almost = !ok && [rPast, rPart].every((r) => r !== 'wrong');
+    markInput(pastInput, rPast);
+    markInput(partInput, rPart);
+    persist(verb, ok);
+    answered.push({ verb, ok });
+
+    const score = answered.filter((a) => a.ok).length;
+    $('[data-score]', views.quiz).textContent = String(score);
+
+    const fb = $('[data-feedback]', views.quiz);
+    fb.className = `feedback ${ok ? 'ok' : 'ko'}`;
+    fb.replaceChildren();
+    const verdict = document.createElement('p');
+    verdict.className = 'verdict';
+    verdict.textContent = ok
+      ? '¡Correcto!'
+      : almost
+        ? '¡Casi! Revisa la ortografía.'
+        : 'No es correcto.';
+    fb.append(verdict);
+    const solution = document.createElement('p');
+    solution.append(
+      ok ? '' : 'La respuesta es: ',
+      Object.assign(document.createElement('strong'), {
+        lang: 'en',
+        textContent: `${verb.base} – ${formatForms(verb.past)} – ${formatForms(verb.participle)}`,
+      }),
+    );
+    fb.append(solution);
+    if (verb.note) {
+      fb.append(
+        Object.assign(document.createElement('p'), {
+          textContent: verb.note,
+          className: 'info-text',
+        }),
+      );
+    }
+    animate($('[data-card]', views.quiz), ok ? 'correct' : 'wrong');
+
+    if (mode === 'timed') {
+      window.setTimeout(next, ok ? 650 : 1800);
+    } else {
+      $('[data-check]', views.quiz).hidden = true;
+      const nextBtn = $<HTMLButtonElement>('[data-next]', views.quiz);
+      nextBtn.hidden = false;
+      nextBtn.textContent = index + 1 >= queue.length ? 'Ver resultados' : 'Siguiente';
+      nextBtn.focus();
+    }
+  }
+
+  function next() {
+    if (!running) return;
+    index++;
+    if (mode === 'timed') {
+      if (timeLeft <= 0) return;
+      renderQuestion();
+      return;
+    }
+    if (index >= queue.length) return finish();
+    if (mode === 'study') renderStudy();
+    else renderQuestion();
+  }
+
+  /* ---------- Contrarreloj ---------- */
+  function startTimer() {
+    stopTimer();
+    timeLeft = TIMED_SECONDS;
+    const out = $('[data-time]', views.quiz);
+    out.textContent = String(timeLeft);
+    timer = window.setInterval(() => {
+      timeLeft--;
+      out.textContent = String(Math.max(timeLeft, 0));
+      if (timeLeft <= 0) finish();
+    }, 1000);
+  }
+
+  function stopTimer() {
+    if (timer !== undefined) window.clearInterval(timer);
+    timer = undefined;
+  }
+
+  /* ---------- Resultados ---------- */
+  function finish() {
+    if (!running) return;
+    running = false;
+    stopTimer();
+    const v = views.results;
+    const correct = answered.filter((a) => a.ok).length;
+    let title: string;
+    let summary: string;
+    if (mode === 'timed') {
+      const record = correct > data.bestTimed;
+      if (record) data.bestTimed = correct;
+      title =
+        record && correct > 0
+          ? `¡Nuevo récord: ${correct} verbos!`
+          : `${correct} verbos en 60 segundos`;
+      summary = `Has respondido ${answered.length} y acertado ${correct}. Tu récord es ${data.bestTimed}.`;
+    } else {
+      const pct = answered.length ? Math.round((correct / answered.length) * 100) : 0;
+      title =
+        pct === 100
+          ? '¡Perfecto!'
+          : pct >= 70
+            ? '¡Muy bien!'
+            : pct >= 40
+              ? 'Vas por buen camino'
+              : 'Sigue practicando';
+      summary = `${correct} de ${answered.length} correctos (${pct} %).`;
+    }
+    data.sessions++;
+    store.save(data);
+
+    $('[data-results-title]', v).textContent = title;
+    $('[data-results-summary]', v).textContent = summary;
+    $('[data-share]', v).dataset.shareText =
+      mode === 'timed'
+        ? `He acertado ${correct} verbos irregulares en 60 segundos en Inglés Claro. ¿Me superas?`
+        : `He acertado ${correct} de ${answered.length} verbos irregulares en Inglés Claro. ¿Te atreves?`;
+    const list = $('[data-results-list]', v);
+    list.replaceChildren(
+      ...answered.map(({ verb, ok }) => {
+        const li = document.createElement('li');
+        li.className = ok ? 'ok' : 'ko';
+        const mark = Object.assign(document.createElement('span'), {
+          className: 'mark',
+          textContent: ok ? '✓' : '✗',
+        });
+        mark.setAttribute('aria-label', ok ? 'Acierto' : 'Fallo');
+        const forms = Object.assign(document.createElement('span'), {
+          lang: 'en',
+          textContent: `${verb.base} – ${formatForms(verb.past)} – ${formatForms(verb.participle)}`,
+        });
+        const es = Object.assign(document.createElement('span'), {
+          className: 'info-text',
+          textContent: verb.es,
+        });
+        li.append(mark, forms, es);
+        return li;
+      }),
+    );
+    show('results');
+    $<HTMLElement>('[data-results-title]', v).focus();
+    renderStats();
+  }
+
+  function quit() {
+    if (answered.length > 0) finish();
+    else {
+      running = false;
+      stopTimer();
+      show('setup');
+    }
+  }
+
+  /* ---------- Eventos ---------- */
+  $('[data-start]').addEventListener('click', start);
+  $('[data-again]').addEventListener('click', () => {
+    renderStats();
+    start();
+  });
+  $('[data-to-setup]').addEventListener('click', () => {
+    show('setup');
+    $<HTMLButtonElement>('[data-start]').focus();
+  });
+  for (const btn of root.querySelectorAll('[data-quit]')) btn.addEventListener('click', quit);
+  $('[data-reveal]').addEventListener('click', reveal);
+  for (const btn of root.querySelectorAll<HTMLButtonElement>('[data-grade]')) {
+    btn.addEventListener('click', () => grade(btn.dataset.grade === 'right'));
+  }
+  views.quiz.addEventListener('submit', (e) => {
+    e.preventDefault();
+    check();
+  });
+  $('[data-next]').addEventListener('click', next);
+  levelSelect.addEventListener('change', updateSetupInfo);
+  for (const r of root.querySelectorAll('input[name="vt-mode"]')) {
+    r.addEventListener('change', updateSetupInfo);
+  }
+  $('[data-reset]', statsRoot).addEventListener('click', () => {
+    if (!window.confirm('¿Seguro que quieres borrar todo tu progreso con los verbos?')) return;
+    store.clear();
+    data = store.load();
+    renderStats();
+  });
+
+  renderStats();
+</script>
+
+<style>
+  .center {
+    justify-content: center;
+  }
+  .fields {
+    display: grid;
+    gap: var(--space-m);
+    grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+    text-align: left;
+    max-width: 30rem;
+    margin-inline: auto;
+  }
+  .fields input {
+    width: 100%;
+    font-size: var(--step-1);
+  }
+  .forms {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-s);
+    max-width: 30rem;
+    margin: var(--space-m) auto 0;
+  }
+  .forms div {
+    padding: var(--space-s);
+    border-radius: var(--radius-s);
+    background: var(--surface);
+    border: 1px solid var(--rule);
+  }
+  .forms dt {
+    font-size: var(--step--1);
+    color: var(--ink-muted);
+  }
+  .forms dd {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    font-weight: 700;
+  }
+  .note {
+    font-size: var(--step--1);
+    color: var(--ink-muted);
+    margin: var(--space-s) 0 0;
+  }
+  .note:empty {
+    display: none;
+  }
+  [data-results-title] {
+    font-size: var(--step-3);
+  }
+  [data-results-title]:focus {
+    outline: none;
+  }
+</style>

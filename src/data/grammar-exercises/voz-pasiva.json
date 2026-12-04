@@ -1,0 +1,70 @@
+{
+  "title": "Ejercicio: la voz pasiva",
+  "instructions": "Completa con la forma pasiva del verbo entre paréntesis o elige la opción correcta.",
+  "items": [
+    {
+      "type": "gap",
+      "prompt": "English ___ (speak) all over the world.",
+      "answers": ["is spoken"],
+      "explanation": "Present simple pasivo: is + participio."
+    },
+    {
+      "type": "gap",
+      "prompt": "This bridge ___ (build) in 1932.",
+      "answers": ["was built"],
+      "explanation": "Past simple pasivo: was + participio (build → built)."
+    },
+    {
+      "type": "gap",
+      "prompt": "My bike ___ (steal)! I can't find it anywhere.",
+      "answers": ["has been stolen"],
+      "explanation": "Present perfect pasivo: has been + participio."
+    },
+    {
+      "type": "choice",
+      "prompt": "A new hospital ___ at the moment.",
+      "options": ["is building", "is being built", "is built"],
+      "answer": "is being built",
+      "explanation": "Present continuous pasivo: is being + participio."
+    },
+    {
+      "type": "gap",
+      "prompt": "The results ___ (announce) tomorrow.",
+      "answers": ["will be announced"],
+      "explanation": "Futuro pasivo: will be + participio."
+    },
+    {
+      "type": "choice",
+      "prompt": "Guernica was painted ___ Picasso.",
+      "options": ["by", "for", "from"],
+      "answer": "by",
+      "explanation": "El agente se introduce con «by»."
+    },
+    {
+      "type": "choice",
+      "prompt": "I ___ my hair cut yesterday.",
+      "options": ["had", "was", "did"],
+      "answer": "had",
+      "explanation": "Have something done: otra persona me cortó el pelo."
+    },
+    {
+      "type": "gap",
+      "prompt": "I ___ (be born) in Granada in 2003.",
+      "answers": ["was born"],
+      "explanation": "Nacer se dice «be born» y va en pasiva: I was born (sin -ed en born)."
+    },
+    {
+      "type": "gap",
+      "prompt": "Helmets must ___ (wear) at all times.",
+      "answers": ["be worn"],
+      "explanation": "Modal + be + participio (wear → worn)."
+    },
+    {
+      "type": "choice",
+      "prompt": "These cars ___ in Germany.",
+      "options": ["make", "are made", "are making"],
+      "answer": "are made",
+      "explanation": "Present simple pasivo: los coches no fabrican nada, son fabricados."
+    }
+  ]
+}

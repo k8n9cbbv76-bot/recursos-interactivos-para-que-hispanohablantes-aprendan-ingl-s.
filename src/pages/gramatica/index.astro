@@ -1,0 +1,78 @@
+---
+import { getCollection } from 'astro:content';
+import PageLayout from '../../layouts/PageLayout.astro';
+import RelatedTools from '../../components/RelatedTools.astro';
+
+const topics = (await getCollection('grammar', ({ data }) => !data.draft)).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+const groups = [...new Set(topics.map((t) => t.data.group))];
+---
+
+<PageLayout
+  title="Gramática inglesa explicada en español, con ejercicios"
+  description="Gramática inglesa explicada en español: tiempos verbales, condicionales, pasiva, estilo indirecto y modales, con los errores típicos de hispanohablantes y ejercicios."
+  heading="Gramática inglesa"
+  lead="Cada tema explicado en español, con los errores que más cometemos los hispanohablantes y un ejercicio autocorregible para comprobar que lo has entendido."
+>
+  {groups.map((group) => (
+    <section class="group">
+      <h2>{group}</h2>
+      <ul class="topics">
+        {topics
+          .filter((t) => t.data.group === group)
+          .map((t) => (
+            <li>
+              <a href={`/gramatica/${t.id}/`} class="topic">
+                <span class="levels">{t.data.levels.join('–')}</span>
+                <strong>{t.data.heading}</strong>
+                <span class="summary">{t.data.summary}</span>
+              </a>
+            </li>
+          ))}
+      </ul>
+    </section>
+  ))}
+  <RelatedTools current="/gramatica/" />
+</PageLayout>
+
+<style>
+  .group h2 {
+    margin-top: var(--space-l);
+  }
+  .topics {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--space-m);
+  }
+  .topics li {
+    margin: 0;
+  }
+  .topic {
+    display: grid;
+    gap: var(--space-2xs);
+    padding: var(--space-m) var(--space-l);
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .topic:hover {
+    box-shadow: 4px 4px 0 var(--highlight);
+  }
+  .topic strong {
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+  }
+  .levels {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--error);
+  }
+  .summary {
+    color: var(--ink-muted);
+    font-size: var(--step--1);
+  }
+</style>

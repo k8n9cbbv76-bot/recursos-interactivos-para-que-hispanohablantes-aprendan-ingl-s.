@@ -1,0 +1,247 @@
+[
+  {
+    "ipa": "iː",
+    "type": "vowel",
+    "examples": ["sheep", "see", "meat"],
+    "tip": "Como la «i» española pero más larga y con los labios estirados, como al sonreír."
+  },
+  {
+    "ipa": "ɪ",
+    "type": "vowel",
+    "examples": ["ship", "sit", "big"],
+    "tip": "Más corta y relajada que la «i» española, casi entre «i» y «e». No existe en español."
+  },
+  {
+    "ipa": "e",
+    "type": "vowel",
+    "examples": ["bed", "pen", "said"]
+  },
+  {
+    "ipa": "æ",
+    "type": "vowel",
+    "examples": ["cat", "bad", "man"],
+    "tip": "Abre mucho la boca, como para decir «a», pero con la lengua en posición de «e»."
+  },
+  {
+    "ipa": "ɑː",
+    "type": "vowel",
+    "examples": ["car", "father", "heart"],
+    "tip": "Una «a» larga y profunda, con la boca bien abierta."
+  },
+  {
+    "ipa": "ɒ",
+    "type": "vowel",
+    "examples": ["hot", "dog", "watch"],
+    "tip": "Una «o» corta con los labios un poco redondeados."
+  },
+  {
+    "ipa": "ɔː",
+    "type": "vowel",
+    "examples": ["door", "law", "walk"],
+    "tip": "Una «o» larga y cerrada, con los labios muy redondeados."
+  },
+  {
+    "ipa": "ʊ",
+    "type": "vowel",
+    "examples": ["book", "put", "good"],
+    "tip": "Una «u» corta y relajada, sin apretar los labios."
+  },
+  {
+    "ipa": "uː",
+    "type": "vowel",
+    "examples": ["food", "blue", "two"],
+    "tip": "Como la «u» española pero más larga."
+  },
+  {
+    "ipa": "ʌ",
+    "type": "vowel",
+    "examples": ["cup", "love", "money"],
+    "tip": "Una «a» corta y relajada, con la boca medio abierta. Es la vocal de «but»."
+  },
+  {
+    "ipa": "ɜː",
+    "type": "vowel",
+    "examples": ["bird", "work", "learn"],
+    "tip": "No existe en español: di «e» con los labios relajados y alárgala, sin pronunciar la «r»."
+  },
+  {
+    "ipa": "ə",
+    "type": "vowel",
+    "examples": ["about", "teacher", "banana"],
+    "tip": "La schwa: el sonido más frecuente del inglés. Una vocal débil y neutra que aparece en las sílabas sin acento."
+  },
+  {
+    "ipa": "eɪ",
+    "type": "diphthong",
+    "examples": ["day", "rain", "great"]
+  },
+  {
+    "ipa": "aɪ",
+    "type": "diphthong",
+    "examples": ["my", "time", "buy"]
+  },
+  {
+    "ipa": "ɔɪ",
+    "type": "diphthong",
+    "examples": ["boy", "coin", "enjoy"]
+  },
+  {
+    "ipa": "aʊ",
+    "type": "diphthong",
+    "examples": ["now", "house", "cloud"]
+  },
+  {
+    "ipa": "əʊ",
+    "type": "diphthong",
+    "examples": ["go", "home", "know"],
+    "tip": "Empieza con la schwa y termina en «u»: no es una «o» española."
+  },
+  {
+    "ipa": "ɪə",
+    "type": "diphthong",
+    "examples": ["here", "near", "beer"]
+  },
+  {
+    "ipa": "eə",
+    "type": "diphthong",
+    "examples": ["hair", "there", "care"]
+  },
+  {
+    "ipa": "ʊə",
+    "type": "diphthong",
+    "examples": ["tour", "pure", "sure"]
+  },
+  {
+    "ipa": "p",
+    "type": "consonant",
+    "examples": ["pen", "happy", "stop"],
+    "tip": "Al principio de palabra va con un pequeño soplo de aire («pʰen»)."
+  },
+  {
+    "ipa": "b",
+    "type": "consonant",
+    "examples": ["bad", "rubber", "job"],
+    "tip": "Los labios se juntan del todo. No la confundas con la /v/."
+  },
+  {
+    "ipa": "t",
+    "type": "consonant",
+    "examples": ["tea", "water", "cat"],
+    "tip": "La lengua toca detrás de los dientes, en la encía, no en los dientes como en español."
+  },
+  {
+    "ipa": "d",
+    "type": "consonant",
+    "examples": ["dog", "ladder", "bed"]
+  },
+  {
+    "ipa": "k",
+    "type": "consonant",
+    "examples": ["cat", "school", "book"]
+  },
+  {
+    "ipa": "ɡ",
+    "type": "consonant",
+    "examples": ["go", "bigger", "dog"]
+  },
+  {
+    "ipa": "f",
+    "type": "consonant",
+    "examples": ["five", "coffee", "laugh"]
+  },
+  {
+    "ipa": "v",
+    "type": "consonant",
+    "examples": ["very", "river", "love"],
+    "tip": "Los dientes de arriba tocan el labio de abajo y la garganta vibra. No es una «b»."
+  },
+  {
+    "ipa": "θ",
+    "type": "consonant",
+    "examples": ["think", "bath", "nothing"],
+    "tip": "Como la «z» del español de España: la lengua entre los dientes."
+  },
+  {
+    "ipa": "ð",
+    "type": "consonant",
+    "examples": ["this", "mother", "with"],
+    "tip": "Como la /θ/, pero haciendo vibrar la garganta. Parecida a la «d» suave de «nada»."
+  },
+  {
+    "ipa": "s",
+    "type": "consonant",
+    "examples": ["see", "city", "bus"],
+    "tip": "Nunca pongas una «e» delante: «school», no «eschool»."
+  },
+  {
+    "ipa": "z",
+    "type": "consonant",
+    "examples": ["zoo", "easy", "is"],
+    "tip": "Una «s» que zumba, como una abeja. Muy frecuente en plurales: «dogs»."
+  },
+  {
+    "ipa": "ʃ",
+    "type": "consonant",
+    "examples": ["she", "sugar", "fish"],
+    "tip": "El sonido de pedir silencio: «shhh»."
+  },
+  {
+    "ipa": "ʒ",
+    "type": "consonant",
+    "examples": ["vision", "measure", "usually"]
+  },
+  {
+    "ipa": "h",
+    "type": "consonant",
+    "examples": ["hat", "who", "ahead"],
+    "tip": "Solo un soplo de aire, mucho más suave que la «j» española."
+  },
+  {
+    "ipa": "tʃ",
+    "type": "consonant",
+    "examples": ["chair", "watch", "nature"]
+  },
+  {
+    "ipa": "dʒ",
+    "type": "consonant",
+    "examples": ["job", "age", "bridge"],
+    "tip": "Como «ch», pero con vibración. No la confundas con la «y»."
+  },
+  {
+    "ipa": "m",
+    "type": "consonant",
+    "examples": ["man", "summer", "name"]
+  },
+  {
+    "ipa": "n",
+    "type": "consonant",
+    "examples": ["no", "dinner", "sun"]
+  },
+  {
+    "ipa": "ŋ",
+    "type": "consonant",
+    "examples": ["sing", "think", "long"],
+    "tip": "El sonido de «-ing»: no se pronuncia la «g» al final."
+  },
+  {
+    "ipa": "l",
+    "type": "consonant",
+    "examples": ["leg", "yellow", "feel"]
+  },
+  {
+    "ipa": "r",
+    "type": "consonant",
+    "examples": ["red", "very", "sorry"],
+    "tip": "No es vibrante: la lengua no toca el paladar. En inglés británico no suena a final de sílaba («car»)."
+  },
+  {
+    "ipa": "j",
+    "type": "consonant",
+    "examples": ["yes", "you", "use"]
+  },
+  {
+    "ipa": "w",
+    "type": "consonant",
+    "examples": ["we", "water", "quick"]
+  }
+]

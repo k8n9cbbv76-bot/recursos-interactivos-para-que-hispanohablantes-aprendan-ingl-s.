@@ -1,0 +1,24 @@
+---
+/**
+ * Hueco para un anuncio de AdSense con la altura reservada desde el principio,
+ * para que la página no «salte» cuando el anuncio aparece (CLS ≈ 0).
+ * Si falta el ID de editor o el número de bloque, no se escribe nada
+ * (ni HTML, ni estilos, ni scripts).
+ * Reglas: nunca cerca de los botones de los ejercicios y nunca tapando contenido.
+ */
+import { ADS, type AdPlacement } from '../../config/ads';
+import { shouldShowAd } from '../../lib/ads';
+import AdUnit from './AdUnit.astro';
+import AdPreview from './AdPreview.astro';
+
+interface Props {
+  placement: AdPlacement;
+}
+const { placement } = Astro.props;
+const slot = ADS.slots[placement].trim();
+const show = shouldShowAd(ADS.publisherId, slot);
+const preview = !show && import.meta.env.DEV && ADS.previewInDev;
+---
+
+{show && <AdUnit placement={placement} slot={slot} />}
+{preview && <AdPreview placement={placement} />}

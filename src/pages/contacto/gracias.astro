@@ -1,0 +1,21 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+---
+
+<PageLayout
+  title="Mensaje enviado"
+  description="Gracias por escribir. He recibido tu mensaje y te responderé lo antes posible."
+  heading="¡Gracias por tu mensaje!"
+  lead="Lo he recibido correctamente y te responderé lo antes posible."
+  noindex
+  breadcrumbs={[
+    { label: 'Contacto', href: '/contacto/' },
+    { label: 'Mensaje enviado', href: '/contacto/gracias/' },
+  ]}
+>
+  <p>
+    <a class="btn" href="/">
+      Volver a la portada
+    </a>
+  </p>
+</PageLayout>

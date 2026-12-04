@@ -1,0 +1,54 @@
+{
+  "title": "B2 First · Part 2: Open cloze",
+  "instructions": "Escribe UNA palabra en cada hueco. Suelen ser preposiciones, pronombres, auxiliares o conectores.",
+  "items": [
+    {
+      "type": "gap",
+      "prompt": "I've been living here ___ 2019.",
+      "answers": ["since"],
+      "explanation": "«Since» + el momento en que empezó."
+    },
+    {
+      "type": "gap",
+      "prompt": "She's the woman ___ car was stolen last week.",
+      "answers": ["whose"],
+      "explanation": "«Whose» = cuyo/a: indica posesión."
+    },
+    {
+      "type": "gap",
+      "prompt": "___ it was raining, we decided to go for a walk.",
+      "answers": ["although", "though"],
+      "explanation": "«Although/though» introducen un contraste: aunque."
+    },
+    {
+      "type": "gap",
+      "prompt": "This is the ___ interesting book I've ever read.",
+      "answers": ["most"],
+      "explanation": "Superlativo de adjetivos largos: the most + adjetivo."
+    },
+    {
+      "type": "gap",
+      "prompt": "He's not used ___ working at night.",
+      "answers": ["to"],
+      "explanation": "«Be used to + -ing» = estar acostumbrado a."
+    },
+    {
+      "type": "gap",
+      "prompt": "We arrived late because ___ the traffic.",
+      "answers": ["of"],
+      "explanation": "«Because of» + sustantivo; «because» solo va con una oración."
+    },
+    {
+      "type": "gap",
+      "prompt": "I'd rather you ___ tell anyone about this.",
+      "answers": ["didn't"],
+      "explanation": "«I'd rather + persona + pasado»: aunque hable del presente, el verbo va en pasado."
+    },
+    {
+      "type": "gap",
+      "prompt": "There isn't ___ milk left. Can you buy some?",
+      "answers": ["any", "much"],
+      "explanation": "«Any» o «much» en negativas con incontables."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+---
+/**
+ * Todo lo de terceros que va en el <head>: consentimiento (Consent Mode v2),
+ * AdSense (que trae el mensaje de consentimiento de Google), Google Analytics 4
+ * y Cloudflare Web Analytics. Si los ID de src/config/ads.ts y
+ * src/config/analytics.ts están vacíos, este componente no escribe NADA.
+ */
+import { ADS } from '../../config/ads';
+import { ANALYTICS } from '../../config/analytics';
+import { adClient } from '../../lib/ads';
+import { CONSENT_DEFAULTS } from '../../lib/consent';
+import Ga4Loader from './Ga4Loader.astro';
+
+const client = adClient(ADS.publisherId);
+const ga4 = /^G-[A-Z0-9]+$/.test(ANALYTICS.ga4MeasurementId.trim())
+  ? ANALYTICS.ga4MeasurementId.trim()
+  : '';
+// GA4 solo puede pedir consentimiento a través del mensaje de Google, que llega con AdSense.
+const useGa4 = Boolean(ga4 && client);
+const cfToken = ANALYTICS.cloudflareToken.trim();
+const consentDefaults = JSON.stringify(CONSENT_DEFAULTS);
+---
+
+{(client || useGa4) && <script is:inline define:vars={{ consentDefaults }}>
+  // Consent Mode v2: todo denegado hasta que la persona decida en el mensaje de Google.
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () {
+    window.dataLayer.push(arguments);
+  };
+  window.gtag('consent', 'default', JSON.parse(consentDefaults));
+  window.gtag('set', 'ads_data_redaction', true);
+</script>}
+
+{client && (
+  <script
+    is:inline
+    async
+    src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${client}`}
+    crossorigin="anonymous"
+  />
+)}
+
+{useGa4 && <Ga4Loader id={ga4} />}
+
+{cfToken && (
+  <script
+    is:inline
+    defer
+    src="https://static.cloudflareinsights.com/beacon.min.js"
+    data-cf-beacon={JSON.stringify({ token: cfToken })}
+  />
+)}

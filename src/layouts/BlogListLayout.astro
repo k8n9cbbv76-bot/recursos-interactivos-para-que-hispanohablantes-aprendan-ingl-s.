@@ -1,0 +1,136 @@
+---
+/** Plantilla de los listados del blog: portada, categorías y etiquetas. */
+import BaseLayout from './BaseLayout.astro';
+import Breadcrumbs, { type Crumb } from '../components/Breadcrumbs.astro';
+import PostList from '../components/blog/PostList.astro';
+import type { SEOProps } from '../components/SEO.astro';
+import { CATEGORIES } from '../config/blog';
+import { getListedPosts, type Post } from '../utils/content';
+
+interface Props extends SEOProps {
+  heading: string;
+  lead: string;
+  breadcrumbs: Crumb[];
+  posts: Post[];
+  /** Categoría activa (para marcarla en el menú de categorías). */
+  currentCategory?: string;
+  prevUrl?: string;
+  nextUrl?: string;
+}
+const { heading, lead, breadcrumbs, posts, currentCategory, prevUrl, nextUrl, ...seo } =
+  Astro.props;
+const listed = await getListedPosts();
+const categories = CATEGORIES.filter((c) => listed.some((p) => p.data.category === c.slug));
+---
+
+<BaseLayout {...seo}>
+  <div class="container blog-list">
+    <Breadcrumbs items={breadcrumbs} />
+    <header class="list-header">
+      <h1>{heading}</h1>
+      <p class="lead">{lead}</p>
+    </header>
+
+    {categories.length > 0 && (
+      <nav class="categories" aria-label="Categorías del blog">
+        <ul>
+          <li>
+            <a href="/blog/" aria-current={!currentCategory && !seo.noindex ? 'page' : undefined}>
+              Todos
+            </a>
+          </li>
+          {categories.map((c) => (
+            <li>
+              <a
+                href={`/blog/categoria/${c.slug}/`}
+                aria-current={currentCategory === c.slug ? 'page' : undefined}
+              >
+                {c.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    )}
+
+    {posts.length > 0 ? (
+      <PostList posts={posts} />
+    ) : (
+      <p class="empty">
+        Estamos preparando los primeros artículos. Mientras tanto, practica con las{' '}
+        <a href="/#herramientas">herramientas interactivas</a>.
+      </p>
+    )}
+
+    {(prevUrl || nextUrl) && (
+      <nav class="pagination" aria-label="Páginas del blog">
+        {prevUrl && (
+          <a class="btn btn--ghost" href={prevUrl} rel="prev">
+            ← Artículos más recientes
+          </a>
+        )}
+        {nextUrl && (
+          <a class="btn btn--ghost" href={nextUrl} rel="next">
+            Artículos anteriores →
+          </a>
+        )}
+      </nav>
+    )}
+  </div>
+</BaseLayout>
+
+<style>
+  .blog-list {
+    padding-top: var(--space-l);
+    padding-bottom: var(--space-2xl);
+  }
+  .list-header {
+    max-width: var(--content-width);
+    margin-bottom: var(--space-l);
+    padding-left: var(--space-m);
+    border-left: 3px solid var(--margin-line);
+  }
+  .list-header h1 {
+    font-size: var(--step-3);
+  }
+  .lead {
+    font-size: var(--step-1);
+    color: var(--ink-muted);
+    margin: 0;
+  }
+  .categories ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+    padding: 0;
+    margin: 0 0 var(--space-l);
+  }
+  .categories a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 var(--space-m);
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--ink);
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .categories a[aria-current='page'] {
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+  }
+  .empty {
+    max-width: var(--content-width);
+  }
+  .pagination {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-m);
+    flex-wrap: wrap;
+    margin-top: var(--space-xl);
+  }
+</style>

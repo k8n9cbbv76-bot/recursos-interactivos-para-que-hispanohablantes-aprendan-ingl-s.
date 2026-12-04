@@ -1,0 +1,167 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { SITE, OWNER, CONTACT_FORM } from '../../config/site';
+
+const accessKey = CONTACT_FORM.web3formsAccessKey;
+const thanksUrl = `${SITE.url}/contacto/gracias/`;
+---
+
+<PageLayout
+  title="Contacto"
+  description={`Escribe a ${SITE.name} para proponer temas, avisar de un error o colaborar. Respondo personalmente a cada mensaje.`}
+  heading="Contacto"
+  lead="¿Has encontrado un error, quieres proponer un tema o colaborar? Escríbeme y te responderé lo antes posible."
+>
+  {!accessKey && (
+    <p class="placeholder-note" role="note">
+      <strong>Pendiente:</strong> el formulario aún no está activo. Añade tu clave de Web3Forms en{' '}
+      <code>src/config/site.ts</code>.
+    </p>
+  )}
+
+  <form
+    class="contact-form"
+    action="https://api.web3forms.com/submit"
+    method="POST"
+    data-disabled={accessKey ? undefined : 'true'}
+  >
+    <input type="hidden" name="access_key" value={accessKey} />
+    <input type="hidden" name="subject" value={`Nuevo mensaje desde ${SITE.name}`} />
+    <input type="hidden" name="redirect" value={thanksUrl} />
+    <!-- Campo trampa para robots: las personas no lo ven -->
+    <input
+      type="checkbox"
+      name="botcheck"
+      class="visually-hidden"
+      tabindex="-1"
+      autocomplete="off"
+      aria-hidden="true"
+    />
+
+    <div class="field">
+      <label for="name">Nombre</label>
+      <input id="name" name="name" type="text" required autocomplete="name" maxlength="100" />
+    </div>
+    <div class="field">
+      <label for="email">Correo electrónico</label>
+      <input id="email" name="email" type="email" required autocomplete="email" maxlength="200" />
+    </div>
+    <div class="field">
+      <label for="message">Mensaje</label>
+      <textarea id="message" name="message" rows="6" required maxlength="5000"></textarea>
+    </div>
+    <div class="field check">
+      <input id="privacy" name="privacy" type="checkbox" required />
+      <label for="privacy">
+        He leído y acepto la <a href="/politica-de-privacidad/">Política de privacidad</a>.
+      </label>
+    </div>
+    <button class="btn" type="submit">
+      Enviar mensaje
+    </button>
+    <p class="form-status" role="status" aria-live="polite"></p>
+  </form>
+
+  <aside class="data-info" aria-labelledby="data-info-title">
+    <h2 id="data-info-title">Información básica sobre protección de datos</h2>
+    <dl>
+      <dt>Responsable</dt>
+      <dd>{OWNER.name}</dd>
+      <dt>Finalidad</dt>
+      <dd>Responder a tu mensaje.</dd>
+      <dt>Legitimación</dt>
+      <dd>Tu consentimiento.</dd>
+      <dt>Destinatarios</dt>
+      <dd>Web3Forms, como encargado del envío del correo. No se ceden datos a terceros.</dd>
+      <dt>Derechos</dt>
+      <dd>Acceder, rectificar y suprimir tus datos, entre otros.</dd>
+      <dt>Más información</dt>
+      <dd>
+        <a href="/politica-de-privacidad/">Política de privacidad</a>.
+      </dd>
+    </dl>
+  </aside>
+</PageLayout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('.contact-form');
+  if (form?.dataset.disabled === 'true') {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const status = form.querySelector('.form-status');
+      if (status)
+        status.textContent =
+          'El formulario todavía no está activo. Vuelve a intentarlo más adelante.';
+    });
+  }
+</script>
+
+<style>
+  .contact-form {
+    display: grid;
+    gap: var(--space-m);
+    margin-block: var(--space-l) var(--space-xl);
+  }
+  .field {
+    display: grid;
+    gap: var(--space-2xs);
+  }
+  label {
+    font-weight: 700;
+  }
+  input[type='text'],
+  input[type='email'],
+  textarea {
+    font: inherit;
+    color: var(--ink);
+    background: var(--surface);
+    border: 2px solid var(--rule);
+    border-radius: var(--radius-s);
+    padding: var(--space-s);
+    min-height: 2.75rem;
+  }
+  input:focus-visible,
+  textarea:focus-visible {
+    border-color: var(--focus);
+  }
+  .check {
+    grid-template-columns: auto 1fr;
+    align-items: start;
+    gap: var(--space-xs);
+  }
+  .check input {
+    width: 1.35rem;
+    height: 1.35rem;
+    margin-top: 0.2rem;
+    accent-color: var(--ink);
+  }
+  .check label {
+    font-weight: 400;
+  }
+  .contact-form .btn {
+    justify-self: start;
+  }
+  .form-status:empty {
+    display: none;
+  }
+  .data-info {
+    font-size: var(--step--1);
+    border-top: 1px solid var(--rule);
+    padding-top: var(--space-m);
+  }
+  .data-info h2 {
+    font-size: var(--step-0);
+    font-family: var(--font-body);
+  }
+  dl {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: var(--space-2xs) var(--space-m);
+  }
+  dt {
+    font-weight: 700;
+  }
+  dd {
+    margin: 0;
+  }
+</style>

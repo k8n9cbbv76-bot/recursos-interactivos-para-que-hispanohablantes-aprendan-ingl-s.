@@ -1,0 +1,70 @@
+{
+  "title": "Ejercicio: estilo indirecto",
+  "instructions": "Completa la frase en estilo indirecto o elige la opción correcta.",
+  "items": [
+    {
+      "type": "gap",
+      "prompt": "\"I am tired.\" → She said she ___ tired.",
+      "answers": ["was"],
+      "explanation": "Present simple → past simple."
+    },
+    {
+      "type": "gap",
+      "prompt": "\"I will call you.\" → He said he ___ call me.",
+      "answers": ["would"],
+      "explanation": "will → would."
+    },
+    {
+      "type": "gap",
+      "prompt": "\"I have finished.\" → She said she ___ finished.",
+      "answers": ["had"],
+      "explanation": "Present perfect → past perfect (had + participio)."
+    },
+    {
+      "type": "choice",
+      "prompt": "She ___ me that she was leaving.",
+      "options": ["said", "told", "asked"],
+      "answer": "told",
+      "explanation": "Con persona (me), «tell»."
+    },
+    {
+      "type": "choice",
+      "prompt": "He asked me where ___.",
+      "options": ["did I live", "I lived", "do I live"],
+      "answer": "I lived",
+      "explanation": "Pregunta indirecta: orden de frase afirmativa, sin «did»."
+    },
+    {
+      "type": "gap",
+      "prompt": "\"Are you hungry?\" → She asked me ___ I was hungry.",
+      "answers": ["if", "whether"],
+      "explanation": "Preguntas de sí o no: if / whether."
+    },
+    {
+      "type": "gap",
+      "prompt": "\"Close the door.\" → The teacher told us ___ close the door.",
+      "answers": ["to"],
+      "explanation": "Órdenes: tell + persona + to + infinitivo."
+    },
+    {
+      "type": "choice",
+      "prompt": "\"I'll see you tomorrow.\" → He said he would see me ___.",
+      "options": ["tomorrow", "the next day", "yesterday"],
+      "answer": "the next day",
+      "explanation": "tomorrow → the next day / the following day."
+    },
+    {
+      "type": "gap",
+      "prompt": "\"I can swim.\" → He said he ___ swim.",
+      "answers": ["could"],
+      "explanation": "can → could."
+    },
+    {
+      "type": "choice",
+      "prompt": "\"Don't shout!\" → She asked us ___.",
+      "options": ["not to shout", "don't shout", "to not shouting"],
+      "answer": "not to shout",
+      "explanation": "Órdenes negativas: not to + infinitivo."
+    }
+  ]
+}

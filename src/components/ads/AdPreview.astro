@@ -1,0 +1,15 @@
+---
+/** Recuadro gris que marca dónde irá un anuncio. Solo aparece en `npm run dev`. */
+import type { AdPlacement } from '../../config/ads';
+interface Props {
+  placement: AdPlacement;
+}
+const { placement } = Astro.props;
+---
+
+<aside class="ad ad--preview" aria-label="Publicidad (vista previa)">
+  <p class="ad-label">Publicidad</p>
+  <div class="ad-box">
+    Aquí irá un anuncio («{placement}»). Solo se ve en <code>npm run dev</code>.
+  </div>
+</aside>

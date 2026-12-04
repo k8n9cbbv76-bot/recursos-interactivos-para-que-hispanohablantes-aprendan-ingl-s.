@@ -1,0 +1,72 @@
+---
+/**
+ * Error típico de hispanohablantes. Uso en MDX (no hace falta importarlo):
+ *   <Mistake wrong="I am agree." right="I agree.">Explicación opcional.</Mistake>
+ */
+interface Props {
+  wrong: string;
+  right: string;
+}
+const { wrong, right } = Astro.props;
+---
+
+<div class="mistake">
+  <p class="wrong">
+    <span class="tag" aria-hidden="true">
+      ✗
+    </span>
+    <span class="visually-hidden">Incorrecto:</span>
+    <s lang="en">{wrong}</s>
+  </p>
+  <p class="right">
+    <span class="tag" aria-hidden="true">
+      ✓
+    </span>
+    <span class="visually-hidden">Correcto:</span>
+    <strong lang="en">{right}</strong>
+  </p>
+  {Astro.slots.has('default') && (
+    <div class="why">
+      <slot />
+    </div>
+  )}
+</div>
+
+<style>
+  .mistake {
+    margin: var(--space-m) 0;
+    padding: var(--space-s) var(--space-m);
+    border-radius: var(--radius);
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-left: 4px solid var(--red-pen);
+  }
+  .mistake p {
+    margin: 0 0 var(--space-2xs);
+    display: flex;
+    gap: var(--space-xs);
+    align-items: baseline;
+  }
+  .tag {
+    font-weight: 700;
+    width: 1.1em;
+    flex-shrink: 0;
+  }
+  .wrong {
+    color: var(--error);
+  }
+  .wrong s {
+    text-decoration-thickness: 2px;
+  }
+  .right {
+    color: var(--correct);
+  }
+  .why {
+    font-size: var(--step--1);
+    color: var(--ink-muted);
+    margin-top: var(--space-2xs);
+  }
+  .why :global(p) {
+    margin: 0;
+  }
+</style>

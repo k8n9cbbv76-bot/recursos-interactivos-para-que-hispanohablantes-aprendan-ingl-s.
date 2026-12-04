@@ -1,0 +1,1552 @@
+[
+  {
+    "id": "ask-out",
+    "verb": "ask",
+    "particle": "out",
+    "meaning": "invitar a salir",
+    "example": "He [asked] her [out] to dinner.",
+    "exampleEs": "La invitó a cenar.",
+    "level": "B1",
+    "type": "separable"
+  },
+  {
+    "id": "back-up",
+    "verb": "back",
+    "particle": "up",
+    "meaning": "hacer una copia de seguridad; respaldar",
+    "example": "Always [back up] your files.",
+    "exampleEs": "Haz siempre una copia de seguridad de tus archivos.",
+    "level": "B2",
+    "type": "separable"
+  },
+  {
+    "id": "blow-up",
+    "verb": "blow",
+    "particle": "up",
+    "meaning": "explotar, estallar",
+    "example": "The old bridge [blew up] in the film's final scene.",
+    "exampleEs": "El viejo puente explotó en la escena final de la película.",
+    "level": "B2",
+    "type": "intransitive"
+  },
+  {
+    "id": "break-down",
+    "verb": "break",
+    "particle": "down",
+    "meaning": "averiarse, estropearse",
+    "example": "My car [broke down] on the motorway.",
+    "exampleEs": "Se me averió el coche en la autopista.",
+    "level": "B1",
+    "type": "intransitive"
+  },
+  {
+    "id": "break-in",
+    "verb": "break",
+    "particle": "in",
+    "meaning": "entrar a robar (forzando)",
+    "example": "Someone [broke in] while we were on holiday.",
+    "exampleEs": "Alguien entró a robar mientras estábamos de vacaciones.",
+    "level": "B2",
+    "type": "intransitive"
+  },
+  {
+    "id": "break-out",
+    "verb": "break",
+    "particle": "out",
+    "meaning": "estallar (una guerra, un incendio)",
+    "example": "A fire [broke out] in the kitchen.",
+    "exampleEs": "Se declaró un incendio en la cocina.",
+    "level": "B2",
+    "type": "intransitive"
+  },
+  {
+    "id": "break-up",
+    "verb": "break",
+    "particle": "up",
+    "meaning": "romper (una relación)",
+    "example": "They [broke up] after five years together.",
+    "exampleEs": "Rompieron después de cinco años juntos.",
+    "level": "B1",
+    "type": "intransitive"
+  },
+  {
+    "id": "bring-about",
+    "verb": "bring",
+    "particle": "about",
+    "meaning": "provocar, ocasionar",
+    "example": "The internet [brought about] huge social changes.",
+    "exampleEs": "Internet provocó enormes cambios sociales.",
+    "level": "C1",
+    "type": "separable"
+  },
+  {
+    "id": "bring-up",
+    "verb": "bring",
+    "particle": "up",
+    "meaning": "criar, educar",
+    "example": "She was [brought up] by her grandparents.",
+    "exampleEs": "La criaron sus abuelos.",
+    "level": "B2",
+    "type": "separable"
+  },
+  {
+    "id": "bring-up-2",
+    "verb": "bring",
+    "particle": "up",
+    "meaning": "sacar (un tema)",
+    "example": "Please don't [bring up] politics at dinner.",
+    "exampleEs": "Por favor, no saques el tema de la política en la cena.",
+    "level": "B2",
+    "type": "separable"
+  },
+  {
+    "id": "brush-up-on",
+    "verb": "brush",
+    "particle": "up on",
+    "meaning": "repasar, refrescar (un conocimiento)",
+    "example": "I need to [brush up on] my English before the trip.",
+    "exampleEs": "Tengo que repasar mi inglés antes del viaje.",
+    "level": "B2",
+    "type": "inseparable"
+  },
+  {
+    "id": "call-back",
+    "verb": "call",
+    "particle": "back",
+    "meaning": "devolver la llamada",
+    "example": "I'm busy now. I'll [call] you [back] later.",
+    "exampleEs": "Ahora estoy ocupado. Te llamo luego.",
+    "level": "A2",
+    "type": "separable"
+  },
+  {
+    "id": "call-off",
+    "verb": "call",
+    "particle": "off",
+    "meaning": "cancelar, suspender",
+    "example": "They [called off] the match because of the rain.",
+    "exampleEs": "Suspendieron el partido por la lluvia.",
+    "level": "B1",
+    "type": "separable"
+  },
+  {
+    "id": "calm-down",
+    "verb": "calm",
+    "particle": "down",
+    "meaning": "calmarse, tranquilizarse",
+    "example": "[Calm down]! It's not a big deal.",
+    "exampleEs": "¡Tranquilízate! No es para tanto.",
+    "level": "A2",
+    "type": "intransitive"
+  },
+  {
+    "id": "carry-on",
+    "verb": "carry",
+    "particle": "on",
+    "meaning": "continuar, seguir",
+    "example": "[Carry on] reading, please.",
+    "exampleEs": "Seguid leyendo, por favor.",
+    "level": "B1",
+    "type": "intransitive"
+  },
+  {
+    "id": "carry-out",
+    "verb": "carry",
+    "particle": "out",
+    "meaning": "llevar a cabo, realizar",
+    "example": "The university [carried out] a survey of 2,000 students.",
+    "exampleEs": "La universidad realizó una encuesta a 2000 estudiantes.",
+    "level": "B2",
+    "type": "separable"
+  },
+  {
+    "id": "catch-up-with",
+    "verb": "catch",
+    "particle": "up with",
+    "meaning": "alcanzar; ponerse al día con",
+    "example": "Go ahead, I'll [catch up with] you later.",
+    "exampleEs": "Adelántate, ya te alcanzo luego.",
+    "level": "B1",
+    "type": "inseparable"
+  },
+  {
+    "id": "check-in",
+    "verb": "check",
+    "particle": "in",
+    "meaning": "registrarse (en un hotel o aeropuerto)",
+    "example": "We [checked in] at the hotel at three.",
+    "exampleEs": "Nos registramos en el hotel a las tres.",
+    "level": "A2",
+    "type": "intransitive"
+  },
+  {
+    "id": "check-out",
+    "verb": "check",
+    "particle": "out",
+    "meaning": "dejar el hotel (pagando la cuenta)",
+    "example": "We have to [check out] before eleven.",
+    "exampleEs": "Tenemos que dejar el hotel antes de las once.",
+    "level": "A2",
+    "type": "intransitive"
+  },
+  {
+    "id": "cheer-up",
+    "verb": "cheer",
+    "particle": "up",
+    "meaning": "animar(se)",
+    "example": "This song always [cheers] me [up].",
+    "exampleEs": "Esta canción siempre me anima.",
+    "level": "B1",
+    "type": "separable"
+  },
+  {
+    "id": "clean-up",
+    "verb": "clean",
+    "particle": "up",
+    "meaning": "limpiar, recoger",
+    "example": "Please [clean up] your room.",
+    "exampleEs": "Por favor, recoge tu habitación.",
+    "level": "A2",
+    "type": "separable"
+  },
+  {
+    "id": "come-across",
+    "verb": "come",
+    "particle": "across",
+    "meaning": "encontrarse con (por casualidad)",
+    "example": "I [came across] an old photo of you.",
+    "exampleEs": "Me encontré una foto antigua tuya.",
+    "level": "B2",
+    "type": "inseparable"
+  },
+  {
+    "id": "come-back",
+    "verb": "come",
+    "particle": "back",
+    "meaning": "volver, regresar",
+    "example": "When are you [coming back]?",
+    "exampleEs": "¿Cuándo vuelves?",
+    "level": "A1",
+    "type": "intransitive"
+  },
+  {
+    "id": "come-down-with",
+    "verb": "come",
+    "particle": "down with",
+    "meaning": "caer enfermo de",
+    "example": "I think I'm [coming down with] a cold.",
+    "exampleEs": "Creo que estoy pillando un resfriado.",
+    "level": "C1",
+    "type": "inseparable"
+  },
+  {
+    "id": "come-in",
+    "verb": "come",
+    "particle": "in",
+    "meaning": "entrar, pasar",
+    "example": "[Come in] and sit down.",
+    "exampleEs": "Pasa y siéntate.",
+    "level": "A1",
+    "type": "intransitive"
+  },
+  {
+    "id": "come-over",
+    "verb": "come",
+    "particle": "over",
+    "meaning": "venir (a casa de alguien)",
+    "example": "Why don't you [come over] for dinner tonight?",
+    "exampleEs": "¿Por qué no te vienes a cenar esta noche?",
+    "level": "B1",
+    "type": "intransitive"
+  },
+  {
+    "id": "come-up-with",
+    "verb": "come",
+    "particle": "up with",
+    "meaning": "idear, ocurrírsele (algo)",
+    "example": "She [came up with] a brilliant idea.",
+    "exampleEs": "Se le ocurrió una idea genial.",
+    "level": "B2",
+    "type": "inseparable"
+  },
+  {
+    "id": "count-on",
+    "verb": "count",
+    "particle": "on",
+    "meaning": "contar con",
+    "example": "You can always [count on] me.",
+    "exampleEs": "Siempre puedes contar conmigo.",
+    "level": "B1",
+    "type": "inseparable"
+  },
+  {
+    "id": "cut-down-on",
+    "verb": "cut",
+    "particle": "down on",
+    "meaning": "reducir (el consumo de)",
+    "example": "I'm trying to [cut down on] sugar.",
+    "exampleEs": "Estoy intentando tomar menos azúcar.",
+    "level": "B2",
+    "type": "inseparable"
+  },
+  {
+    "id": "cut-off",
+    "verb": "cut",
+    "particle": "off",
+    "meaning": "cortar (un suministro, una llamada)",
+    "example": "We were [cut off] in the middle of the call.",
+    "exampleEs": "Se nos cortó la llamada a mitad.",
+    "level": "B2",
+    "type": "separable"
+  },
+  {
+    "id": "deal-with",
+    "verb": "deal",
+    "particle": "with",
+    "meaning": "ocuparse de, lidiar con",
+    "example": "I'll [deal with] the problem tomorrow.",
+    "exampleEs": "Me ocuparé del problema mañana.",
+    "level": "B1",
+    "type": "inseparable"
+  },
+  {
+    "id": "do-without",
+    "verb": "do",
+    "particle": "without",
+    "meaning": "arreglárselas sin, prescindir de",
+    "example": "I can't [do without] coffee in the morning.",
+    "exampleEs": "No puedo pasar sin café por la mañana.",
+    "level": "B2",
+    "type": "inseparable"
+  },
+  {
+    "id": "drop-by",
+    "verb": "drop",
+    "particle": "by",
+    "meaning": "pasarse (de visita)",
+    "example": "[Drop by] whenever you want.",
+    "exampleEs": "Pásate cuando quieras.",
+    "level": "B1",
+    "type": "intransitive"
+  },
+  {
+    "id": "drop-off",
+    "verb": "drop",
+    "particle": "off",
+    "meaning": "dejar (a alguien o algo en un sitio)",
+    "example": "Can you [drop] me [off] at the station?",
+    "exampleEs": "¿Me puedes dejar en la estación?",
+    "level": "B1",
+    "type": "separable"
+  },
+  {
+    "id": "drop-out",
+    "verb": "drop",
+    "particle": "out",
+    "meaning": "abandonar (los estudios)",
+    "example": "He [dropped out] of university in his second year.",
+    "exampleEs": "Dejó la universidad en segundo.",
+    "level": "B2",
+    "type": "intransitive"
+  },
+  {
+    "id": "eat-out",
+    "verb": "eat",
+    "particle": "out",
+    "meaning": "comer o cenar fuera",
+    "example": "We [eat out] every Friday.",
+    "exampleEs": "Cenamos fuera todos los viernes.",
+    "level": "A2",
+    "type": "intransitive"
+  },
+  {
+    "id": "end-up",
+    "verb": "end",
+    "particle": "up",
+    "meaning": "acabar (haciendo algo o en un sitio)",
+    "example": "We [ended up] staying at home.",
+    "exampleEs": "Al final acabamos quedándonos en casa.",
+    "level": "B1",
+    "type": "intransitive"
+  },
+  {
+    "id": "face-up-to",
+    "verb": "face",
+    "particle": "up to",
+    "meaning": "afrontar, hacer frente a",
+    "example": "You have to [face up to] your problems.",
+    "exampleEs": "Tienes que afrontar tus problemas.",
+    "level": "C1",
+    "type": "inseparable"
+  },
+  {
+    "id": "fall-apart",
+    "verb": "fall",
+    "particle": "apart",
+    "meaning": "desmoronarse, caerse a pedazos",
+    "example": "My old trainers are [falling apart].",
+    "exampleEs": "Mis zapatillas viejas se están cayendo a pedazos.",
+    "level": "B2",
+    "type": "intransitive"
+  },
+  {
+    "id": "fall-out-with",
+    "verb": "fall",
+    "particle": "out with",
+    "meaning": "pelearse, enemistarse con",
+    "example": "She [fell out with] her sister over money.",
+    "exampleEs": "Se peleó con su hermana por dinero.",
+    "level": "B2",
+    "type": "inseparable"
+  },
+  {
+    "id": "figure-out",
+    "verb": "figure",
+    "particle": "out",
+    "meaning": "entender, averiguar",
+    "example": "I can't [figure out] this exercise.",
+    "exampleEs": "No consigo entender este ejercicio.",
+    "level": "B1",
+    "type": "separable"
+  },
+  {
+    "id": "fill-in",
+    "verb": "fill",
+    "particle": "in",
+    "meaning": "rellenar (un formulario)",
+    "example": "Please [fill in] this form.",
+    "exampleEs": "Por favor, rellene este formulario.",
+    "level": "A2",
+    "type": "separable"
+  },
+  {
+    "id": "fill-up",
+    "verb": "fill",
+    "particle": "up",
+    "meaning": "llenar (el depósito)",
+    "example": "[Fill up] the tank before the trip.",
+    "exampleEs": "Llena el depósito antes del viaje.",
+    "level": "B1",
+    "type": "separable"
+  },
+  {
+    "id": "find-out",
+    "verb": "find",
+    "particle": "out",
+    "meaning": "descubrir, enterarse",
+    "example": "I [found out] the truth yesterday.",
+    "exampleEs": "Ayer me enteré de la verdad.",
+    "level": "A2",
+    "type": "separable"
+  },
+  {
+    "id": "get-away-with",
+    "verb": "get",
+    "particle": "away with",
+    "meaning": "salir impune de",
+    "example": "He [got away with] cheating in the exam.",
+    "exampleEs": "Copió en el examen y se libró del castigo.",
+    "level": "C1",
+    "type": "inseparable"
+  },
+  {
+    "id": "get-back",
+    "verb": "get",
+    "particle": "back",
+    "meaning": "volver (a casa, a un sitio)",
+    "example": "What time did you [get back] home?",
+    "exampleEs": "¿A qué hora volviste a casa?",
+    "level": "A2",
+    "type": "intransitive"
+  },
+  {
+    "id": "get-by",
+    "verb": "get",
+    "particle": "by",
+    "meaning": "arreglárselas",
+    "example": "I can [get by] in French.",
+    "exampleEs": "Me defiendo en francés.",
+    "level": "B2",
+    "type": "intransitive"
+  },
+  {
+    "id": "get-in",
+    "verb": "get",
+    "particle": "in",
+    "meaning": "subir (a un coche); entrar",
+    "example": "[Get in] the car, we're late!",
+    "exampleEs": "¡Sube al coche, que llegamos tarde!",
+    "level": "A2",
+    "type": "inseparable"
+  },
+  {
+    "id": "get-off",
+    "verb": "get",
+    "particle": "off",
+    "meaning": "bajar(se) (de un transporte)",
+    "example": "[Get off] at the next stop.",
+    "exampleEs": "Bájate en la próxima parada.",
+    "level": "A2",
+    "type": "inseparable"
+  },
+  {
+    "id": "get-on",
+    "verb": "get",
+    "particle": "on",
+    "meaning": "subir(se) (a un transporte)",
+    "example": "We [got on] the wrong bus.",
+    "exampleEs": "Nos subimos al autobús equivocado.",
+    "level": "A2",
+    "type": "inseparable"
+  },
+  {
+    "id": "get-on-with",
+    "verb": "get",
+    "particle": "on with",
+    "meaning": "llevarse bien con",
+    "example": "I [get on with] all my colleagues.",
+    "exampleEs": "Me llevo bien con todos mis compañeros.",
+    "level": "B1",
+    "type": "inseparable"
+  },
+  {
+    "id": "get-out",
+    "verb": "get",
+    "particle": "out",
+    "meaning": "salir",
+    "example": "[Get out] of the water!",
+    "exampleEs": "¡Sal del agua!",
+    "level": "A2",
+    "type": "intransitive"
+  },
+  {
+    "id": "get-over",
+    "verb": "get",
+    "particle": "over",
+    "meaning": "superar, recuperarse de",
+    "example": "It took her months to [get over] the break-up.",
+    "exampleEs": "Tardó meses en superar la ruptura.",
+    "level": "B1",
+    "type": "inseparable"
+  },
+  {
+    "id": "get-up",
+    "verb": "get",
+    "particle": "up",
+    "meaning": "levantarse (de la cama)",
+    "example": "I [get up] at seven every day.",
+    "exampleEs": "Me levanto a las siete todos los días.",
+    "level": "A1",
+    "type": "intransitive"
+  },
+  {
+    "id": "give-away",
+    "verb": "give",
+    "particle": "away",
+    "meaning": "regalar; revelar",
+    "example": "She [gave away] all her old clothes.",
+    "exampleEs": "Regaló toda su ropa vieja.",
+    "level": "B1",
+    "type": "separable"
+  },
+  {
+    "id": "give-back",
+    "verb": "give",
+    "particle": "back",
+    "meaning": "devolver",
+    "example": "Can you [give] me my book [back]?",
+    "exampleEs": "¿Me devuelves el libro?",
+    "level": "A2",
+    "type": "separable"
+  },
+  {
+    "id": "give-in",
+    "verb": "give",
+    "particle": "in",
+    "meaning": "rendirse, ceder",
+    "example": "The government refused to [give in].",
+    "exampleEs": "El Gobierno se negó a ceder.",
+    "level": "B2",
+    "type": "intransitive"
+  },
+  {
+    "id": "give-up",
+    "verb": "give",
+    "particle": "up",
+    "meaning": "dejar (de hacer algo); rendirse",
+    "example": "She [gave up] smoking last year.",
+    "exampleEs": "Dejó de fumar el año pasado.",
+    "level": "A2",
+    "type": "separable"
+  },
+  {
+    "id": "go-ahead",
+    "verb": "go",
+    "particle": "ahead",
+    "meaning": "adelante; seguir adelante",
+    "example": "Can I use your phone? — Sure, [go ahead].",
+    "exampleEs": "¿Puedo usar tu teléfono? — Claro, adelante.",
+    "level": "B1",
+    "type": "intransitive"
+  },
+  {
+    "id": "go-along-with",
+    "verb": "go",
+    "particle": "along with",
+    "meaning": "estar de acuerdo con, seguir la corriente",
+    "example": "I'll [go along with] your plan.",
+    "exampleEs": "Me apunto a tu plan.",
+    "level": "C1",
+    "type": "inseparable"
+  },
+  {
+    "id": "go-back",
+    "verb": "go",
+    "particle": "back",
+    "meaning": "volver",
+    "example": "I want to [go back] to Ireland one day.",
+    "exampleEs": "Quiero volver a Irlanda algún día.",
+    "level": "A1",
+    "type": "intransitive"
+  },
+  {
+    "id": "go-down",
+    "verb": "go",
+    "particle": "down",
+    "meaning": "bajar, disminuir",
+    "example": "House prices have [gone down].",
+    "exampleEs": "Los precios de la vivienda han bajado.",
+    "level": "B1",
+    "type": "intransitive"
+  },
+  {
+    "id": "go-off",
+    "verb": "go",
+    "particle": "off",
+    "meaning": "sonar (una alarma); estropearse",
+    "example": "My alarm [went off] at six.",
+    "exampleEs": "Mi despertador sonó a las seis.",
+    "level": "B1",
+    "type": "intransitive"
+  },
+  {
+    "id": "go-on",
+    "verb": "go",
+    "particle": "on",
+    "meaning": "pasar, ocurrir",
+    "example": "What's [going on] here?",
+    "exampleEs": "¿Qué está pasando aquí?",
+    "level": "A2",
+    "type": "intransitive"
+  },
+  {
+    "id": "go-out",
+    "verb": "go",
+    "particle": "out",
+    "meaning": "salir (de fiesta, a divertirse)",
+    "example": "Are you [going out] tonight?",
+    "exampleEs": "¿Sales esta noche?",
+    "level": "A1",
+    "type": "intransitive"
+  },
+  {
+    "id": "go-over",
+    "verb": "go",
+    "particle": "over",
+    "meaning": "repasar, revisar",
+    "example": "Let's [go over] the answers together.",
+    "exampleEs": "Repasemos las respuestas juntos.",
+    "level": "B1",
+    "type": "inseparable"
+  },
+  {
+    "id": "go-through",
+    "verb": "go",
+    "particle": "through",
+    "meaning": "pasar por (algo difícil)",
+    "example": "She's [going through] a hard time.",
+    "exampleEs": "Está pasando por un mal momento.",
+    "level": "B2",
+    "type": "inseparable"
+  },
+  {
+    "id": "go-up",
+    "verb": "go",
+    "particle": "up",
+    "meaning": "subir, aumentar",
+    "example": "The price of petrol has [gone up] again.",
+    "exampleEs": "El precio de la gasolina ha vuelto a subir.",
+    "level": "B1",
+    "type": "intransitive"
+  },
+  {
+    "id": "grow-up",
+    "verb": "grow",
+    "particle": "up",
+    "meaning": "crecer, criarse",
+    "example": "I [grew up] in a small village.",
+    "exampleEs": "Me crié en un pueblo pequeño.",
+    "level": "A2",
+    "type": "intransitive"
+  },
+  {
+    "id": "hand-in",
+    "verb": "hand",
+    "particle": "in",
+    "meaning": "entregar (un trabajo, los deberes)",
+    "example": "[Hand in] your essays on Monday.",
+    "exampleEs": "Entregad las redacciones el lunes.",
+    "level": "A2",
+    "type": "separable"
+  },
+  {
+    "id": "hand-out",
+    "verb": "hand",
+    "particle": "out",
+    "meaning": "repartir",
+    "example": "The teacher [handed out] the exams.",
+    "exampleEs": "La profesora repartió los exámenes.",
+    "level": "B1",
+    "type": "separable"
+  },
+  {
+    "id": "hang-out",
+    "verb": "hang",
+    "particle": "out",
+    "meaning": "pasar el rato",
+    "example": "We usually [hang out] at the park.",
+    "exampleEs": "Solemos pasar el rato en el parque.",
+    "level": "B1",
+    "type": "intransitive"
+  },
+  {
+    "id": "hang-up",
+    "verb": "hang",
+    "particle": "up",
+    "meaning": "colgar (el teléfono)",
+    "example": "Don't [hang up]! I haven't finished.",
+    "exampleEs": "¡No cuelgues! No he terminado.",
+    "level": "B1",
+    "type": "intransitive"
+  },
+  {
+    "id": "hold-on",
+    "verb": "hold",
+    "particle": "on",
+    "meaning": "esperar (un momento)",
+    "example": "[Hold on], I'll get a pen.",
+    "exampleEs": "Espera, que cojo un boli.",
+    "level": "A2",
+    "type": "intransitive"
+  },
+  {
+    "id": "hold-up",
+    "verb": "hold",
+    "particle": "up",
+    "meaning": "retrasar, entretener",
+    "example": "Sorry I'm late, I was [held up] in traffic.",
+    "exampleEs": "Perdón por el retraso, me pilló el tráfico.",
+    "level": "B2",
+    "type": "separable"
+  },
+  {
+    "id": "keep-up-with",
+    "verb": "keep",
+    "particle": "up with",
+    "meaning": "seguir el ritmo de",
+    "example": "Slow down, I can't [keep up with] you!",
+    "exampleEs": "¡Más despacio, que no te sigo!",
+    "level": "B2",
+    "type": "inseparable"
+  },
+  {
+    "id": "kick-off",
+    "verb": "kick",
+    "particle": "off",
+    "meaning": "empezar (un partido, un evento)",
+    "example": "The match [kicks off] at eight.",
+    "exampleEs": "El partido empieza a las ocho.",
+    "level": "B2",
+    "type": "intransitive"
+  },
+  {
+    "id": "knock-down",
+    "verb": "knock",
+    "particle": "down",
+    "meaning": "derribar",
+    "example": "They [knocked down] the old cinema.",
+    "exampleEs": "Derribaron el viejo cine.",
+    "level": "B2",
+    "type": "separable"
+  },
+  {
+    "id": "lay-off",
+    "verb": "lay",
+    "particle": "off",
+    "meaning": "despedir (por falta de trabajo)",
+    "example": "The factory [laid off] 200 workers.",
+    "exampleEs": "La fábrica despidió a 200 trabajadores.",
+    "level": "C1",
+    "type": "separable"
+  },
+  {
+    "id": "let-down",
+    "verb": "let",
+    "particle": "down",
+    "meaning": "decepcionar, fallar",
+    "example": "Please don't [let] me [down].",
+    "exampleEs": "Por favor, no me falles.",
+    "level": "B2",
+    "type": "separable"
+  },
+  {
+    "id": "live-up-to",
+    "verb": "live",
+    "particle": "up to",
+    "meaning": "estar a la altura de",
+    "example": "The film didn't [live up to] my expectations.",
+    "exampleEs": "La película no estuvo a la altura de mis expectativas.",
+    "level": "C1",
+    "type": "inseparable"
+  },
+  {
+    "id": "log-in",
+    "verb": "log",
+    "particle": "in",
+    "meaning": "iniciar sesión",
+    "example": "[Log in] with your email and password.",
+    "exampleEs": "Inicia sesión con tu correo y tu contraseña.",
+    "level": "A2",
+    "type": "intransitive"
+  },
+  {
+    "id": "look-after",
+    "verb": "look",
+    "particle": "after",
+    "meaning": "cuidar",
+    "example": "Can you [look after] my cat this weekend?",
+    "exampleEs": "¿Puedes cuidar de mi gato este fin de semana?",
+    "level": "A2",
+    "type": "inseparable"
+  },
+  {
+    "id": "look-down-on",
+    "verb": "look",
+    "particle": "down on",
+    "meaning": "menospreciar, mirar por encima del hombro",
+    "example": "Don't [look down on] people who think differently.",
+    "exampleEs": "No menosprecies a quien piensa distinto.",
+    "level": "C1",
+    "type": "inseparable"
+  },
+  {
+    "id": "look-for",
+    "verb": "look",
+    "particle": "for",
+    "meaning": "buscar",
+    "example": "I'm [looking for] my keys.",
+    "exampleEs": "Estoy buscando mis llaves.",
+    "level": "A1",
+    "type": "inseparable"
+  },
+  {
+    "id": "look-forward-to",
+    "verb": "look",
+    "particle": "forward to",
+    "meaning": "tener ganas de, esperar con ilusión",
+    "example": "I'm [looking forward to] the holidays.",
+    "exampleEs": "Tengo muchas ganas de que lleguen las vacaciones.",
+    "level": "B1",
+    "type": "inseparable"
+  },
+  {
+    "id": "look-into",
+    "verb": "look",
+    "particle": "into",
+    "meaning": "investigar, estudiar",
+    "example": "The police are [looking into] the case.",
+    "exampleEs": "La policía está investigando el caso.",
+    "level": "B2",
+    "type": "inseparable"
+  },
+  {
+    "id": "look-out",
+    "verb": "look",
+    "particle": "out",
+    "meaning": "tener cuidado",
+    "example": "[Look out]! There's a car coming.",
+    "exampleEs": "¡Cuidado! Viene un coche.",
+    "level": "B1",
+    "type": "intransitive"
+  },
+  {
+    "id": "look-up",
+    "verb": "look",
+    "particle": "up",
+    "meaning": "buscar (en un diccionario o en internet)",
+    "example": "[Look up] the word in the dictionary.",
+    "exampleEs": "Busca la palabra en el diccionario.",
+    "level": "A2",
+    "type": "separable"
+  },
+  {
+    "id": "look-up-to",
+    "verb": "look",
+    "particle": "up to",
+    "meaning": "admirar",
+    "example": "I've always [looked up to] my grandmother.",
+    "exampleEs": "Siempre he admirado a mi abuela.",
+    "level": "B2",
+    "type": "inseparable"
+  },
+  {
+    "id": "make-out",
+    "verb": "make",
+    "particle": "out",
+    "meaning": "distinguir, entender",
+    "example": "I couldn't [make out] what he was saying.",
+    "exampleEs": "No conseguía entender lo que decía.",
+    "level": "C1",
+    "type": "separable"
+  },
+  {
+    "id": "make-up",
+    "verb": "make",
+    "particle": "up",
+    "meaning": "inventar(se)",
+    "example": "He [made up] an excuse.",
+    "exampleEs": "Se inventó una excusa.",
+    "level": "B1",
+    "type": "separable"
+  },
+  {
+    "id": "make-up-2",
+    "verb": "make",
+    "particle": "up",
+    "meaning": "reconciliarse, hacer las paces",
+    "example": "They argued, but they [made up] the next day.",
+    "exampleEs": "Discutieron, pero se reconciliaron al día siguiente.",
+    "level": "B2",
+    "type": "intransitive"
+  },
+  {
+    "id": "mix-up",
+    "verb": "mix",
+    "particle": "up",
+    "meaning": "confundir",
+    "example": "I always [mix up] the twins.",
+    "exampleEs": "Siempre confundo a los gemelos.",
+    "level": "B1",
+    "type": "separable"
+  },
+  {
+    "id": "move-in",
+    "verb": "move",
+    "particle": "in",
+    "meaning": "mudarse (a una casa)",
+    "example": "We [moved in] last month.",
+    "exampleEs": "Nos mudamos el mes pasado.",
+    "level": "B1",
+    "type": "intransitive"
+  },
+  {
+    "id": "move-out",
+    "verb": "move",
+    "particle": "out",
+    "meaning": "mudarse (dejar una casa)",
+    "example": "She [moved out] of her parents' house at 25.",
+    "exampleEs": "Se fue de casa de sus padres a los 25.",
+    "level": "B1",
+    "type": "intransitive"
+  },
+  {
+    "id": "pass-away",
+    "verb": "pass",
+    "particle": "away",
+    "meaning": "fallecer",
+    "example": "His grandfather [passed away] last year.",
+    "exampleEs": "Su abuelo falleció el año pasado.",
+    "level": "B2",
+    "type": "intransitive"
+  },
+  {
+    "id": "pass-out",
+    "verb": "pass",
+    "particle": "out",
+    "meaning": "desmayarse",
+    "example": "It was so hot that she [passed out].",
+    "exampleEs": "Hacía tanto calor que se desmayó.",
+    "level": "B2",
+    "type": "intransitive"
+  },
+  {
+    "id": "pay-back",
+    "verb": "pay",
+    "particle": "back",
+    "meaning": "devolver (dinero)",
+    "example": "I'll [pay] you [back] tomorrow.",
+    "exampleEs": "Te lo devuelvo mañana.",
+    "level": "B1",
+    "type": "separable"
+  },
+  {
+    "id": "pick-up",
+    "verb": "pick",
+    "particle": "up",
+    "meaning": "recoger (a alguien o algo)",
+    "example": "I'll [pick] you [up] at eight.",
+    "exampleEs": "Te recojo a las ocho.",
+    "level": "A2",
+    "type": "separable"
+  },
+  {
+    "id": "pick-up-2",
+    "verb": "pick",
+    "particle": "up",
+    "meaning": "aprender (sin estudiar)",
+    "example": "She [picked up] Italian while living in Rome.",
+    "exampleEs": "Aprendió italiano viviendo en Roma.",
+    "level": "B2",
+    "type": "separable"
+  },
+  {
+    "id": "point-out",
+    "verb": "point",
+    "particle": "out",
+    "meaning": "señalar, hacer notar",
+    "example": "She [pointed out] a mistake in my essay.",
+    "exampleEs": "Me señaló un error en la redacción.",
+    "level": "B2",
+    "type": "separable"
+  },
+  {
+    "id": "put-across",
+    "verb": "put",
+    "particle": "across",
+    "meaning": "transmitir, comunicar",
+    "example": "She [put] her ideas [across] very clearly.",
+    "exampleEs": "Transmitió sus ideas con mucha claridad.",
+    "level": "C1",
+    "type": "separable"
+  },
+  {
+    "id": "put-away",
+    "verb": "put",
+    "particle": "away",
+    "meaning": "guardar (en su sitio)",
+    "example": "[Put away] your toys, please.",
+    "exampleEs": "Recoge tus juguetes, por favor.",
+    "level": "A2",
+    "type": "separable"
+  },
+  {
+    "id": "put-off",
+    "verb": "put",
+    "particle": "off",
+    "meaning": "posponer, aplazar",
+    "example": "Don't [put off] your homework until Sunday.",
+    "exampleEs": "No dejes los deberes para el domingo.",
+    "level": "B1",
+    "type": "separable"
+  },
+  {
+    "id": "put-on",
+    "verb": "put",
+    "particle": "on",
+    "meaning": "ponerse (ropa)",
+    "example": "[Put on] your coat, it's cold.",
+    "exampleEs": "Ponte el abrigo, que hace frío.",
+    "level": "A1",
+    "type": "separable"
+  },
+  {
+    "id": "put-out",
+    "verb": "put",
+    "particle": "out",
+    "meaning": "apagar (un fuego, un cigarro)",
+    "example": "The firefighters [put out] the fire.",
+    "exampleEs": "Los bomberos apagaron el fuego.",
+    "level": "B1",
+    "type": "separable"
+  },
+  {
+    "id": "put-up-with",
+    "verb": "put",
+    "particle": "up with",
+    "meaning": "aguantar, soportar",
+    "example": "I can't [put up with] this noise any more.",
+    "exampleEs": "No aguanto más este ruido.",
+    "level": "B2",
+    "type": "inseparable"
+  },
+  {
+    "id": "rule-out",
+    "verb": "rule",
+    "particle": "out",
+    "meaning": "descartar",
+    "example": "The police haven't [ruled out] any theory.",
+    "exampleEs": "La policía no ha descartado ninguna hipótesis.",
+    "level": "C1",
+    "type": "separable"
+  },
+  {
+    "id": "run-away",
+    "verb": "run",
+    "particle": "away",
+    "meaning": "escaparse, huir",
+    "example": "Our dog [ran away] last week.",
+    "exampleEs": "Nuestro perro se escapó la semana pasada.",
+    "level": "A2",
+    "type": "intransitive"
+  },
+  {
+    "id": "run-into",
+    "verb": "run",
+    "particle": "into",
+    "meaning": "encontrarse (por casualidad) con",
+    "example": "I [ran into] an old friend yesterday.",
+    "exampleEs": "Ayer me encontré con un viejo amigo.",
+    "level": "B1",
+    "type": "inseparable"
+  },
+  {
+    "id": "run-out-of",
+    "verb": "run",
+    "particle": "out of",
+    "meaning": "quedarse sin",
+    "example": "We've [run out of] milk.",
+    "exampleEs": "Nos hemos quedado sin leche.",
+    "level": "B1",
+    "type": "inseparable"
+  },
+  {
+    "id": "see-off",
+    "verb": "see",
+    "particle": "off",
+    "meaning": "despedir (a alguien que se va)",
+    "example": "We went to the airport to [see] her [off].",
+    "exampleEs": "Fuimos al aeropuerto a despedirla.",
+    "level": "C1",
+    "type": "separable"
+  },
+  {
+    "id": "set-aside",
+    "verb": "set",
+    "particle": "aside",
+    "meaning": "apartar, reservar",
+    "example": "[Set aside] some money every month.",
+    "exampleEs": "Aparta algo de dinero cada mes.",
+    "level": "C1",
+    "type": "separable"
+  },
+  {
+    "id": "set-off",
+    "verb": "set",
+    "particle": "off",
+    "meaning": "salir, ponerse en camino",
+    "example": "We [set off] early in the morning.",
+    "exampleEs": "Salimos temprano por la mañana.",
+    "level": "B1",
+    "type": "intransitive"
+  },
+  {
+    "id": "set-up",
+    "verb": "set",
+    "particle": "up",
+    "meaning": "montar, crear (un negocio)",
+    "example": "She [set up] her own business.",
+    "exampleEs": "Montó su propio negocio.",
+    "level": "B1",
+    "type": "separable"
+  },
+  {
+    "id": "settle-down",
+    "verb": "settle",
+    "particle": "down",
+    "meaning": "sentar la cabeza; instalarse",
+    "example": "He wants to [settle down] and have kids.",
+    "exampleEs": "Quiere sentar la cabeza y tener hijos.",
+    "level": "B2",
+    "type": "intransitive"
+  },
+  {
+    "id": "show-off",
+    "verb": "show",
+    "particle": "off",
+    "meaning": "presumir, fardar",
+    "example": "Stop [showing off]!",
+    "exampleEs": "¡Deja de presumir!",
+    "level": "B1",
+    "type": "intransitive"
+  },
+  {
+    "id": "show-up",
+    "verb": "show",
+    "particle": "up",
+    "meaning": "aparecer, presentarse",
+    "example": "He didn't [show up] to the meeting.",
+    "exampleEs": "No se presentó a la reunión.",
+    "level": "B1",
+    "type": "intransitive"
+  },
+  {
+    "id": "shut-up",
+    "verb": "shut",
+    "particle": "up",
+    "meaning": "callarse (muy informal)",
+    "example": "The film was so good that everyone [shut up].",
+    "exampleEs": "La película era tan buena que todo el mundo se calló.",
+    "level": "B1",
+    "type": "intransitive"
+  },
+  {
+    "id": "sign-up-for",
+    "verb": "sign",
+    "particle": "up for",
+    "meaning": "apuntarse, inscribirse en",
+    "example": "I've [signed up for] a yoga class.",
+    "exampleEs": "Me he apuntado a una clase de yoga.",
+    "level": "B1",
+    "type": "inseparable"
+  },
+  {
+    "id": "slow-down",
+    "verb": "slow",
+    "particle": "down",
+    "meaning": "reducir la velocidad, ir más despacio",
+    "example": "[Slow down]! You're driving too fast.",
+    "exampleEs": "¡Frena! Vas demasiado rápido.",
+    "level": "A2",
+    "type": "intransitive"
+  },
+  {
+    "id": "sort-out",
+    "verb": "sort",
+    "particle": "out",
+    "meaning": "solucionar, arreglar",
+    "example": "Don't worry, we'll [sort] it [out].",
+    "exampleEs": "Tranquilo, lo solucionaremos.",
+    "level": "B2",
+    "type": "separable"
+  },
+  {
+    "id": "speak-up",
+    "verb": "speak",
+    "particle": "up",
+    "meaning": "hablar más alto",
+    "example": "Could you [speak up], please?",
+    "exampleEs": "¿Puede hablar más alto, por favor?",
+    "level": "B1",
+    "type": "intransitive"
+  },
+  {
+    "id": "split-up",
+    "verb": "split",
+    "particle": "up",
+    "meaning": "separarse",
+    "example": "My parents [split up] when I was ten.",
+    "exampleEs": "Mis padres se separaron cuando yo tenía diez años.",
+    "level": "B2",
+    "type": "intransitive"
+  },
+  {
+    "id": "stand-out",
+    "verb": "stand",
+    "particle": "out",
+    "meaning": "destacar",
+    "example": "Her red dress really [stood out].",
+    "exampleEs": "Su vestido rojo destacaba muchísimo.",
+    "level": "B2",
+    "type": "intransitive"
+  },
+  {
+    "id": "stand-up",
+    "verb": "stand",
+    "particle": "up",
+    "meaning": "ponerse de pie, levantarse",
+    "example": "Please [stand up] when the judge enters.",
+    "exampleEs": "Pónganse en pie cuando entre la jueza.",
+    "level": "A1",
+    "type": "intransitive"
+  },
+  {
+    "id": "stand-up-for",
+    "verb": "stand",
+    "particle": "up for",
+    "meaning": "defender",
+    "example": "You must [stand up for] your rights.",
+    "exampleEs": "Tienes que defender tus derechos.",
+    "level": "B2",
+    "type": "inseparable"
+  },
+  {
+    "id": "stay-up",
+    "verb": "stay",
+    "particle": "up",
+    "meaning": "quedarse despierto (hasta tarde)",
+    "example": "We [stayed up] until three in the morning.",
+    "exampleEs": "Nos quedamos despiertos hasta las tres de la mañana.",
+    "level": "B1",
+    "type": "intransitive"
+  },
+  {
+    "id": "switch-off",
+    "verb": "switch",
+    "particle": "off",
+    "meaning": "apagar",
+    "example": "[Switch off] the lights when you leave.",
+    "exampleEs": "Apaga las luces cuando salgas.",
+    "level": "A2",
+    "type": "separable"
+  },
+  {
+    "id": "switch-on",
+    "verb": "switch",
+    "particle": "on",
+    "meaning": "encender",
+    "example": "Can you [switch on] the heating?",
+    "exampleEs": "¿Puedes encender la calefacción?",
+    "level": "A2",
+    "type": "separable"
+  },
+  {
+    "id": "take-after",
+    "verb": "take",
+    "particle": "after",
+    "meaning": "parecerse a (un familiar)",
+    "example": "She [takes after] her mother.",
+    "exampleEs": "Ha salido a su madre.",
+    "level": "B2",
+    "type": "inseparable"
+  },
+  {
+    "id": "take-in",
+    "verb": "take",
+    "particle": "in",
+    "meaning": "asimilar; engañar",
+    "example": "It's a lot of information to [take in].",
+    "exampleEs": "Es mucha información para asimilar.",
+    "level": "C1",
+    "type": "separable"
+  },
+  {
+    "id": "take-off",
+    "verb": "take",
+    "particle": "off",
+    "meaning": "despegar (un avión)",
+    "example": "The plane [took off] on time.",
+    "exampleEs": "El avión despegó a su hora.",
+    "level": "A2",
+    "type": "intransitive"
+  },
+  {
+    "id": "take-off-2",
+    "verb": "take",
+    "particle": "off",
+    "meaning": "quitarse (ropa)",
+    "example": "[Take off] your shoes, please.",
+    "exampleEs": "Quítate los zapatos, por favor.",
+    "level": "A2",
+    "type": "separable"
+  },
+  {
+    "id": "take-over",
+    "verb": "take",
+    "particle": "over",
+    "meaning": "hacerse cargo de; tomar el control de",
+    "example": "A big company [took over] the family business.",
+    "exampleEs": "Una gran empresa se hizo con el negocio familiar.",
+    "level": "C1",
+    "type": "separable"
+  },
+  {
+    "id": "take-up",
+    "verb": "take",
+    "particle": "up",
+    "meaning": "empezar (una afición)",
+    "example": "I've [taken up] tennis this year.",
+    "exampleEs": "Este año he empezado a jugar al tenis.",
+    "level": "B1",
+    "type": "separable"
+  },
+  {
+    "id": "talk-into",
+    "verb": "talk",
+    "particle": "into",
+    "meaning": "convencer (para que alguien haga algo)",
+    "example": "She [talked] me [into] going to the party.",
+    "exampleEs": "Me convenció para ir a la fiesta.",
+    "level": "C1",
+    "type": "separable"
+  },
+  {
+    "id": "tell-off",
+    "verb": "tell",
+    "particle": "off",
+    "meaning": "regañar, echar la bronca",
+    "example": "The teacher [told] us [off] for talking.",
+    "exampleEs": "La profesora nos regañó por hablar.",
+    "level": "B2",
+    "type": "separable"
+  },
+  {
+    "id": "think-over",
+    "verb": "think",
+    "particle": "over",
+    "meaning": "pensarse, meditar",
+    "example": "[Think] it [over] and let me know.",
+    "exampleEs": "Piénsatelo y me dices.",
+    "level": "B2",
+    "type": "separable"
+  },
+  {
+    "id": "throw-away",
+    "verb": "throw",
+    "particle": "away",
+    "meaning": "tirar (a la basura)",
+    "example": "Don't [throw away] that box.",
+    "exampleEs": "No tires esa caja.",
+    "level": "A2",
+    "type": "separable"
+  },
+  {
+    "id": "try-on",
+    "verb": "try",
+    "particle": "on",
+    "meaning": "probarse (ropa)",
+    "example": "Can I [try on] these jeans?",
+    "exampleEs": "¿Me puedo probar estos vaqueros?",
+    "level": "A2",
+    "type": "separable"
+  },
+  {
+    "id": "turn-down",
+    "verb": "turn",
+    "particle": "down",
+    "meaning": "bajar (el volumen)",
+    "example": "[Turn] the music [down], please.",
+    "exampleEs": "Baja la música, por favor.",
+    "level": "A2",
+    "type": "separable"
+  },
+  {
+    "id": "turn-down-2",
+    "verb": "turn",
+    "particle": "down",
+    "meaning": "rechazar",
+    "example": "She [turned down] the job offer.",
+    "exampleEs": "Rechazó la oferta de trabajo.",
+    "level": "B2",
+    "type": "separable"
+  },
+  {
+    "id": "turn-into",
+    "verb": "turn",
+    "particle": "into",
+    "meaning": "convertirse en",
+    "example": "The caterpillar [turned into] a butterfly.",
+    "exampleEs": "La oruga se convirtió en mariposa.",
+    "level": "B1",
+    "type": "inseparable"
+  },
+  {
+    "id": "turn-off",
+    "verb": "turn",
+    "particle": "off",
+    "meaning": "apagar",
+    "example": "[Turn off] your phone during the exam.",
+    "exampleEs": "Apagad el móvil durante el examen.",
+    "level": "A1",
+    "type": "separable"
+  },
+  {
+    "id": "turn-on",
+    "verb": "turn",
+    "particle": "on",
+    "meaning": "encender",
+    "example": "[Turn on] the lights, please.",
+    "exampleEs": "Enciende las luces, por favor.",
+    "level": "A1",
+    "type": "separable"
+  },
+  {
+    "id": "turn-up",
+    "verb": "turn",
+    "particle": "up",
+    "meaning": "subir (el volumen)",
+    "example": "[Turn up] the volume, I can't hear.",
+    "exampleEs": "Sube el volumen, que no oigo.",
+    "level": "A2",
+    "type": "separable"
+  },
+  {
+    "id": "wake-up",
+    "verb": "wake",
+    "particle": "up",
+    "meaning": "despertarse",
+    "example": "I [woke up] at six this morning.",
+    "exampleEs": "Esta mañana me he despertado a las seis.",
+    "level": "A1",
+    "type": "intransitive"
+  },
+  {
+    "id": "warm-up",
+    "verb": "warm",
+    "particle": "up",
+    "meaning": "calentar (antes de hacer deporte)",
+    "example": "Always [warm up] before running.",
+    "exampleEs": "Calienta siempre antes de correr.",
+    "level": "B1",
+    "type": "intransitive"
+  },
+  {
+    "id": "watch-out",
+    "verb": "watch",
+    "particle": "out",
+    "meaning": "tener cuidado",
+    "example": "[Watch out]! The floor is wet.",
+    "exampleEs": "¡Cuidado! El suelo está mojado.",
+    "level": "A2",
+    "type": "intransitive"
+  },
+  {
+    "id": "wear-out",
+    "verb": "wear",
+    "particle": "out",
+    "meaning": "agotar; desgastar",
+    "example": "This job really [wears] me [out].",
+    "exampleEs": "Este trabajo me deja agotado.",
+    "level": "B2",
+    "type": "separable"
+  },
+  {
+    "id": "work-out",
+    "verb": "work",
+    "particle": "out",
+    "meaning": "hacer ejercicio",
+    "example": "I [work out] at the gym three times a week.",
+    "exampleEs": "Voy al gimnasio tres veces por semana.",
+    "level": "B1",
+    "type": "intransitive"
+  },
+  {
+    "id": "work-out-2",
+    "verb": "work",
+    "particle": "out",
+    "meaning": "resolver, calcular",
+    "example": "I can't [work out] the answer.",
+    "exampleEs": "No consigo dar con la respuesta.",
+    "level": "B2",
+    "type": "separable"
+  },
+  {
+    "id": "write-down",
+    "verb": "write",
+    "particle": "down",
+    "meaning": "apuntar, anotar",
+    "example": "[Write down] my phone number.",
+    "exampleEs": "Apunta mi número de teléfono.",
+    "level": "A2",
+    "type": "separable"
+  }
+]

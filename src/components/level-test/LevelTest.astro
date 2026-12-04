@@ -1,0 +1,306 @@
+---
+/** Test de nivel adaptativo de 40 preguntas (orientativo, no oficial). */
+import { TEST_LENGTH } from '../../lib/level-test';
+import ShareButton from '../ShareButton.astro';
+---
+
+<section class="tool level-test" id="test" aria-labelledby="lt-title" data-level-test>
+  <div data-view="intro">
+    <h2 id="lt-title">Haz el test ({TEST_LENGTH} preguntas, unos 10 minutos)</h2>
+    <ul class="intro-list">
+      <li>Las preguntas se adaptan a ti: si aciertas, suben de nivel; si fallas, bajan.</li>
+      <li>Responde sin diccionario y sin pensarlo demasiado. Si no lo sabes, elige «No lo sé».</li>
+      <li>No puedes volver atrás, igual que en un examen real.</li>
+    </ul>
+    <p class="disclaimer" role="note">
+      <strong>Aviso:</strong> es un test orientativo para saber por dónde empezar. No es un
+      certificado oficial ni sustituye a un examen acreditado.
+    </p>
+    <div class="actions">
+      <button type="button" class="btn" data-start>
+        Empezar el test
+      </button>
+    </div>
+    <p class="info-text" data-last-result></p>
+  </div>
+
+  <div data-view="question" hidden>
+    <div class="topbar">
+      <span>
+        Pregunta <strong data-progress></strong>
+      </span>
+      <button type="button" class="link-btn" data-quit>
+        Abandonar
+      </button>
+    </div>
+    <div class="progress-bar" aria-hidden="true">
+      <span data-progress-bar></span>
+    </div>
+    <div class="question-card" data-card>
+      <p class="question-sub" id="lt-prompt-label">
+        Elige la opción correcta:
+      </p>
+      <p class="lt-prompt" lang="en" data-prompt></p>
+      <div class="options" role="group" aria-labelledby="lt-prompt-label" data-options></div>
+    </div>
+  </div>
+
+  <div data-view="results" hidden>
+    <p class="result-kicker">Tu nivel orientativo es</p>
+    <h2 class="result-level" data-result-level tabindex="-1"></h2>
+    <p class="result-name" data-result-name></p>
+    <p data-result-description></p>
+    <p class="info-text" data-result-summary></p>
+
+    <h3>Tus respuestas por nivel</h3>
+    <ul class="level-bars" data-level-bars></ul>
+
+    <h3>Qué te recomendamos</h3>
+    <ul class="recs" data-recs></ul>
+
+    <p class="disclaimer" role="note">
+      Recuerda: este resultado es orientativo. Para acreditar tu nivel necesitas un examen oficial
+      (Cambridge, Trinity, EOI, etc.).
+    </p>
+    <div class="actions">
+      <button type="button" class="btn" data-restart>
+        Repetir el test
+      </button>
+      <ShareButton label="Compartir mi resultado" />
+    </div>
+  </div>
+</section>
+
+<script>
+  import bankData from '../../data/level-test.json';
+  import {
+    answerQuestion,
+    computeResult,
+    newTest,
+    nextQuestion,
+    TEST_LENGTH,
+    type CefrLevel,
+    type LevelQuestion,
+    type TestState,
+  } from '../../lib/level-test';
+  import { LEVEL_INFO } from '../../lib/level-info';
+  import { shuffle } from '../../lib/random';
+  import { createStore } from '../../lib/storage';
+  import { emitAnswer } from '../../scripts/feedback';
+
+  const bank = bankData as LevelQuestion[];
+  const DONT_KNOW = 'No lo sé';
+  const store = createStore('level-test', () => ({
+    history: [] as { level: CefrLevel; date: number; correct: number; total: number }[],
+  }));
+
+  const root = document.querySelector<HTMLElement>('[data-level-test]')!;
+  const $ = <T extends Element = HTMLElement>(sel: string) => root.querySelector<T>(sel)!;
+  const views = {
+    intro: $('[data-view="intro"]'),
+    question: $('[data-view="question"]'),
+    results: $('[data-view="results"]'),
+  };
+  const show = (v: keyof typeof views) => {
+    for (const [name, el] of Object.entries(views)) el.hidden = name !== v;
+  };
+
+  let state: TestState = newTest();
+  let current: LevelQuestion | null = null;
+
+  function renderLast() {
+    const last = store.load().history.at(-1);
+    $('[data-last-result]').textContent = last
+      ? `Tu último resultado fue ${last.level} (${new Date(last.date).toLocaleDateString('es-ES')}).`
+      : '';
+  }
+
+  function start() {
+    state = newTest();
+    show('question');
+    ask();
+  }
+
+  function ask() {
+    current = nextQuestion(state, bank);
+    if (!current) return finish();
+    const n = state.answers.length;
+    $('[data-progress]').textContent = `${n + 1} de ${TEST_LENGTH}`;
+    $('[data-progress-bar]').style.width = `${(n / TEST_LENGTH) * 100}%`;
+    $('[data-prompt]').textContent = current.prompt;
+    const box = $('[data-options]');
+    const make = (text: string, lang?: string) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'option';
+      b.textContent = text;
+      if (lang) b.lang = lang;
+      b.addEventListener('click', () => answer(text));
+      return b;
+    };
+    const dontKnow = make(DONT_KNOW);
+    dontKnow.classList.add('dont-know');
+    box.replaceChildren(...shuffle(current.options).map((o) => make(o, 'en')), dontKnow);
+    box.querySelector<HTMLButtonElement>('button')!.focus();
+  }
+
+  function answer(choice: string) {
+    if (!current) return;
+    const ok = choice === current.answer;
+    state = answerQuestion(state, current, ok);
+    emitAnswer('test-de-nivel', ok);
+    ask();
+  }
+
+  function finish() {
+    const result = computeResult(state);
+    const info = LEVEL_INFO[result.level];
+    const data = store.load();
+    data.history.push({
+      level: result.level,
+      date: Date.now(),
+      correct: result.correct,
+      total: result.total,
+    });
+    store.save(data);
+
+    $('[data-result-level]').textContent = result.level;
+    $('[data-result-name]').textContent = info.name;
+    $('[data-share]').dataset.shareText =
+      `Según el test de Inglés Claro, mi nivel orientativo de inglés es ${result.level}. ¿Y el tuyo?`;
+    $('[data-result-description]').textContent = info.description;
+    $('[data-result-summary]').textContent =
+      `Has acertado ${result.correct} de ${result.total} preguntas.`;
+
+    $('[data-level-bars]').replaceChildren(
+      ...result.stats.map((s) => {
+        const li = document.createElement('li');
+        const pct = s.asked ? Math.round((s.correct / s.asked) * 100) : 0;
+        const label = Object.assign(document.createElement('span'), {
+          className: 'bar-label',
+          textContent: s.level,
+        });
+        const bar = document.createElement('span');
+        bar.className = 'bar';
+        const fill = document.createElement('span');
+        fill.style.width = `${pct}%`;
+        bar.append(fill);
+        const value = Object.assign(document.createElement('span'), {
+          className: 'bar-value',
+          textContent: s.asked ? `${s.correct}/${s.asked}` : '—',
+        });
+        li.append(label, bar, value);
+        li.setAttribute(
+          'aria-label',
+          s.asked
+            ? `${s.level}: ${s.correct} de ${s.asked} correctas`
+            : `${s.level}: sin preguntas`,
+        );
+        return li;
+      }),
+    );
+
+    $('[data-recs]').replaceChildren(
+      ...info.recommendations.map((r) => {
+        const li = document.createElement('li');
+        if (r.href) {
+          const a = Object.assign(document.createElement('a'), {
+            href: r.href,
+            textContent: r.text,
+          });
+          li.append(a);
+        } else li.textContent = r.text;
+        return li;
+      }),
+    );
+    show('results');
+    $('[data-result-level]').focus();
+  }
+
+  $('[data-start]').addEventListener('click', start);
+  $('[data-restart]').addEventListener('click', start);
+  $('[data-quit]').addEventListener('click', () => {
+    if (window.confirm('¿Seguro que quieres abandonar el test? Perderás tus respuestas.')) {
+      show('intro');
+      renderLast();
+    }
+  });
+  renderLast();
+</script>
+
+<style>
+  .intro-list li {
+    margin-bottom: var(--space-2xs);
+  }
+  .disclaimer {
+    padding: var(--space-s) var(--space-m);
+    border-left: 4px solid var(--highlight);
+    background: var(--paper-2);
+    border-radius: var(--radius-s);
+    font-size: var(--step--1);
+  }
+  .lt-prompt {
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    font-weight: 600;
+  }
+  .options :global(.dont-know) {
+    font-weight: 400;
+    color: var(--ink-muted);
+    border-style: dashed;
+  }
+  .result-kicker {
+    margin: 0;
+    color: var(--ink-muted);
+  }
+  .result-level {
+    font-size: clamp(3.5rem, 12vw, 6rem);
+    line-height: 1;
+    margin: var(--space-2xs) 0;
+    color: var(--error);
+  }
+  .result-level:focus {
+    outline: none;
+  }
+  .result-name {
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    font-weight: 700;
+    margin-bottom: var(--space-s);
+  }
+  .level-bars {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--space-xs);
+    max-width: 28rem;
+  }
+  .level-bars :global(li) {
+    display: grid;
+    grid-template-columns: 2.5rem 1fr 3rem;
+    gap: var(--space-s);
+    align-items: center;
+  }
+  .level-bars :global(.bar-label) {
+    font-weight: 700;
+  }
+  .level-bars :global(.bar) {
+    height: 0.75rem;
+    background: var(--paper-2);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .level-bars :global(.bar span) {
+    display: block;
+    height: 100%;
+    background: var(--ink);
+  }
+  .level-bars :global(.bar-value) {
+    font-size: var(--step--1);
+    color: var(--ink-muted);
+    text-align: right;
+  }
+  .recs :global(li) {
+    margin-bottom: var(--space-xs);
+  }
+</style>

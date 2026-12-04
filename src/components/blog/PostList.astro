@@ -1,0 +1,29 @@
+---
+/** Rejilla de tarjetas de artículos. */
+import PostCard from './PostCard.astro';
+import type { Post } from '../../utils/content';
+interface Props {
+  posts: Post[];
+  level?: 'h2' | 'h3';
+}
+const { posts, level } = Astro.props;
+---
+
+<ul class="post-list">
+  {posts.map((post) => (
+    <li>
+      <PostCard post={post} level={level} />
+    </li>
+  ))}
+</ul>
+
+<style>
+  .post-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: var(--space-l);
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  }
+</style>

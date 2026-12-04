@@ -1,0 +1,163 @@
+---
+/**
+ * Página de cada tema de gramática. El texto sale de src/content/grammar/<tema>.mdx
+ * y el ejercicio de src/data/grammar-exercises/<tema>.json.
+ */
+import { getCollection, getEntry, render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import TableOfContents from '../../components/TableOfContents.astro';
+import FAQ from '../../components/FAQ.astro';
+import JsonLd from '../../components/JsonLd.astro';
+import RelatedTools from '../../components/RelatedTools.astro';
+import RelatedPosts from '../../components/blog/RelatedPosts.astro';
+import AdSlot from '../../components/ads/AdSlot.astro';
+import Mistake from '../../components/grammar/Mistake.astro';
+import GrammarExercise from '../../components/grammar/GrammarExercise.astro';
+import { SITE } from '../../config/site';
+import '../../styles/tools.css';
+
+export async function getStaticPaths() {
+  const topics = await getCollection('grammar', ({ data }) => !data.draft);
+  return topics.map((topic) => ({ params: { slug: topic.id }, props: { topic } }));
+}
+
+interface Props {
+  topic: CollectionEntry<'grammar'>;
+}
+const { topic } = Astro.props;
+const { data } = topic;
+const { Content, headings } = await render(topic);
+const exercise = await getEntry('grammarExercises', topic.id);
+
+const others = (await getCollection('grammar', ({ data }) => !data.draft))
+  .filter((t) => t.id !== topic.id)
+  .sort((a, b) => a.data.order - b.data.order);
+
+const url = new URL(Astro.url.pathname, Astro.site ?? SITE.url).href;
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'LearningResource',
+  name: data.heading,
+  description: data.description,
+  url,
+  inLanguage: 'es',
+  isAccessibleForFree: true,
+  learningResourceType: 'Explicación gramatical con ejercicios',
+  educationalLevel: data.levels,
+  teaches: data.heading,
+  dateModified: data.updated.toISOString(),
+  provider: { '@type': 'Organization', name: SITE.name, url: SITE.url + '/' },
+};
+const extraToc = [
+  ...(exercise ? [{ slug: 'ejercicio', text: 'Ejercicio' }] : []),
+  ...(data.faq.length ? [{ slug: 'faq-title', text: 'Preguntas frecuentes' }] : []),
+];
+---
+
+<BaseLayout title={data.title} description={data.description} type="article">
+  <JsonLd slot="head" data={schema} />
+  <article class="container grammar-page">
+    <Breadcrumbs
+      items={[
+        { label: 'Gramática', href: '/gramatica/' },
+        { label: data.heading, href: `/gramatica/${topic.id}/` },
+      ]}
+    />
+    <header class="page-header">
+      <p class="levels">
+        {data.levels.map((l) => (
+          <span class="level-tag">{l}</span>
+        ))}
+        <span class="group">{data.group}</span>
+      </p>
+      <h1>{data.heading}</h1>
+      <p class="lead">{data.summary}</p>
+    </header>
+
+    <div class="prose">
+      <TableOfContents headings={headings} extra={extraToc} />
+      <Content components={{ Mistake }} />
+    </div>
+
+    {exercise && <GrammarExercise exercise={exercise.data} topic={topic.id} />}
+
+    {data.faq.length > 0 && (
+      <div class="prose">
+        <FAQ items={data.faq} />
+      </div>
+    )}
+
+    <AdSlot placement="gramatica" />
+
+    <nav class="more" aria-labelledby="more-title">
+      <h2 id="more-title">Más temas de gramática</h2>
+      <ul>
+        {others.map((t) => (
+          <li>
+            <a href={`/gramatica/${t.id}/`}>{t.data.heading}</a>
+            <span class="level-tag">{t.data.levels.join('–')}</span>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <RelatedPosts path={`/gramatica/${topic.id}/`} title="Artículos relacionados" />
+    <RelatedTools current="/gramatica/" />
+  </article>
+</BaseLayout>
+
+<style>
+  .grammar-page {
+    padding-top: var(--space-l);
+  }
+  .page-header {
+    max-width: var(--content-width);
+    margin-bottom: var(--space-l);
+    padding-left: var(--space-m);
+    border-left: 3px solid var(--margin-line);
+  }
+  .page-header h1 {
+    font-size: var(--step-3);
+  }
+  .levels {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+    align-items: center;
+    margin-bottom: var(--space-xs);
+  }
+  .group {
+    font-size: var(--step--1);
+    color: var(--ink-muted);
+  }
+  .lead {
+    font-size: var(--step-1);
+    color: var(--ink-muted);
+    margin: 0;
+  }
+  .grammar-page :global(.grammar-exercise) {
+    max-width: calc(var(--content-width) + 4rem);
+    margin-top: var(--space-xl);
+  }
+  .more {
+    margin-top: var(--space-xl);
+  }
+  .more h2 {
+    font-size: var(--step-2);
+  }
+  .more ul {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--space-xs) var(--space-l);
+    grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  }
+  .more li {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-s);
+    align-items: center;
+    padding: var(--space-xs) 0;
+    border-bottom: 1px solid var(--rule);
+  }
+</style>

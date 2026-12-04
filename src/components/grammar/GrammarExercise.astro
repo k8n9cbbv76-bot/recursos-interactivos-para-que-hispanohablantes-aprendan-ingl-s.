@@ -1,0 +1,321 @@
+---
+/**
+ * Ejercicio autocorregible de gramática. Las preguntas están en el HTML (útil para Google
+ * y para quien no tenga JavaScript); el script corrige y explica cada respuesta.
+ */
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  exercise: CollectionEntry<'grammarExercises'>['data'];
+  /** Identificador del tema para guardar el resultado (p. ej. «condicionales»). */
+  topic: string;
+  /** Nombre que se envía a la gamificación (por defecto «gramatica:<tema>»). */
+  tool?: string;
+  /** Almacén donde se guarda el mejor resultado (por defecto «grammar»). */
+  store?: string;
+  /** id de la sección; cambia si hay varios ejercicios en la misma página. */
+  sectionId?: string;
+  /** Nivel del título del ejercicio. */
+  headingLevel?: 'h2' | 'h3';
+}
+const {
+  exercise,
+  topic,
+  tool = `gramatica:${topic}`,
+  store = 'grammar',
+  sectionId = 'ejercicio',
+  headingLevel = 'h2',
+} = Astro.props;
+const Heading = headingLevel;
+const uid = sectionId;
+const split = (p: string) => {
+  const i = p.indexOf('___');
+  return [p.slice(0, i), p.slice(i + 3)] as const;
+};
+---
+
+<section
+  class="tool grammar-exercise"
+  id={sectionId}
+  aria-labelledby={`${uid}-title`}
+  data-grammar-exercise
+  data-topic={topic}
+  data-tool={tool}
+  data-store={store}
+>
+  <Heading id={`${uid}-title`}>{exercise.title}</Heading>
+  <p>{exercise.instructions}</p>
+  <form novalidate autocomplete="off">
+    <ol class="items">
+      {exercise.items.map((item, i) => (
+        <li
+          class="item"
+          data-type={item.type}
+          data-answers={JSON.stringify(item.type === 'gap' ? item.answers : [item.answer])}
+        >
+          {item.type === 'gap' && item.context && (
+            <p class="context" lang="en">
+              {item.context}
+            </p>
+          )}
+          {item.type === 'gap' && item.keyword && (
+            <p class="keyword" lang="en">
+              <span class="visually-hidden">Palabra clave: </span>
+              {item.keyword}
+            </p>
+          )}
+          {item.type === 'gap' ? (
+            <p class="prompt" lang="en">
+              {split(item.prompt)[0]}
+              <label class="visually-hidden" for={`${uid}-${i}`}>
+                Respuesta {i + 1}
+              </label>
+              <input
+                id={`${uid}-${i}`}
+                type="text"
+                class="gap"
+                autocapitalize="off"
+                autocorrect="off"
+                spellcheck="false"
+                size={Math.max(...item.answers.map((a) => a.length), 6) + 2}
+              />
+              {split(item.prompt)[1]}
+            </p>
+          ) : (
+            <div class="choice">
+              <p class="prompt" lang="en" id={`${uid}-${i}-q`}>
+                {item.prompt}
+              </p>
+              <div class="choice-options" role="radiogroup" aria-labelledby={`${uid}-${i}-q`}>
+                {item.options.map((opt) => (
+                  <label class="choice-option" lang="en">
+                    <input type="radio" name={`${uid}-${i}`} value={opt} />
+                    <span>{opt}</span>
+                  </label>
+                ))}
+              </div>
+            </div>
+          )}
+          <div class="explanation" hidden>
+            <p class="verdict" />
+            <p>{item.explanation}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+    <div class="actions">
+      <button type="submit" class="btn" data-check>
+        Corregir
+      </button>
+      <button type="button" class="btn btn--ghost" data-retry hidden>
+        Volver a intentarlo
+      </button>
+    </div>
+    <p class="score" role="status" aria-live="polite" data-score></p>
+  </form>
+</section>
+
+<script>
+  import { checkPhrase, normalize } from '../../lib/answers';
+  import { createStore } from '../../lib/storage';
+  import { animate, emitAnswer } from '../../scripts/feedback';
+
+  const storeFor = (name: string) =>
+    createStore(name, () => ({
+      results: {} as Record<string, { best: number; total: number; last: number; date: number }>,
+    }));
+
+  for (const root of document.querySelectorAll<HTMLElement>('[data-grammar-exercise]')) {
+    const form = root.querySelector('form')!;
+    const items = [...root.querySelectorAll<HTMLElement>('.item')];
+    const checkBtn = root.querySelector<HTMLButtonElement>('[data-check]')!;
+    const retryBtn = root.querySelector<HTMLButtonElement>('[data-retry]')!;
+    const scoreEl = root.querySelector<HTMLElement>('[data-score]')!;
+    const topic = root.dataset.topic!;
+    const tool = root.dataset.tool!;
+    const store = storeFor(root.dataset.store!);
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      let correct = 0;
+      for (const item of items) {
+        const answers = JSON.parse(item.dataset.answers!) as string[];
+        const box = item.querySelector<HTMLElement>('.explanation')!;
+        const verdict = box.querySelector<HTMLElement>('.verdict')!;
+        let ok = false;
+        let almost = false;
+        let given = '';
+        if (item.dataset.type === 'gap') {
+          const input = item.querySelector<HTMLInputElement>('input')!;
+          given = input.value;
+          const r = checkPhrase(given, answers);
+          ok = r === 'correct';
+          almost = r === 'almost';
+          input.classList.toggle('is-correct', ok);
+          input.classList.toggle('is-wrong', !ok);
+          input.setAttribute('aria-invalid', String(!ok));
+          input.readOnly = true;
+        } else {
+          const checked = item.querySelector<HTMLInputElement>('input:checked');
+          given = checked?.value ?? '';
+          ok = !!checked && normalize(given) === normalize(answers[0]!);
+          for (const radio of item.querySelectorAll<HTMLInputElement>('input')) {
+            radio.disabled = true;
+            const label = radio.closest('label')!;
+            if (radio.value === answers[0]) label.classList.add('is-correct');
+            else if (radio.checked) label.classList.add('is-wrong');
+          }
+        }
+        if (ok) correct++;
+        emitAnswer(tool, ok);
+        verdict.textContent = ok
+          ? '✓ Correcto.'
+          : `✗ ${almost ? 'Casi (revisa la ortografía). ' : given.trim() ? '' : 'Sin responder. '}Respuesta: ${answers[0]}`;
+        verdict.className = `verdict ${ok ? 'ok' : 'ko'}`;
+        box.hidden = false;
+      }
+      const total = items.length;
+      const pct = Math.round((correct / total) * 100);
+      scoreEl.textContent = `Has acertado ${correct} de ${total} (${pct} %). ${
+        pct === 100
+          ? '¡Perfecto!'
+          : pct >= 70
+            ? '¡Muy bien!'
+            : 'Repasa la explicación y vuelve a intentarlo.'
+      }`;
+      animate(scoreEl, pct >= 70 ? 'correct' : 'wrong');
+      checkBtn.hidden = true;
+      retryBtn.hidden = false;
+      retryBtn.focus();
+
+      const data = store.load();
+      const prev = data.results[topic];
+      data.results[topic] = {
+        best: Math.max(prev?.best ?? 0, correct),
+        total,
+        last: correct,
+        date: Date.now(),
+      };
+      store.save(data);
+    });
+
+    retryBtn.addEventListener('click', () => {
+      form.reset();
+      for (const item of items) {
+        item.querySelector<HTMLElement>('.explanation')!.hidden = true;
+        for (const input of item.querySelectorAll<HTMLInputElement>('input')) {
+          input.readOnly = false;
+          input.disabled = false;
+          input.classList.remove('is-correct', 'is-wrong');
+          input.removeAttribute('aria-invalid');
+        }
+        for (const label of item.querySelectorAll('label'))
+          label.classList.remove('is-correct', 'is-wrong');
+      }
+      scoreEl.textContent = '';
+      checkBtn.hidden = false;
+      retryBtn.hidden = true;
+      items[0]?.querySelector<HTMLInputElement>('input')?.focus();
+    });
+  }
+</script>
+
+<style>
+  .items {
+    padding-left: 1.5rem;
+    margin: 0;
+  }
+  .item {
+    padding: var(--space-s) 0;
+    border-bottom: 1px dashed var(--rule);
+  }
+  .prompt {
+    margin: 0;
+    font-size: var(--step-0);
+    line-height: 2.2;
+  }
+  .context {
+    margin: 0;
+    line-height: 1.6;
+  }
+  .keyword {
+    display: inline-block;
+    margin: var(--space-2xs) 0;
+    padding: 0 var(--space-xs);
+    border: 2px solid var(--ink);
+    border-radius: var(--radius-s);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+  }
+  .gap {
+    font: inherit;
+    color: var(--ink);
+    background: var(--paper);
+    border: 0;
+    border-bottom: 2px solid var(--ink-muted);
+    border-radius: 4px 4px 0 0;
+    padding: 0.15rem 0.4rem;
+    min-height: 2.25rem;
+    max-width: 100%;
+  }
+  .gap:focus-visible {
+    border-bottom-color: var(--focus);
+  }
+  .choice .prompt {
+    line-height: 1.6;
+    margin-bottom: var(--space-xs);
+  }
+  .choice-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+  }
+  .choice-option {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    min-height: 2.75rem;
+    padding: 0.25rem 0.9rem;
+    border: 2px solid var(--rule);
+    border-radius: 999px;
+    background: var(--paper);
+    cursor: pointer;
+  }
+  .choice-option:has(input:checked) {
+    border-color: var(--ink);
+  }
+  .choice-option:has(input:focus-visible) {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+  }
+  .choice-option input {
+    accent-color: var(--ink);
+    width: 1.1rem;
+    height: 1.1rem;
+    margin: 0;
+  }
+  .explanation {
+    margin-top: var(--space-xs);
+    font-size: var(--step--1);
+  }
+  .explanation p {
+    margin: 0 0 var(--space-2xs);
+  }
+  .verdict {
+    font-weight: 700;
+  }
+  .verdict.ok {
+    color: var(--correct);
+  }
+  .verdict.ko {
+    color: var(--error);
+  }
+  .score {
+    margin-top: var(--space-m);
+    font-weight: 700;
+    font-size: var(--step-1);
+  }
+  .score:empty {
+    display: none;
+  }
+</style>

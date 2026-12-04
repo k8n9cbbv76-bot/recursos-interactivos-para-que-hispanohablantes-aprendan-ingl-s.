@@ -1,0 +1,119 @@
+---
+/**
+ * Resumen del progreso en la portada (nivel, racha y objetivo de hoy).
+ * El HTML lleva valores iniciales y el script los sustituye por los del navegador,
+ * así la tarjeta ocupa siempre lo mismo y no mueve el resto de la página.
+ */
+import { DEFAULT_DAILY_GOAL } from '../lib/gamification';
+---
+
+<section class="progress-card" aria-labelledby="pc-title" data-progress-card>
+  <p class="eyebrow" id="pc-title">
+    Tu progreso
+  </p>
+  <p class="level">
+    Nivel <span data-pc-level>1</span> · <span data-pc-name>Primera página</span>
+  </p>
+  <dl>
+    <div>
+      <dt>Racha</dt>
+      <dd data-pc-streak>0 días</dd>
+    </div>
+    <div>
+      <dt>Puntos</dt>
+      <dd data-pc-xp>0 XP</dd>
+    </div>
+  </dl>
+  <p class="goal" data-pc-goal>
+    Hoy: 0 de {DEFAULT_DAILY_GOAL} preguntas
+  </p>
+  <div class="bar" aria-hidden="true">
+    <span data-pc-bar></span>
+  </div>
+  <a href="/mi-progreso/">Ver mi progreso y medallas</a>
+</section>
+
+<script>
+  import { currentStreak, levelFor, todayAnswers, type ProgressState } from '../lib/gamification';
+  import { PROGRESS_EVENT, progressStore } from '../scripts/progress';
+
+  const card = document.querySelector<HTMLElement>('[data-progress-card]');
+  const set = (sel: string, text: string) => {
+    const el = card?.querySelector(sel);
+    if (el) el.textContent = text;
+  };
+  function render(state: ProgressState) {
+    if (!card) return;
+    const now = new Date();
+    const lvl = levelFor(state.xp);
+    const streak = currentStreak(state.days, now);
+    const today = todayAnswers(state, now);
+    set('[data-pc-level]', String(lvl.level));
+    set('[data-pc-name]', lvl.name);
+    set('[data-pc-streak]', `${streak} ${streak === 1 ? 'día' : 'días'}`);
+    set('[data-pc-xp]', `${new Intl.NumberFormat('es-ES').format(state.xp)} XP`);
+    set('[data-pc-goal]', `Hoy: ${today} de ${state.dailyGoal} preguntas`);
+    card.querySelector<HTMLElement>('[data-pc-bar]')!.style.width =
+      `${Math.min(100, Math.round((today / state.dailyGoal) * 100))}%`;
+  }
+  document.addEventListener(PROGRESS_EVENT, (e) =>
+    render((e as CustomEvent<ProgressState>).detail),
+  );
+  render(progressStore.load());
+</script>
+
+<style>
+  .progress-card {
+    margin-top: var(--space-l);
+    padding: var(--space-l);
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+  }
+  .eyebrow {
+    font-size: var(--step--1);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--error);
+    margin-bottom: var(--space-2xs);
+  }
+  .level {
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+    font-weight: 700;
+    margin-bottom: var(--space-s);
+  }
+  dl {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-s);
+    margin: 0 0 var(--space-s);
+  }
+  dt {
+    font-size: var(--step--1);
+    color: var(--ink-muted);
+  }
+  dd {
+    margin: 0;
+    font-weight: 700;
+  }
+  .goal {
+    font-size: var(--step--1);
+    margin-bottom: var(--space-2xs);
+  }
+  .bar {
+    height: 0.6rem;
+    border-radius: 999px;
+    background: var(--paper-2);
+    overflow: hidden;
+    margin-bottom: var(--space-m);
+  }
+  .bar span {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: var(--correct);
+  }
+</style>
