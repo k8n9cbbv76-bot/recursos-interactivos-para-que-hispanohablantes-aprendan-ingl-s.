@@ -1,5 +1,5 @@
 # Se ejecuta en cada commit y pull request: compila la web, pasa los tests
-# y comprueba que no haya enlaces rotos. Si algo falla, verás una ✗ roja en GitHub.
+# y comprueba que no haya enlaces rotos ni problemas de SEO. Si algo falla, verás una ✗ roja en GitHub.
 name: CI
 
 on:
@@ -25,6 +25,8 @@ jobs:
         run: npm test
       - name: Enlaces rotos
         run: npm run check:links
+      - name: Auditoría SEO (títulos, descripciones, encabezados, sitemap)
+        run: npm run check:seo
       - name: Instalar navegador para Playwright
         run: npx playwright install --with-deps chromium
       - name: Tests de extremo a extremo (Playwright)

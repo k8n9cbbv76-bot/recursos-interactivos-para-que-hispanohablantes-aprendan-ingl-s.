@@ -22,9 +22,10 @@ explica las decisiones técnicas en español y con palabras sencillas.
 | `npm test`            | Tests unitarios (Vitest, `tests/unit`)                                               |
 | `npm run test:e2e`    | Tests de extremo a extremo (Playwright, `tests/e2e`). Necesita `npm run build` antes |
 | `npm run check:links` | Busca enlaces internos rotos en `dist/`                                              |
+| `npm run check:seo`   | Auditoría SEO de todas las páginas de `dist/` (títulos ≤ 60, h1, sitemap…)           |
 | `npm run format`      | Formatea el código con Prettier                                                      |
 
-Antes de hacer commit: `npm run format && npm run build && npm test && npm run check:links && npm run test:e2e`.
+Antes de hacer commit: `npm run format && npm run build && npm test && npm run check:links && npm run check:seo && npm run test:e2e`.
 
 ## Estructura
 
@@ -39,7 +40,8 @@ Antes de hacer commit: `npm run format && npm run build && npm test && npm run c
 - `src/lib/` · lógica pura en TypeScript, sin acceso al DOM, **siempre con tests unitarios**.
 - `src/utils/` · código que depende de Astro (lectura de colecciones en `content.ts`, imágenes OG
   en `og-image.ts`). Se prueba con los tests e2e.
-- `docs/` · documentos para la propietaria (p. ej. `ideas-para-el-blog.md`).
+- `docs/` · documentos para la propietaria: `lista-para-adsense.md` (pasos para publicar),
+  `anuncios-y-analitica.md`, `ideas-para-el-blog.md` y `auditoria-final.md`.
 - `src/components/`, `src/layouts/` · componentes `.astro`. Las herramientas usan `ToolLayout`
   (herramienta + texto explicativo + FAQ + enlaces relacionados) y los estilos comunes de
   `src/styles/tools.css`. JavaScript de cliente solo en
@@ -51,8 +53,9 @@ Antes de hacer commit: `npm run format && npm run build && npm test && npm run c
 
 ## Reglas de SEO
 
-- Toda página usa `BaseLayout` (o un layout derivado) y pasa `title` y `description` **únicos**.
-  El título no incluye el nombre de la web: `buildTitle()` lo añade.
+- Toda página usa `BaseLayout` (o un layout derivado) y pasa `title` (≤ 60 caracteres) y
+  `description` (50–165) **únicos**. El título no incluye el nombre de la web: `buildTitle()` lo
+  añade. `npm run check:seo` lo comprueba en todas las páginas.
 - Las páginas no indexables (borradores, «gracias», 404) usan `noindex` y se excluyen del sitemap
   en `astro.config.mjs`.
 - Datos estructurados con el componente `JsonLd`; `Breadcrumbs` y `FAQ` generan los suyos.

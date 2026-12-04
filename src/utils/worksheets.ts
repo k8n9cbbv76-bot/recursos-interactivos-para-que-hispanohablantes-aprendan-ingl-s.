@@ -148,7 +148,10 @@ export function getWorksheets(): Promise<Worksheet[]> {
         slug: `gramatica-${t.id}`,
         category: 'Gramática',
         heading: t.data.heading,
-        title: `Ficha para imprimir: ${t.data.heading}`,
+        title:
+          t.data.heading.length <= 40
+            ? `Ficha para imprimir: ${t.data.heading}`
+            : `Ficha: ${t.data.heading}`,
         description: `Ficha imprimible de gramática inglesa: ${t.data.heading} (${level}). Ejercicios con soluciones en hoja aparte.`,
         level,
         instructions: ex.data.instructions,

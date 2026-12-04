@@ -6,6 +6,9 @@ publicada en Cloudflare Pages y monetizada con Google AdSense.
 
 ---
 
+> **¿Por dónde empiezo?** Lee **`docs/lista-para-adsense.md`**: son los pasos, en orden, para
+> publicar la web con tu dominio y solicitar AdSense.
+
 ## 1. Ver la web en tu ordenador
 
 Solo necesitas instalar una vez **Node.js 22** (descárgalo de <https://nodejs.org>, versión «LTS»).
@@ -310,13 +313,16 @@ Cada commit pasa automáticamente por GitHub Actions (`.github/workflows/ci.yml`
 - ejecuta los tests unitarios (Vitest),
 - busca enlaces rotos,
 - busca enlaces rotos también en los borradores del blog,
+- hace una auditoría SEO de todas las páginas: títulos y descripciones (longitud y que no se
+  repitan), un solo `<h1>`, orden de los encabezados, enlaces canónicos, datos estructurados y
+  sitemap (`npm run check:seo`),
 - abre la web en Chrome de escritorio y móvil y comprueba SEO básico, accesibilidad
   (axe-core, WCAG 2.2 AA), el menú y la palabra del día (Playwright).
 
 Si algo falla verás una ✗ roja junto al commit en GitHub. Para ejecutarlo en tu ordenador:
 
 ```bash
-npm run build && npm test && npm run check:links && npm run test:e2e
+npm run build && npm test && npm run check:links && npm run check:seo && npm run test:e2e
 ```
 
 (La primera vez, instala el navegador de pruebas con `npx playwright install chromium`.)
@@ -330,7 +336,7 @@ npm run build && npm test && npm run check:links && npm run test:e2e
 - [x] **Fase 5** · Puntos, niveles, rachas, objetivo diario, 12 medallas, «Mi progreso» (con copia de seguridad) y botón de compartir.
 - [x] **Fase 6** · Anuncios (4 ubicaciones con espacio reservado), consentimiento (mensaje de Google + Consent Mode v2), GA4 tras el consentimiento, Cloudflare Web Analytics y `ads.txt` automático.
 - [x] **Fase 7** · Cambridge (B2 First y C1 Advanced, con 64 preguntas de Use of English), pronunciación (44 sonidos y 69 pares mínimos con audio) y 19 fichas imprimibles con soluciones.
-- [ ] **Fase 8** · Auditoría final y lista de pasos para solicitar AdSense.
+- [x] **Fase 8** · Auditoría final (`docs/auditoria-final.md`), comprobación SEO automática y lista de pasos para publicar y solicitar AdSense (`docs/lista-para-adsense.md`).
 
 ## 6. Utilidades
 
