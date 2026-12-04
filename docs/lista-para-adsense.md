@@ -3,7 +3,7 @@
 Esta lista va **en orden**: cada paso prepara el siguiente. Marca cada casilla cuando la termines.
 Donde pone «pídemelo», basta con que me lo digas en el chat y lo hago yo.
 
-> **Tranquila:** nada de esto es urgente ni se puede romper. Mientras no rellenes los datos, la web
+> **Tranquilo:** nada de esto es urgente ni se puede romper. Mientras no rellenes los datos, la web
 > funciona igual, sin anuncios ni cookies.
 
 ## Palabras que vas a ver
@@ -26,19 +26,19 @@ Donde pone «pídemelo», basta con que me lo digas en el chat y lo hago yo.
 Todo lo que hemos hecho está en la rama `claude/english-learning-adsense-site-4p4rci`. Cloudflare
 publica la rama `main`, así que hay que unirlas.
 
-- [ ] Pídeme que **cree el pull request**. Te daré un enlace.
-- [ ] En ese enlace, pulsa **Merge pull request** y después **Confirm merge**.
+- [x] Pídeme que **cree el pull request**. Te daré un enlace.
+- [x] En ese enlace, pulsa **Merge pull request** y después **Confirm merge**.
 
 ## Paso 2 · Rellenar tus datos (unos 15 minutos)
 
 Abre `src/config/site.ts` (o dímelos y lo hago yo). Cambia todo lo que está entre corchetes:
 
-- [ ] `name`: tu nombre y apellidos.
-- [ ] `nif`: tu NIF. La ley española (LSSI) obliga a ponerlo si la web gana dinero.
-- [ ] `address`: tu dirección o, al menos, localidad y provincia.
-- [ ] `email`: un correo de contacto. Te recomiendo crear uno solo para la web.
-- [ ] `shortBio`: revisa tu presentación. Escríbela con tu voz.
-- [ ] Revisa y personaliza la página **«Sobre mí»** (`src/pages/sobre-mi.astro`). AdSense valora
+- [x] `name`: tu nombre y apellidos.
+- [x] `nif`: tu NIF. La ley española (LSSI) obliga a ponerlo si la web gana dinero.
+- [x] `address`: tu dirección o, al menos, localidad y provincia.
+- [x] `email`: un correo de contacto. Te recomiendo crear uno solo para la web.
+- [x] `shortBio`: revisa tu presentación. Escríbela con tu voz.
+- [x] Revisa y personaliza la página **«Sobre mí»** (`src/pages/sobre-mi.astro`). AdSense valora
       saber quién está detrás de una web educativa.
 - [ ] **Formulario de contacto:** entra en <https://web3forms.com>, escribe tu correo y pega la
       clave que te envían en `web3formsAccessKey`.
@@ -82,7 +82,7 @@ pero conviene tener un blog vivo.
 - [ ] Pídeme que **active el blog en el menú** cuando haya al menos un artículo publicado.
 - [ ] Escribe (o pídeme borradores de) más artículos de `docs/ideas-para-el-blog.md`. Empieza por
       los de ★★★. Objetivo orientativo antes de solicitar AdSense: **15–20 artículos**.
-- [ ] Revisa como filóloga los datos de las páginas: ejemplos, explicaciones y, sobre todo, el
+- [ ] Revisa como filólogo los datos de las páginas: ejemplos, explicaciones y, sobre todo, el
       formato de los exámenes de Cambridge. Compáralo con la web oficial, porque cambia de vez en
       cuando.
 

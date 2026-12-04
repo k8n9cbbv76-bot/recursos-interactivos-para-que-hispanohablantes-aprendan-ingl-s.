@@ -1,7 +1,7 @@
 # CLAUDE.md · Convenciones del proyecto «Inglés Claro»
 
 Web educativa estática (Astro + TypeScript) para hispanohablantes que aprenden inglés.
-Se monetiza con Google AdSense y se publica en Cloudflare Pages. La propietaria no programa:
+Se monetiza con Google AdSense y se publica en Cloudflare Pages. El propietario (David) no programa:
 explica las decisiones técnicas en español y con palabras sencillas.
 
 ## Forma de trabajar
@@ -29,7 +29,7 @@ Antes de hacer commit: `npm run format && npm run build && npm test && npm run c
 
 ## Estructura
 
-- `src/config/` · configuración editable por la propietaria (`site.ts`, `navigation.ts`, `blog.ts`, `ads.ts`,
+- `src/config/` · configuración editable por el propietario (`site.ts`, `navigation.ts`, `blog.ts`, `ads.ts`,
   `analytics.ts`). Un único sitio para cada ajuste.
 - `src/data/*.json` · datos de ejercicios, separados del código para que se puedan ampliar sin
   programar. Cada archivo debe tener un test que valide su forma.
@@ -40,7 +40,7 @@ Antes de hacer commit: `npm run format && npm run build && npm test && npm run c
 - `src/lib/` · lógica pura en TypeScript, sin acceso al DOM, **siempre con tests unitarios**.
 - `src/utils/` · código que depende de Astro (lectura de colecciones en `content.ts`, imágenes OG
   en `og-image.ts`). Se prueba con los tests e2e.
-- `docs/` · documentos para la propietaria: `lista-para-adsense.md` (pasos para publicar),
+- `docs/` · documentos para el propietario: `lista-para-adsense.md` (pasos para publicar),
   `anuncios-y-analitica.md`, `ideas-para-el-blog.md` y `auditoria-final.md`.
 - `src/components/`, `src/layouts/` · componentes `.astro`. Las herramientas usan `ToolLayout`
   (herramienta + texto explicativo + FAQ + enlaces relacionados) y los estilos comunes de
@@ -86,7 +86,7 @@ Antes de hacer commit: `npm run format && npm run build && npm test && npm run c
 
 ## Anuncios y analítica
 
-- Configuración en `src/config/ads.ts` y `src/config/analytics.ts`; guía para la propietaria en
+- Configuración en `src/config/ads.ts` y `src/config/analytics.ts`; guía para el propietario en
   `docs/anuncios-y-analitica.md`. Sin ID de editor no se escribe nada (ni scripts ni huecos);
   un test e2e (`ads.spec.ts`) lo comprueba.
 - Huecos con `<AdSlot placement="…" />` (altura reservada, CLS ≈ 0). Nunca cerca de botones de
