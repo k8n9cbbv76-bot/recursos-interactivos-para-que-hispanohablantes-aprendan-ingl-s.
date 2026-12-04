@@ -73,7 +73,7 @@ test.describe('gamificación', () => {
     await expect(page.locator('[data-stat="xp"]')).toHaveText('640');
 
     const download = page.waitForEvent('download');
-    await page.getByRole('button', { name: 'Descargar copia' }).click();
+    await page.locator('[data-export]').click();
     const file = await (await download).path();
 
     page.once('dialog', (d) => d.accept());
@@ -85,6 +85,53 @@ test.describe('gamificación', () => {
     await expect(page.locator('[data-backup-status]')).toHaveText('Copia cargada correctamente.');
     await expect(page.locator('[data-stat="xp"]')).toHaveText('640');
     await expect(page.locator('[data-badge="racha-7"]')).toHaveClass(/unlocked/);
+  });
+
+  test('recuerda descargar una copia a quien ya ha practicado bastante', async ({ page }) => {
+    await page.goto('/mi-progreso/');
+    const reminder = page.locator('[data-backup-reminder]');
+    await expect(reminder).toBeHidden(); // sin progreso no molesta
+    const seed = (answers: number) =>
+      page.evaluate((n) => {
+        localStorage.setItem(
+          'ic-progress',
+          JSON.stringify({
+            v: 1,
+            data: {
+              xp: n * 10,
+              totals: { answers: n, correct: n },
+              tools: {},
+              days: {},
+              bestStreak: 1,
+              run: 0,
+              bestRun: 0,
+              dailyGoal: 20,
+              badges: {},
+            },
+          }),
+        );
+      }, answers);
+    await seed(40);
+    await page.reload();
+    await expect(reminder).toBeVisible();
+    const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa']).analyze();
+    expect(results.violations.map((v) => v.id)).toEqual([]);
+
+    // «Recuérdamelo más tarde» lo oculta y se acuerda al recargar
+    await reminder.getByRole('button', { name: 'Recuérdamelo más tarde' }).click();
+    await expect(reminder).toBeHidden();
+    await page.reload();
+    await expect(reminder).toBeHidden();
+
+    // Descargar la copia desde el aviso también lo quita
+    await page.evaluate(() => localStorage.removeItem('ic-backup'));
+    await page.reload();
+    const download = page.waitForEvent('download');
+    await reminder.getByRole('button', { name: 'Descargar copia' }).click();
+    await download;
+    await expect(reminder).toBeHidden();
+    await page.reload();
+    await expect(reminder).toBeHidden();
   });
 
   test('el botón de compartir copia el mensaje si no hay menú de compartir', async ({

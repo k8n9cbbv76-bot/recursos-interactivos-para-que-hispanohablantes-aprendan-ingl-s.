@@ -95,6 +95,24 @@ const weekdays = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
       <p class="tool">Para ver tu progreso necesitas tener JavaScript activado.</p>
     </noscript>
 
+    <section class="backup-reminder" aria-labelledby="reminder-title" data-backup-reminder hidden>
+      <h2 id="reminder-title">Guarda una copia de tu progreso</h2>
+      <p>
+        Tu progreso está guardado <strong>solo en este navegador</strong>. Se perdería si borras los
+        datos de navegación o cambias de aparato, y Safari (iPhone y iPad) lo borra si pasas más de
+        una semana sin entrar. Descarga una copia: es un archivo pequeño que puedes volver a cargar
+        cuando quieras.
+      </p>
+      <div class="actions">
+        <button type="button" class="btn" data-reminder-export>
+          Descargar copia
+        </button>
+        <button type="button" class="btn btn--ghost" data-reminder-snooze>
+          Recuérdamelo más tarde
+        </button>
+      </div>
+    </section>
+
     <p class="tool empty-state" data-empty hidden>
       Todavía no has respondido ninguna pregunta. Empieza con los
       <a href="/verbos-irregulares/">verbos irregulares</a>, los
@@ -245,8 +263,9 @@ const weekdays = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
     <section class="tool backup" aria-labelledby="backup-title">
       <h2 id="backup-title">Copia de seguridad</h2>
       <p>
-        Como tu progreso está solo en este navegador, se perdería si borras los datos de navegación
-        o cambias de móvil. Descarga una copia y cárgala donde quieras.
+        Como tu progreso está solo en este navegador, se perdería si borras los datos de navegación,
+        cambias de móvil o (en Safari) pasas más de una semana sin entrar. Descarga una copia y
+        cárgala donde quieras.
       </p>
       <div class="actions">
         <button type="button" class="btn btn--ghost" data-export>
@@ -276,7 +295,15 @@ const weekdays = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
     type ProgressState,
     type Tally,
   } from '../lib/gamification';
-  import { clearProgress, createBackup, parseBackup, restoreBackup } from '../lib/backup';
+  import {
+    clearProgress,
+    createBackup,
+    parseBackup,
+    restoreBackup,
+    shouldRemindBackup,
+    snoozeReminder,
+    type BackupMeta,
+  } from '../lib/backup';
   import { isMastered, type SrsMap } from '../lib/srs';
   import { createStore } from '../lib/storage';
   import { PROGRESS_EVENT, progressStore } from '../scripts/progress';
@@ -404,7 +431,16 @@ const weekdays = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
 
   // Copia de seguridad
   const status = $('[data-backup-status]');
-  $('[data-export]').addEventListener('click', () => {
+  const backupMeta = createStore('backup', (): BackupMeta => ({}));
+  const reminder = $('[data-backup-reminder]');
+  function updateReminder() {
+    reminder.hidden = !shouldRemindBackup(
+      progressStore.load().totals.answers,
+      backupMeta.load(),
+      Date.now(),
+    );
+  }
+  function exportBackup() {
     const backup = createBackup(localStorage);
     const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
     const a = Object.assign(document.createElement('a'), {
@@ -413,8 +449,22 @@ const weekdays = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
     });
     a.click();
     URL.revokeObjectURL(a.href);
+    backupMeta.save({ ...backupMeta.load(), lastExport: Date.now() });
     status.textContent = 'Copia descargada. Guárdala en un lugar seguro.';
+  }
+  $('[data-export]').addEventListener('click', exportBackup);
+  $('[data-reminder-export]').addEventListener('click', () => {
+    exportBackup();
+    reminder.hidden = true;
+    // El foco pasa al aviso de la sección de copias, que confirma la descarga.
+    $('#backup-title').setAttribute('tabindex', '-1');
+    $('#backup-title').focus();
   });
+  $('[data-reminder-snooze]').addEventListener('click', () => {
+    backupMeta.save(snoozeReminder(backupMeta.load(), Date.now()));
+    reminder.hidden = true;
+  });
+  updateReminder();
   $<HTMLInputElement>('[data-import]').addEventListener('change', async (e) => {
     const input = e.target as HTMLInputElement;
     const file = input.files?.[0];
@@ -428,6 +478,7 @@ const weekdays = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
         return;
       restoreBackup(localStorage, data);
       render(progressStore.load());
+      updateReminder();
       status.textContent = 'Copia cargada correctamente.';
     } catch (err) {
       status.textContent = (err as Error).message;
@@ -442,6 +493,7 @@ const weekdays = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
       return;
     clearProgress(localStorage);
     render(progressStore.load());
+    updateReminder();
     status.textContent = 'Se ha borrado todo tu progreso.';
   });
 
@@ -452,6 +504,24 @@ const weekdays = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
 </script>
 
 <style>
+  .backup-reminder {
+    margin-bottom: var(--space-l);
+    padding: var(--space-m) var(--space-l);
+    background: var(--surface);
+    border: 2px solid var(--ink);
+    border-left-width: 6px;
+    border-radius: var(--radius);
+  }
+  .backup-reminder h2 {
+    font-size: var(--step-1);
+    margin-top: 0;
+  }
+  .backup-reminder .actions {
+    margin-top: var(--space-s);
+  }
+  #backup-title:focus {
+    outline: none;
+  }
   .progress-page {
     padding-top: var(--space-l);
     padding-bottom: var(--space-2xl);

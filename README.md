@@ -256,6 +256,9 @@ Cada respuesta en cualquier herramienta suma puntos (10 si aciertas, 2 si fallas
 intentarlo). Practicar días seguidos alarga la **racha**, y hay un **objetivo diario** (20
 preguntas, que cada persona puede cambiar) y **12 medallas**. Todo se ve en `/mi-progreso/` y se
 guarda solo en el navegador de cada visitante (nada de cuentas ni datos personales).
+Como el progreso vive en el navegador, «Mi progreso» recuerda descargar una **copia de
+seguridad** a quien ya ha respondido 30 preguntas (y otra vez cada 30 días). Se puede posponer
+con «Recuérdamelo más tarde».
 
 En `src/lib/gamification.ts` puedes cambiar sin miedo:
 

@@ -1,5 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import { clearProgress, createBackup, parseBackup, restoreBackup } from '../../src/lib/backup';
+import {
+  clearProgress,
+  createBackup,
+  parseBackup,
+  REMINDER_EVERY_DAYS,
+  REMINDER_MIN_ANSWERS,
+  REMINDER_SNOOZE_DAYS,
+  restoreBackup,
+  shouldRemindBackup,
+  snoozeReminder,
+} from '../../src/lib/backup';
 
 function fakeStorage(initial: Record<string, string> = {}) {
   const map = new Map(Object.entries(initial));
@@ -59,5 +69,28 @@ describe('copia de seguridad', () => {
     const s = fakeStorage({ 'ic-a': '1', otra: '2' });
     clearProgress(s);
     expect([...s.map.keys()]).toEqual(['otra']);
+  });
+});
+
+describe('recordatorio de copia de seguridad', () => {
+  const now = Date.UTC(2026, 11, 4);
+  const day = 24 * 60 * 60 * 1000;
+
+  it('no molesta a quien acaba de empezar', () => {
+    expect(shouldRemindBackup(REMINDER_MIN_ANSWERS - 1, {}, now)).toBe(false);
+    expect(shouldRemindBackup(REMINDER_MIN_ANSWERS, {}, now)).toBe(true);
+  });
+
+  it('no avisa si la última copia es reciente, y vuelve a avisar pasado un tiempo', () => {
+    expect(shouldRemindBackup(100, { lastExport: now - 5 * day }, now)).toBe(false);
+    expect(
+      shouldRemindBackup(100, { lastExport: now - (REMINDER_EVERY_DAYS + 1) * day }, now),
+    ).toBe(true);
+  });
+
+  it('«Recuérdamelo más tarde» lo oculta unos días', () => {
+    const meta = snoozeReminder({}, now);
+    expect(shouldRemindBackup(100, meta, now + day)).toBe(false);
+    expect(shouldRemindBackup(100, meta, now + (REMINDER_SNOOZE_DAYS + 1) * day)).toBe(true);
   });
 });
