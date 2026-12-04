@@ -66,6 +66,6 @@ Puntuaciones sobre 100: rendimiento / accesibilidad / buenas prácticas / SEO.
   escribiendo artículos de `docs/ideas-para-el-blog.md`.
 - **Search Console:** cuando la web esté publicada, revisa cada mes las búsquedas que te traen
   visitas. Te dirán qué artículos escribir.
-- **Revisión filológica:** repasa los ejemplos y explicaciones con ojo de experta. Un error en una
+- **Revisión filológica:** repasa los ejemplos y explicaciones con ojo de experto. Un error en una
   web educativa resta confianza.
 - **Cambridge:** comprueba una vez al año el formato oficial de los exámenes, por si cambia.
