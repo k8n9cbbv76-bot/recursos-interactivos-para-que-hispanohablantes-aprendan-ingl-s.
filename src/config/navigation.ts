@@ -83,7 +83,7 @@ export const SECTIONS: Section[] = [
     href: '/blog/',
     description: 'Artículos y trucos para mejorar tu inglés cada semana.',
     icon: '✦',
-    available: false,
+    available: true,
     inMainNav: true,
   },
 ];

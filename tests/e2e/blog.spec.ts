@@ -47,7 +47,8 @@ test.describe('blog', () => {
     await page.locator('.toc a').first().click();
     await expect(page).toHaveURL(/#la-regla-general$/);
     await expect(page.locator('#la-regla-general')).toBeInViewport();
-    await expect(page.getByText(/min de lectura/)).toBeVisible();
+    // Solo la cabecera del artículo (las tarjetas de artículos relacionados también lo dicen)
+    await expect(page.getByText(/Publicado el .*min de lectura/)).toBeVisible();
   });
 });
 

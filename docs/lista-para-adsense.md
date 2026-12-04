@@ -62,15 +62,16 @@ AdSense **no acepta** direcciones `.pages.dev`: necesitas un dominio propio.
       `aprendeinglesclaro.com` y `www.aprendeinglesclaro.com`.
 - [x] Cambia la **dirección de la web** en `src/config/site.ts` (campo `url`). Con ella se generan
       el sitemap, los enlaces canónicos y `ads.txt`.
-- [ ] En Web3Forms, cambia la dirección del formulario por `https://aprendeinglesclaro.com`.
+- [x] En Web3Forms, cambia la dirección del formulario por `https://aprendeinglesclaro.com`.
 
 ## Paso 5 · Darte de alta en Google Search Console
 
-- [ ] Entra en <https://search.google.com/search-console>, pulsa **Añadir propiedad** y elige
+- [x] Entra en <https://search.google.com/search-console>, pulsa **Añadir propiedad** y elige
       **Dominio**. Escribe tu dominio.
-- [ ] Google te pedirá verificarlo con un registro «TXT». Si el dominio está en Cloudflare, hay un
+- [x] Google te pedirá verificarlo con un registro «TXT». Si el dominio está en Cloudflare, hay un
       botón que lo hace solo. Si no, pídemelo y te digo qué copiar y dónde.
-- [ ] En el menú **Sitemaps**, escribe `sitemap-index.xml` y pulsa **Enviar**.
+- [x] En el menú **Sitemaps**, escribe la dirección completa
+      `https://aprendeinglesclaro.com/sitemap-index.xml` y pulsa **Enviar**.
 - [ ] Vuelve en unos días: en **Páginas** verás cuántas ha indexado Google.
 
 ## Paso 6 · Publicar contenido (lo más importante)
@@ -78,9 +79,9 @@ AdSense **no acepta** direcciones `.pages.dev`: necesitas un dominio propio.
 AdSense rechaza las webs con poco contenido propio. Las herramientas ya son mucho contenido útil,
 pero conviene tener un blog vivo.
 
-- [ ] Revisa los **3 artículos en borrador** (`src/content/blog/`). Corrige lo que quieras y, cuando
+- [ ] Revisa los **3 artículos en borrador** (publicado ya: verbos irregulares, 4 dic. 2026) (`src/content/blog/`). Corrige lo que quieras y, cuando
       te gusten, pídeme que los publique. Basta con cambiar `draft: true` por `draft: false`.
-- [ ] Pídeme que **active el blog en el menú** cuando haya al menos un artículo publicado.
+- [x] Pídeme que **active el blog en el menú** cuando haya al menos un artículo publicado.
 - [ ] Escribe (o pídeme borradores de) más artículos de `docs/ideas-para-el-blog.md`. Empieza por
       los de ★★★. Objetivo orientativo antes de solicitar AdSense: **15–20 artículos**.
 - [ ] Revisa como filólogo los datos de las páginas: ejemplos, explicaciones y, sobre todo, el
