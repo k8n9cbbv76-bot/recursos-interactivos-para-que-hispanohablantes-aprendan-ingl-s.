@@ -49,7 +49,7 @@ legales.
 ## Paso 3 · Publicar la web en Cloudflare Pages (unos 10 minutos)
 
 - [ ] Sigue el **apartado 3 del README** («Publicar en Cloudflare Pages»). Al terminar, la web estará
-      en una dirección del tipo `https://ingles-claro.pages.dev`.
+      en `https://ingles-claro-dzu.pages.dev`.
 - [ ] Entra en esa dirección desde el móvil y el ordenador y navega un poco.
 
 ## Paso 4 · Comprar y conectar tu dominio
