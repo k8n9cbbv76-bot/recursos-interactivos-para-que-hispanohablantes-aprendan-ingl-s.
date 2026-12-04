@@ -291,8 +291,9 @@ correspondiente (lo haré yo al terminar cada herramienta).
 A partir de ahí, **cada commit en `main` publica la web automáticamente**. Las demás ramas generan
 una «vista previa» con su propia dirección, ideal para revisar cambios antes de publicarlos.
 
-> Si llamas al proyecto `ingles-claro`, la dirección será `https://ingles-claro.pages.dev`, que es
-> la que está configurada ahora en `src/config/site.ts`. Si eliges otro nombre, cámbiala allí.
+> El proyecto se llama `ingles-claro`, pero como ese nombre ya estaba ocupado en Cloudflare la
+> dirección es `https://ingles-claro-dzu.pages.dev`. Es la que está configurada en
+> `src/config/site.ts`. Si algún día cambia, hay que cambiarla allí.
 
 ### Usar tu propio dominio
 
