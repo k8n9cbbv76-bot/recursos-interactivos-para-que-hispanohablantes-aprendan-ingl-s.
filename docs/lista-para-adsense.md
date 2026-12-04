@@ -48,20 +48,21 @@ legales.
 
 ## Paso 3 · Publicar la web en Cloudflare Pages (unos 10 minutos)
 
-- [ ] Sigue el **apartado 3 del README** («Publicar en Cloudflare Pages»). Al terminar, la web estará
+- [x] Sigue el **apartado 3 del README** («Publicar en Cloudflare Pages»). Al terminar, la web estará
       en `https://ingles-claro-dzu.pages.dev`.
-- [ ] Entra en esa dirección desde el móvil y el ordenador y navega un poco.
+- [x] Entra en esa dirección desde el móvil y el ordenador y navega un poco.
 
 ## Paso 4 · Comprar y conectar tu dominio
 
 AdSense **no acepta** direcciones `.pages.dev`: necesitas un dominio propio.
 
-- [ ] Elige el nombre. Comprueba que está libre en cualquier registrador (por ejemplo, el propio
-      Cloudflare, Dinahosting o DonDominio). Un `.com` se puede comprar en Cloudflare; un `.es`,
-      en un registrador español.
-- [ ] Conéctalo a la web siguiendo el apartado «Usar tu propio dominio» del README.
-- [ ] Pídeme que **cambie la dirección de la web** en `src/config/site.ts` (campo `url`). Es
-      importante: con ella se generan el sitemap, los enlaces canónicos y `ads.txt`.
+- [x] Elige el nombre y cómpralo: **`aprendeinglesclaro.com`**, comprado en Cloudflare (renovación
+      automática activada).
+- [x] Conéctalo a la web: proyecto `ingles-claro` → **Custom domains** →
+      `aprendeinglesclaro.com` y `www.aprendeinglesclaro.com`.
+- [x] Cambia la **dirección de la web** en `src/config/site.ts` (campo `url`). Con ella se generan
+      el sitemap, los enlaces canónicos y `ads.txt`.
+- [ ] En Web3Forms, cambia la dirección del formulario por `https://aprendeinglesclaro.com`.
 
 ## Paso 5 · Darte de alta en Google Search Console
 
