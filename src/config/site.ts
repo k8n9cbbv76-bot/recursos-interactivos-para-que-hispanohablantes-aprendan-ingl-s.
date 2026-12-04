@@ -12,7 +12,7 @@ export const SITE = {
   description:
     'Ejercicios interactivos, gramática y trucos para hispanohablantes que aprenden inglés: verbos irregulares, false friends, phrasal verbs, test de nivel y preparación de Cambridge.',
   /** Dirección pública de la web, sin barra final. Cámbiala cuando tengas tu dominio. */
-  url: 'https://ingles-claro-dzu.pages.dev',
+  url: 'https://aprendeinglesclaro.com',
   locale: 'es_ES',
   lang: 'es',
   /** Imagen por defecto al compartir en redes (1200 × 630 px), dentro de /public. */
