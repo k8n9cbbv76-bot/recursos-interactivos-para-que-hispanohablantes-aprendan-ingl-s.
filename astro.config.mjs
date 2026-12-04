@@ -24,6 +24,7 @@ const blogDrafts = draftPaths('./src/content/blog', '/blog/');
 const EXCLUDE_FROM_SITEMAP = [
   '/404/',
   '/contacto/gracias/',
+  '/mi-progreso/',
   ...blogDrafts,
   // Mientras no haya ningún artículo publicado, la portada del blog lleva noindex.
   ...(blogDrafts.length === blogFiles.length ? ['/blog/'] : []),

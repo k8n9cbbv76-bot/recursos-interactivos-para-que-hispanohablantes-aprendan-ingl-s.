@@ -103,5 +103,12 @@ Antes de hacer commit: `npm run format && npm run build && npm test && npm run c
   `srs.ts`, guardado `storage.ts`) y se reutiliza en todas las herramientas.
 - Cada respuesta emite el evento `ic:answer` (`src/scripts/feedback.ts`) para la gamificación.
 - Microanimaciones con `animate()`; las clases `.anim-correct` y `.anim-wrong` están en `tools.css`.
+- Gamificación: `src/lib/gamification.ts` (lógica pura) y `src/scripts/progress.ts` (escucha
+  `ic:answer`, guarda en `ic-progress`, muestra avisos y emite `ic:progress`). Los avisos van en
+  `ProgressToasts` (incluido en `BaseLayout`); sin transparencias en animaciones de texto (axe
+  mide el contraste a mitad de animación). Nunca cambies el `id` de una medalla.
+- Compartir: componente `ShareButton` (Web Share API; si no hay, copia al portapapeles). El texto
+  se cambia desde el script con `data-share-text`.
+- `/mi-progreso/` lleva `noindex` y está fuera del sitemap.
 - Botones de audio: componente `SpeakButton` (Web Speech API, se ocultan si no hay soporte).
 - Las tablas y fichas se generan en el HTML (buenas para SEO) y el JavaScript solo filtra.

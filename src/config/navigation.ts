@@ -89,6 +89,7 @@ export const SECTIONS: Section[] = [
 ];
 
 export const LEGAL_LINKS = [
+  { title: 'Mi progreso', href: '/mi-progreso/' },
   { title: 'Sobre mí', href: '/sobre-mi/' },
   { title: 'Contacto', href: '/contacto/' },
   { title: 'Aviso legal', href: '/aviso-legal/' },

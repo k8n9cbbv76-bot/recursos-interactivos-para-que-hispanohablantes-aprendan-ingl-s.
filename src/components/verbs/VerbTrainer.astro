@@ -5,6 +5,7 @@
  * El progreso se guarda en el navegador con repetición espaciada (src/lib/srs.ts).
  */
 import SpeakButton from '../SpeakButton.astro';
+import ShareButton from '../ShareButton.astro';
 import { LEVEL_GROUPS } from '../../lib/levels';
 
 const levelOptions = Object.entries(LEVEL_GROUPS);
@@ -188,6 +189,7 @@ const levelOptions = Object.entries(LEVEL_GROUPS);
       <button type="button" class="btn btn--ghost" data-to-setup>
         Cambiar de modo
       </button>
+      <ShareButton />
     </div>
   </div>
 </section>
@@ -568,6 +570,10 @@ const levelOptions = Object.entries(LEVEL_GROUPS);
 
     $('[data-results-title]', v).textContent = title;
     $('[data-results-summary]', v).textContent = summary;
+    $('[data-share]', v).dataset.shareText =
+      mode === 'timed'
+        ? `He acertado ${correct} verbos irregulares en 60 segundos en Inglés Claro. ¿Me superas?`
+        : `He acertado ${correct} de ${answered.length} verbos irregulares en Inglés Claro. ¿Te atreves?`;
     const list = $('[data-results-list]', v);
     list.replaceChildren(
       ...answered.map(({ verb, ok }) => {
@@ -690,8 +696,5 @@ const levelOptions = Object.entries(LEVEL_GROUPS);
   }
   [data-results-title]:focus {
     outline: none;
-  }
-  .progress-bar.big {
-    height: 0.75rem;
   }
 </style>

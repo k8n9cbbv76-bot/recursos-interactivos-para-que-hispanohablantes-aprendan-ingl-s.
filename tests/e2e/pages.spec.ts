@@ -16,6 +16,7 @@ const PAGES = [
   '/blog/diferencia-entre-make-y-do/',
   '/blog/errores-comunes-hispanohablantes-ingles/',
   '/blog/como-aprender-los-verbos-irregulares/',
+  '/mi-progreso/',
   '/sobre-mi/',
   '/contacto/',
   '/aviso-legal/',
@@ -66,6 +67,7 @@ test.describe('modo oscuro', () => {
     '/gramatica/condicionales/',
     '/test-de-nivel/',
     '/blog/diferencia-entre-make-y-do/',
+    '/mi-progreso/',
   ]) {
     test(`${path} cumple el contraste en modo oscuro`, async ({ page }) => {
       await page.goto(path);

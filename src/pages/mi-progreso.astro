@@ -1,0 +1,658 @@
+---
+/**
+ * «Mi progreso»: nivel, puntos, rachas, objetivo diario, calendario de actividad,
+ * estadísticas por herramienta, medallas y copia de seguridad.
+ * Todo se lee del navegador (localStorage), así que la página se rellena con JavaScript.
+ * No se indexa: su contenido es distinto para cada persona.
+ */
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import ShareButton from '../components/ShareButton.astro';
+import { BADGES, DAILY_GOAL_OPTIONS, DEFAULT_DAILY_GOAL } from '../lib/gamification';
+import verbs from '../data/irregular-verbs.json';
+import falseFriends from '../data/false-friends.json';
+import phrasalVerbs from '../data/phrasal-verbs.json';
+import '../styles/tools.css';
+
+const grammarTopics = (await getCollection('grammar', ({ data }) => !data.draft)).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+
+/** Una tarjeta por herramienta; `key` es el nombre que usa en el evento ic:answer. */
+const tools = [
+  {
+    key: 'verbos-irregulares',
+    title: 'Verbos irregulares',
+    href: '/verbos-irregulares/',
+    extraLabel: 'Dominados',
+    extraTotal: verbs.length,
+  },
+  {
+    key: 'false-friends',
+    title: 'False friends',
+    href: '/false-friends/',
+    extraLabel: 'Dominados',
+    extraTotal: falseFriends.length,
+  },
+  {
+    key: 'phrasal-verbs',
+    title: 'Phrasal verbs',
+    href: '/phrasal-verbs/',
+    extraLabel: 'Dominados',
+    extraTotal: phrasalVerbs.length,
+  },
+  {
+    key: 'gramatica',
+    title: 'Gramática',
+    href: '/gramatica/',
+    extraLabel: 'Temas practicados',
+    extraTotal: grammarTopics.length,
+  },
+  {
+    key: 'test-de-nivel',
+    title: 'Test de nivel',
+    href: '/test-de-nivel/',
+    extraLabel: 'Último resultado',
+    extraTotal: 0,
+  },
+];
+const weekdays = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
+---
+
+<BaseLayout
+  title="Mi progreso"
+  description="Tu nivel, tus puntos, tu racha de días y tus medallas en Inglés Claro. Todo se guarda solo en tu navegador, sin registros."
+  noindex
+>
+  <div class="container progress-page" data-progress-page>
+    <Breadcrumbs items={[{ label: 'Mi progreso', href: '/mi-progreso/' }]} />
+    <header class="page-header">
+      <h1>Mi progreso</h1>
+      <p class="lead">
+        Cada respuesta suma puntos, cada día que practicas alarga tu racha y algunas metas te dan
+        medallas. Todo se guarda <strong>solo en este navegador</strong>: no hay cuentas ni se envía
+        nada a ningún servidor.
+      </p>
+    </header>
+
+    <noscript>
+      <p class="tool">Para ver tu progreso necesitas tener JavaScript activado.</p>
+    </noscript>
+
+    <p class="tool empty-state" data-empty hidden>
+      Todavía no has respondido ninguna pregunta. Empieza con los
+      <a href="/verbos-irregulares/">verbos irregulares</a>, los
+      <a href="/false-friends/">false friends</a> o el <a href="/test-de-nivel/">test de nivel</a>y
+      vuelve aquí para ver cómo avanzas.
+    </p>
+
+    <section class="tool summary" aria-labelledby="level-title">
+      <div class="level-head">
+        <div class="level-badge" aria-hidden="true" data-level-number>
+          1
+        </div>
+        <div>
+          <h2 id="level-title">
+            Nivel <span data-level>1</span>: <span data-level-name>Primera página</span>
+          </h2>
+          <p class="info-text" data-level-text>
+            0 de 100 XP para el siguiente nivel.
+          </p>
+        </div>
+      </div>
+      <div class="progress-bar big" aria-hidden="true">
+        <span data-level-bar></span>
+      </div>
+      <dl class="stats">
+        <div class="stat">
+          <dt>Puntos (XP)</dt>
+          <dd data-stat="xp">0</dd>
+        </div>
+        <div class="stat">
+          <dt>Racha actual</dt>
+          <dd data-stat="streak">0 días</dd>
+        </div>
+        <div class="stat">
+          <dt>Mejor racha</dt>
+          <dd data-stat="best-streak">0 días</dd>
+        </div>
+        <div class="stat">
+          <dt>Respuestas</dt>
+          <dd data-stat="answers">0</dd>
+        </div>
+        <div class="stat">
+          <dt>Aciertos</dt>
+          <dd data-stat="accuracy">–</dd>
+        </div>
+      </dl>
+      <div class="actions">
+        <ShareButton label="Compartir mi progreso" />
+      </div>
+    </section>
+
+    <div class="two-cols">
+      <section class="tool" aria-labelledby="goal-title">
+        <h2 id="goal-title">Objetivo de hoy</h2>
+        <p class="goal-text" data-goal-text>
+          0 de {DEFAULT_DAILY_GOAL} preguntas
+        </p>
+        <div class="progress-bar big goal-bar" aria-hidden="true">
+          <span data-goal-bar></span>
+        </div>
+        <div class="control">
+          <label for="daily-goal">Mi objetivo diario</label>
+          <select id="daily-goal" data-goal-select>
+            {DAILY_GOAL_OPTIONS.map((n) => (
+              <option value={n} selected={n === DEFAULT_DAILY_GOAL}>
+                {n} preguntas al día
+              </option>
+            ))}
+          </select>
+        </div>
+      </section>
+
+      <section class="tool" aria-labelledby="activity-title">
+        <h2 id="activity-title">Actividad</h2>
+        <p class="info-text" data-activity-text>
+          Las últimas 15 semanas.
+        </p>
+        <div class="calendar" aria-hidden="true">
+          <ol class="weekdays">
+            {weekdays.map((d) => (
+              <li>{d}</li>
+            ))}
+          </ol>
+          <ol class="days" data-calendar></ol>
+        </div>
+        <p class="legend" aria-hidden="true">
+          Menos <span class="cell l0"></span>
+          <span class="cell l1"></span>
+          <span class="cell l2"></span>
+          <span class="cell l3"></span>
+          <span class="cell l4"></span> Más
+        </p>
+      </section>
+    </div>
+
+    <section aria-labelledby="tools-title" class="tools-section">
+      <h2 id="tools-title">Por herramienta</h2>
+      <ul class="tool-stats">
+        {tools.map((t) => (
+          <li class="tool tool-card" data-tool={t.key} data-extra-total={t.extraTotal}>
+            <h3>
+              <a href={t.href}>{t.title}</a>
+            </h3>
+            <dl>
+              <div>
+                <dt>Respuestas</dt>
+                <dd data-field="answers">0</dd>
+              </div>
+              <div>
+                <dt>Aciertos</dt>
+                <dd data-field="accuracy">–</dd>
+              </div>
+              <div>
+                <dt>{t.extraLabel}</dt>
+                <dd data-field="extra">{t.extraTotal ? `0 / ${t.extraTotal}` : '–'}</dd>
+              </div>
+            </dl>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section aria-labelledby="badges-title" class="badges-section">
+      <h2 id="badges-title">
+        Medallas{' '}
+        <span class="count" data-badge-count>
+          (0 de {BADGES.length})
+        </span>
+      </h2>
+      <ul class="badges">
+        {BADGES.map((b) => (
+          <li class="badge" data-badge={b.id}>
+            <span class="badge-icon" aria-hidden="true">
+              {b.icon}
+            </span>
+            <span class="badge-body">
+              <strong>{b.name}</strong>
+              <span class="badge-desc">{b.description}</span>
+              <span class="badge-state" data-badge-state>
+                Sin conseguir
+              </span>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="tool backup" aria-labelledby="backup-title">
+      <h2 id="backup-title">Copia de seguridad</h2>
+      <p>
+        Como tu progreso está solo en este navegador, se perdería si borras los datos de navegación
+        o cambias de móvil. Descarga una copia y cárgala donde quieras.
+      </p>
+      <div class="actions">
+        <button type="button" class="btn btn--ghost" data-export>
+          Descargar copia
+        </button>
+        <label class="btn btn--ghost file-btn">
+          Cargar una copia
+          <input type="file" accept="application/json,.json" class="visually-hidden" data-import />
+        </label>
+        <button type="button" class="btn btn--ghost danger" data-reset-all>
+          Borrar todo mi progreso
+        </button>
+      </div>
+      <p class="info-text" role="status" aria-live="polite" data-backup-status></p>
+    </section>
+  </div>
+</BaseLayout>
+
+<script>
+  import {
+    activityGrid,
+    BADGES,
+    currentStreak,
+    intensity,
+    levelFor,
+    todayAnswers,
+    type ProgressState,
+    type Tally,
+  } from '../lib/gamification';
+  import { clearProgress, createBackup, parseBackup, restoreBackup } from '../lib/backup';
+  import { isMastered, type SrsMap } from '../lib/srs';
+  import { createStore } from '../lib/storage';
+  import { PROGRESS_EVENT, progressStore } from '../scripts/progress';
+
+  const root = document.querySelector<HTMLElement>('[data-progress-page]')!;
+  const $ = <T extends Element = HTMLElement>(sel: string) => root.querySelector<T>(sel)!;
+  const nf = new Intl.NumberFormat('es-ES');
+  const days = (n: number) => `${n} ${n === 1 ? 'día' : 'días'}`;
+  const pct = (t?: Tally) =>
+    t && t.answers ? `${Math.round((t.correct / t.answers) * 100)} %` : '–';
+
+  // Datos de otras herramientas (para «dominados», temas y último test).
+  const srsStore = (name: string) => createStore(name, () => ({ srs: {} as SrsMap }));
+  const grammarStore = createStore('grammar', () => ({ results: {} as Record<string, unknown> }));
+  const levelStore = createStore('level-test', () => ({
+    history: [] as { level: string; date: number }[],
+  }));
+  const masteredIn = (name: string) =>
+    Object.values(srsStore(name).load().srs).filter((s) => isMastered(s)).length;
+
+  function render(state: ProgressState) {
+    const now = new Date();
+    $('[data-empty]').hidden = state.totals.answers > 0;
+
+    // Nivel y resumen
+    const lvl = levelFor(state.xp);
+    $('[data-level]').textContent = String(lvl.level);
+    $('[data-level-number]').textContent = String(lvl.level);
+    $('[data-level-name]').textContent = lvl.name;
+    $('[data-level-text]').textContent =
+      `${nf.format(lvl.into)} de ${nf.format(lvl.span)} XP para el nivel ${lvl.level + 1}.`;
+    $('[data-level-bar]').style.width = `${Math.round(lvl.progress * 100)}%`;
+    const streak = currentStreak(state.days, now);
+    $('[data-stat="xp"]').textContent = nf.format(state.xp);
+    $('[data-stat="streak"]').textContent = days(streak);
+    $('[data-stat="best-streak"]').textContent = days(state.bestStreak);
+    $('[data-stat="answers"]').textContent = nf.format(state.totals.answers);
+    $('[data-stat="accuracy"]').textContent = pct(state.totals);
+    $('[data-share]').dataset.shareText =
+      state.totals.answers > 0
+        ? `Voy por el nivel ${lvl.level} («${lvl.name}») con ${nf.format(state.xp)} XP y una racha de ${days(streak)} aprendiendo inglés con Inglés Claro.`
+        : 'Estoy aprendiendo inglés gratis con Inglés Claro.';
+
+    // Objetivo diario
+    const today = todayAnswers(state, now);
+    const goal = state.dailyGoal;
+    $('[data-goal-text]').textContent =
+      today >= goal ? `¡Cumplido! ${today} de ${goal} preguntas` : `${today} de ${goal} preguntas`;
+    $('[data-goal-bar]').style.width = `${Math.min(100, Math.round((today / goal) * 100))}%`;
+    $<HTMLSelectElement>('[data-goal-select]').value = String(goal);
+
+    // Calendario
+    const grid = activityGrid(state, now);
+    const active = grid.filter((d) => d.answers > 0).length;
+    $('[data-activity-text]').textContent =
+      `Has practicado ${days(active)} en las últimas 15 semanas.`;
+    $('[data-calendar]').replaceChildren(
+      ...grid.map((d) => {
+        const li = document.createElement('li');
+        li.className = `cell l${intensity(d.answers, goal)}`;
+        li.title = `${d.key}: ${d.answers} respuestas`;
+        return li;
+      }),
+    );
+
+    // Por herramienta (gramática agrupa todos sus temas)
+    const grouped: Record<string, Tally> = {};
+    for (const [key, t] of Object.entries(state.tools)) {
+      const group = key.split(':')[0]!;
+      const g = (grouped[group] ??= { answers: 0, correct: 0 });
+      g.answers += t.answers;
+      g.correct += t.correct;
+    }
+    const extra: Record<string, string> = {
+      'verbos-irregulares': String(masteredIn('verbs')),
+      'false-friends': String(masteredIn('false-friends')),
+      'phrasal-verbs': String(masteredIn('phrasal-verbs')),
+      gramatica: String(Object.keys(grammarStore.load().results).length),
+    };
+    for (const card of root.querySelectorAll<HTMLElement>('[data-tool]')) {
+      const key = card.dataset.tool!;
+      const t = grouped[key];
+      card.querySelector('[data-field="answers"]')!.textContent = nf.format(t?.answers ?? 0);
+      card.querySelector('[data-field="accuracy"]')!.textContent = pct(t);
+      const total = Number(card.dataset.extraTotal);
+      const extraEl = card.querySelector('[data-field="extra"]')!;
+      if (key === 'test-de-nivel') {
+        const last = levelStore.load().history.at(-1);
+        extraEl.textContent = last
+          ? `${last.level} (${new Date(last.date).toLocaleDateString('es-ES')})`
+          : '–';
+      } else {
+        extraEl.textContent = `${extra[key] ?? 0} / ${total}`;
+      }
+    }
+
+    // Medallas
+    let unlocked = 0;
+    for (const b of BADGES) {
+      const li = root.querySelector<HTMLElement>(`[data-badge="${b.id}"]`)!;
+      const when = state.badges[b.id];
+      li.classList.toggle('unlocked', Boolean(when));
+      li.querySelector('[data-badge-state]')!.textContent = when
+        ? `Conseguida el ${new Date(when).toLocaleDateString('es-ES')}`
+        : 'Sin conseguir';
+      if (when) unlocked++;
+    }
+    $('[data-badge-count]').textContent = `(${unlocked} de ${BADGES.length})`;
+  }
+
+  // Objetivo diario
+  $<HTMLSelectElement>('[data-goal-select]').addEventListener('change', (e) => {
+    const state = progressStore.load();
+    state.dailyGoal = Number((e.target as HTMLSelectElement).value);
+    progressStore.save(state);
+    render(state);
+  });
+
+  // Copia de seguridad
+  const status = $('[data-backup-status]');
+  $('[data-export]').addEventListener('click', () => {
+    const backup = createBackup(localStorage);
+    const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
+    const a = Object.assign(document.createElement('a'), {
+      href: URL.createObjectURL(blob),
+      download: `ingles-claro-progreso-${backup.date.slice(0, 10)}.json`,
+    });
+    a.click();
+    URL.revokeObjectURL(a.href);
+    status.textContent = 'Copia descargada. Guárdala en un lugar seguro.';
+  });
+  $<HTMLInputElement>('[data-import]').addEventListener('change', async (e) => {
+    const input = e.target as HTMLInputElement;
+    const file = input.files?.[0];
+    input.value = '';
+    if (!file) return;
+    try {
+      const data = parseBackup(await file.text());
+      if (
+        !window.confirm('Se sustituirá el progreso de este navegador por el de la copia. ¿Seguir?')
+      )
+        return;
+      restoreBackup(localStorage, data);
+      render(progressStore.load());
+      status.textContent = 'Copia cargada correctamente.';
+    } catch (err) {
+      status.textContent = (err as Error).message;
+    }
+  });
+  $('[data-reset-all]').addEventListener('click', () => {
+    if (
+      !window.confirm(
+        '¿Seguro? Se borrarán tus puntos, rachas, medallas y estadísticas de todas las herramientas.',
+      )
+    )
+      return;
+    clearProgress(localStorage);
+    render(progressStore.load());
+    status.textContent = 'Se ha borrado todo tu progreso.';
+  });
+
+  document.addEventListener(PROGRESS_EVENT, (e) =>
+    render((e as CustomEvent<ProgressState>).detail),
+  );
+  render(progressStore.load());
+</script>
+
+<style>
+  .progress-page {
+    padding-top: var(--space-l);
+    padding-bottom: var(--space-2xl);
+  }
+  .page-header {
+    max-width: var(--content-width);
+    margin-bottom: var(--space-l);
+    padding-left: var(--space-m);
+    border-left: 3px solid var(--margin-line);
+  }
+  .page-header h1 {
+    font-size: var(--step-3);
+  }
+  .lead {
+    font-size: var(--step-1);
+    color: var(--ink-muted);
+    margin: 0;
+  }
+  h2 {
+    font-size: var(--step-2);
+  }
+  .tool {
+    margin-bottom: var(--space-l);
+  }
+  .level-head {
+    display: flex;
+    gap: var(--space-m);
+    align-items: center;
+    margin-bottom: var(--space-s);
+  }
+  .level-head h2 {
+    margin: 0;
+  }
+  .level-head p {
+    margin: 0;
+  }
+  .level-badge {
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    width: 4rem;
+    height: 4rem;
+    border-radius: 50%;
+    background: var(--highlight);
+    color: #1e2a4a;
+    font-family: var(--font-display);
+    font-size: var(--step-3);
+    font-weight: 700;
+    border: 3px solid var(--ink);
+  }
+  .two-cols {
+    display: grid;
+    gap: 0 var(--space-l);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  }
+  .goal-text {
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+    font-weight: 700;
+    margin-bottom: var(--space-xs);
+  }
+  .goal-bar {
+    margin-bottom: var(--space-m);
+  }
+  .goal-bar span {
+    background: var(--correct);
+  }
+
+  /* Calendario de actividad */
+  .calendar {
+    display: flex;
+    gap: var(--space-xs);
+    overflow-x: auto;
+    padding-bottom: var(--space-2xs);
+  }
+  .weekdays,
+  .days {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-rows: repeat(7, 0.95rem);
+    grid-auto-flow: column;
+    grid-auto-columns: 0.95rem;
+    gap: 3px;
+  }
+  .weekdays li {
+    font-size: 0.65rem;
+    line-height: 0.95rem;
+    color: var(--ink-muted);
+  }
+  .progress-page :global(.cell) {
+    display: inline-block;
+    width: 0.95rem;
+    height: 0.95rem;
+    border-radius: 3px;
+    background: var(--paper-2);
+    border: 1px solid var(--rule);
+  }
+  .progress-page :global(.cell.l1) {
+    background: color-mix(in srgb, var(--correct) 25%, var(--surface));
+  }
+  .progress-page :global(.cell.l2) {
+    background: color-mix(in srgb, var(--correct) 50%, var(--surface));
+  }
+  .progress-page :global(.cell.l3) {
+    background: color-mix(in srgb, var(--correct) 75%, var(--surface));
+  }
+  .progress-page :global(.cell.l4) {
+    background: var(--correct);
+  }
+  .legend {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    font-size: var(--step--1);
+    color: var(--ink-muted);
+    margin-top: var(--space-xs);
+  }
+
+  /* Herramientas */
+  .tool-stats {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--space-m);
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+  }
+  .tool-card {
+    margin: 0;
+  }
+  .tool-card h3 {
+    margin-top: 0;
+    font-size: var(--step-1);
+  }
+  .tool-card dl {
+    margin: 0;
+    display: grid;
+    gap: var(--space-2xs);
+  }
+  .tool-card dl div {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-s);
+    border-bottom: 1px dashed var(--rule);
+    padding-bottom: var(--space-2xs);
+  }
+  .tool-card dt {
+    color: var(--ink-muted);
+  }
+  .tool-card dd {
+    margin: 0;
+    font-weight: 700;
+  }
+
+  /* Medallas */
+  .count {
+    font-family: var(--font-body);
+    font-size: var(--step-0);
+    color: var(--ink-muted);
+    font-weight: 400;
+  }
+  .badges {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--space-s);
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+    margin-bottom: var(--space-xl);
+  }
+  .badge {
+    display: flex;
+    gap: var(--space-s);
+    align-items: flex-start;
+    padding: var(--space-m);
+    border: 1px dashed var(--rule);
+    border-radius: var(--radius);
+    background: transparent;
+  }
+  .badge-icon {
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    border: 2px dashed var(--rule);
+    color: var(--ink-muted);
+    font-weight: 700;
+  }
+  .badge-body {
+    display: grid;
+    gap: 2px;
+  }
+  .badge-desc,
+  .badge-state {
+    font-size: var(--step--1);
+    color: var(--ink-muted);
+  }
+  .badge.unlocked {
+    border-style: solid;
+    background: var(--surface);
+    box-shadow: 4px 4px 0 var(--highlight);
+  }
+  .badge.unlocked .badge-icon {
+    background: var(--highlight);
+    border: 2px solid var(--ink);
+    color: #1e2a4a;
+  }
+  .badge.unlocked .badge-state {
+    color: var(--correct);
+    font-weight: 700;
+  }
+
+  .file-btn {
+    cursor: pointer;
+  }
+  .file-btn:focus-within {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+  }
+  .danger {
+    color: var(--error);
+    border-color: var(--error);
+  }
+</style>

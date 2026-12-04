@@ -170,6 +170,9 @@
   overflow: hidden;
   margin-bottom: var(--space-m);
 }
+.progress-bar.big {
+  height: 0.75rem;
+}
 .progress-bar span {
   display: block;
   height: 100%;

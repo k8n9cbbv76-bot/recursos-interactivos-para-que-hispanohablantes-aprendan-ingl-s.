@@ -4,6 +4,7 @@
  * «completa la partícula» y «¿qué significa?».
  */
 import { LEVEL_GROUPS } from '../../lib/levels';
+import ShareButton from '../ShareButton.astro';
 ---
 
 <section class="tool pv-quiz" id="ejercicios" aria-labelledby="pvq-title" data-pv-quiz>
@@ -86,6 +87,7 @@ import { LEVEL_GROUPS } from '../../lib/levels';
       <a class="btn btn--ghost" href="#buscador">
         Ver todos los phrasal verbs
       </a>
+      <ShareButton />
     </div>
   </div>
 </section>
@@ -259,6 +261,8 @@ import { LEVEL_GROUPS } from '../../lib/levels';
           ? '¡Muy bien!'
           : 'Sigue practicando';
     $('[data-results-summary]').textContent = `${score} de ${total} correctas.`;
+    $('[data-view="results"] [data-share]').dataset.shareText =
+      `He acertado ${score} de ${total} phrasal verbs en Inglés Claro. ¿Te atreves?`;
     $('[data-results-list]').replaceChildren(
       ...results.map(({ q, ok }) => {
         const li = document.createElement('li');

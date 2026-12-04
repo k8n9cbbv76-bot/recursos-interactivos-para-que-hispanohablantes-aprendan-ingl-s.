@@ -1,0 +1,106 @@
+---
+/**
+ * Avisos de la gamificación (medallas, nivel, objetivo diario) y el «+XP».
+ * Va en BaseLayout, así que funciona en todas las páginas.
+ */
+---
+
+<div id="ic-toasts" class="ic-toasts" role="status" aria-live="polite"></div>
+<div id="ic-xp" class="ic-xp" aria-hidden="true"></div>
+
+<script>
+  import { initProgress } from '../scripts/progress';
+  initProgress();
+</script>
+
+<style is:global>
+  .ic-toasts {
+    position: fixed;
+    right: var(--space-m);
+    bottom: var(--space-m);
+    z-index: 50;
+    display: grid;
+    gap: var(--space-xs);
+    width: min(22rem, calc(100vw - 2 * var(--space-m)));
+    pointer-events: none;
+  }
+  .ic-toast {
+    pointer-events: auto;
+    display: flex;
+    gap: var(--space-s);
+    align-items: flex-start;
+    padding: var(--space-s) var(--space-xs) var(--space-s) var(--space-m);
+    background: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--rule);
+    border-left: 5px solid var(--highlight);
+    border-radius: var(--radius);
+    box-shadow:
+      var(--shadow),
+      4px 4px 0 var(--highlight);
+    animation: ic-toast-in 0.25s ease-out;
+  }
+  .ic-toast strong {
+    display: block;
+    font-family: var(--font-display);
+  }
+  .ic-toast p {
+    margin: 0;
+    font-size: var(--step--1);
+  }
+  .ic-toast-icon {
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    background: var(--highlight);
+    color: #1e2a4a;
+    font-weight: 700;
+  }
+  .ic-toast > div {
+    flex-grow: 1;
+  }
+  .ic-toast-close {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    margin: calc(-1 * var(--space-xs)) 0;
+    border: 0;
+    background: none;
+    color: var(--ink-muted);
+    font-size: 1.5rem;
+    cursor: pointer;
+    border-radius: var(--radius-s);
+  }
+  .ic-xp {
+    position: fixed;
+    left: 50%;
+    bottom: var(--space-l);
+    z-index: 49;
+    padding: var(--space-2xs) var(--space-m);
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--paper);
+    font-weight: 700;
+    /* Sin transparencia (el texto mantiene siempre su contraste): se esconde y se muestra. */
+    visibility: hidden;
+    transform: translate(-50%, 0);
+    pointer-events: none;
+  }
+  .ic-xp.show {
+    visibility: visible;
+    animation: ic-xp-in 0.2s ease-out;
+  }
+  @keyframes ic-xp-in {
+    from {
+      transform: translate(-50%, 0.5rem);
+    }
+  }
+  @keyframes ic-toast-in {
+    from {
+      transform: translateY(0.75rem);
+    }
+  }
+</style>

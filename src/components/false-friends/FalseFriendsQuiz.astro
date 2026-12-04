@@ -4,6 +4,7 @@
  * «¿Qué significa…?» y «¿Cómo se dice…?». Siempre hay una opción trampa.
  */
 import { LEVEL_GROUPS } from '../../lib/levels';
+import ShareButton from '../ShareButton.astro';
 ---
 
 <section class="tool ff-quiz" id="quiz" aria-labelledby="ffq-title" data-ff-quiz>
@@ -87,6 +88,7 @@ import { LEVEL_GROUPS } from '../../lib/levels';
       <a class="btn btn--ghost" href="#fichas">
         Repasar las fichas
       </a>
+      <ShareButton />
     </div>
   </div>
 </section>
@@ -254,6 +256,8 @@ import { LEVEL_GROUPS } from '../../lib/levels';
           : 'Las trampas son traicioneras… ¡sigue practicando!';
     $('[data-results-title]').textContent = title;
     $('[data-results-summary]').textContent = `${score} de ${total} correctas.`;
+    $('[data-view="results"] [data-share]').dataset.shareText =
+      `He acertado ${score} de ${total} false friends en Inglés Claro sin caer en la trampa. ¿Y tú?`;
     $('[data-results-list]').replaceChildren(
       ...results.map(({ q, ok }) => {
         const li = document.createElement('li');

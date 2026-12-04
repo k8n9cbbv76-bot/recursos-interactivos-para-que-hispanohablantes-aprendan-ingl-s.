@@ -12,7 +12,7 @@ const links = [
   ...(SECTIONS.some((s) => s.available && s.inMainNav)
     ? []
     : [{ title: 'Herramientas', href: '/#herramientas' }]),
-  { title: 'Sobre mí', href: '/sobre-mi/' },
+  { title: 'Mi progreso', href: '/mi-progreso/' },
 ];
 const isCurrent = (href: string) => href !== '/' && !href.includes('#') && current.startsWith(href);
 ---

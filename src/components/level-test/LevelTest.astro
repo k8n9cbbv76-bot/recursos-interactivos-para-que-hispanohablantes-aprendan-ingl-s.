@@ -1,6 +1,7 @@
 ---
 /** Test de nivel adaptativo de 40 preguntas (orientativo, no oficial). */
 import { TEST_LENGTH } from '../../lib/level-test';
+import ShareButton from '../ShareButton.astro';
 ---
 
 <section class="tool level-test" id="test" aria-labelledby="lt-title" data-level-test>
@@ -65,6 +66,7 @@ import { TEST_LENGTH } from '../../lib/level-test';
       <button type="button" class="btn" data-restart>
         Repetir el test
       </button>
+      <ShareButton label="Compartir mi resultado" />
     </div>
   </div>
 </section>
@@ -164,6 +166,8 @@ import { TEST_LENGTH } from '../../lib/level-test';
 
     $('[data-result-level]').textContent = result.level;
     $('[data-result-name]').textContent = info.name;
+    $('[data-share]').dataset.shareText =
+      `Según el test de Inglés Claro, mi nivel orientativo de inglés es ${result.level}. ¿Y el tuyo?`;
     $('[data-result-description]').textContent = info.description;
     $('[data-result-summary]').textContent =
       `Has acertado ${result.correct} de ${result.total} preguntas.`;

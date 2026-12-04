@@ -41,6 +41,7 @@ npm run preview  # la sirve en http://localhost:4321
 | Artículos del blog                           | `src/content/blog/*.mdx`            |
 | Categorías del blog                          | `src/config/blog.ts`                |
 | Ideas para nuevos artículos                  | `docs/ideas-para-el-blog.md`        |
+| Puntos, nombres de niveles y medallas        | `src/lib/gamification.ts`           |
 | Colores, tipografías y tamaños               | `src/styles/global.css`             |
 | Textos legales                               | `src/pages/aviso-legal.astro`, etc. |
 | Página «Sobre mí»                            | `src/pages/sobre-mi.astro`          |
@@ -208,6 +209,19 @@ Cada herramienta, tema de gramática y artículo tiene su propia imagen (la que 
 el enlace en WhatsApp, X o LinkedIn). Se dibujan solas al generar la web, con el título de la
 página, en la carpeta `/og/`. Las demás páginas usan `public/og-default.png`.
 
+### Puntos, rachas y medallas
+
+Cada respuesta en cualquier herramienta suma puntos (10 si aciertas, 2 si fallas, por
+intentarlo). Practicar días seguidos alarga la **racha**, y hay un **objetivo diario** (20
+preguntas, que cada persona puede cambiar) y **12 medallas**. Todo se ve en `/mi-progreso/` y se
+guarda solo en el navegador de cada visitante (nada de cuentas ni datos personales).
+
+En `src/lib/gamification.ts` puedes cambiar sin miedo:
+
+- los nombres de los niveles (`LEVEL_NAMES`: «Primera página», «Cuaderno nuevo»…);
+- el nombre, la descripción y el símbolo de cada medalla (`BADGES`, campos `name`,
+  `description` e `icon`). No cambies el `id`: es lo que se guarda en el navegador de la gente.
+
 ### Activar una sección nueva en el menú
 
 En `src/config/navigation.ts`, cambia `available: false` por `available: true` en la sección
@@ -268,7 +282,7 @@ npm run build && npm test && npm run check:links && npm run test:e2e
 - [x] **Fase 2** · Verbos irregulares (192) y false friends (82).
 - [x] **Fase 3** · Phrasal verbs (155), gramática (8 temas con ejercicios) y test de nivel (72 preguntas).
 - [x] **Fase 4** · Blog (3 borradores y 50 ideas), imágenes para redes automáticas, RSS y SEO completo.
-- [ ] **Fase 5** · Gamificación, «Mi progreso» y compartir resultados.
+- [x] **Fase 5** · Puntos, niveles, rachas, objetivo diario, 12 medallas, «Mi progreso» (con copia de seguridad) y botón de compartir.
 - [ ] **Fase 6** · Anuncios, consentimiento (CMP de Google + Consent Mode v2) y analítica.
 - [ ] **Fase 7** · Cambridge, pronunciación y fichas imprimibles.
 - [ ] **Fase 8** · Auditoría final y lista de pasos para solicitar AdSense.
