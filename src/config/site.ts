@@ -26,10 +26,10 @@ export const SITE = {
  * Aparecen en el Aviso legal y en la Política de privacidad.
  */
 export const OWNER = {
-  name: '[TU NOMBRE Y APELLIDOS]',
-  nif: '[TU NIF]',
-  address: '[TU DIRECCIÓN POSTAL O LOCALIDAD Y PROVINCIA]',
-  email: '[TU CORREO DE CONTACTO]',
+  name: 'David Barberá Álvarez',
+  nif: '54598536D',
+  address: 'Mislata (Valencia)',
+  email: 'inglesclaro.contacto@gmail.com',
   /** Texto breve que se muestra en «Sobre mí». */
   shortBio:
     'Estudiante de Filología Inglesa. Creo recursos claros y prácticos para que los hispanohablantes aprendan inglés sin perderse en tecnicismos.',
