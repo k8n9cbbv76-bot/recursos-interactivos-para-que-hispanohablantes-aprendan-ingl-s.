@@ -133,3 +133,16 @@ Antes de hacer commit: `npm run format && npm run build && npm test && npm run c
   en `src/utils/worksheets.ts`, página `src/pages/fichas/[slug].astro`. Las reglas de impresión
   comunes (`@media print`) están al final de `global.css`; usa `.no-print` para ocultar algo
   al imprimir.
+
+## Skills del proyecto (`.claude/skills/`)
+
+Recetas paso a paso para las tareas que se repiten. Se usan cuando David pide esa tarea (o escribe
+`/<nombre>`); no hacen nada por sí solas. Si un procedimiento cambia o algo sale mal, actualiza la
+skill correspondiente.
+
+| Skill                 | Para qué                                                               |
+| --------------------- | ---------------------------------------------------------------------- |
+| `articulo-blog`       | Escribir un borrador del blog y presentárselo a David en el chat       |
+| `publicar-articulo`   | Publicar un borrador aprobado: comprobaciones, commit, push y PR       |
+| `revision-filologica` | Revisión lingüística y didáctica del contenido, con informe para David |
+| `tema-gramatica`      | Añadir un tema de gramática completo (MDX + ejercicio JSON)            |
