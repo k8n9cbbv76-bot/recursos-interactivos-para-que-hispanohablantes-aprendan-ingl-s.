@@ -79,7 +79,7 @@ AdSense **no acepta** direcciones `.pages.dev`: necesitas un dominio propio.
 AdSense rechaza las webs con poco contenido propio. Las herramientas ya son mucho contenido útil,
 pero conviene tener un blog vivo.
 
-- [ ] Revisa los **3 artículos en borrador** (publicados ya: verbos irregulares, 4 dic. 2026; make o do, 7 dic. 2026) (`src/content/blog/`). Corrige lo que quieras y, cuando
+- [x] Revisa los **3 artículos en borrador** (publicados ya: verbos irregulares, 4 dic. 2026; make o do, 7 dic. 2026; 15 errores típicos, 10 dic. 2026) (`src/content/blog/`). Corrige lo que quieras y, cuando
       te gusten, pídeme que los publique. Basta con cambiar `draft: true` por `draft: false`.
 - [x] Pídeme que **active el blog en el menú** cuando haya al menos un artículo publicado.
 - [ ] Escribe (o pídeme borradores de) más artículos de `docs/ideas-para-el-blog.md`. Empieza por
