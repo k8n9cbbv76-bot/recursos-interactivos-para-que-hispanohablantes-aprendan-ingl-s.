@@ -45,6 +45,9 @@ Cuerpo:
   importarlo). Dentro, el HTML va con `<em>`; deja **siempre un espacio** entre `</em>` y la palabra
   siguiente (ya hubo una errata «describey»). Si la línea se corta, Prettier puede poner `{' '}`:
   es correcto.
+- Cursiva que empieza o termina en negrita: escríbela con guion bajo, `_**Have** you been?_`,
+  nunca con asterisco (`***Have**…*`): Prettier la convierte en `\*` y en la web salen asteriscos
+  sueltos. Lo mismo con un apóstrofo pegado a la negrita: `I'**d accept**`, no `I**'d accept**`.
 - Al menos una tabla o lista resumen, y enlaces internos en el texto a las páginas de `related`.
 - Cierre práctico: qué hacer ahora (y un enlace a una herramienta).
 - Extensión orientativa: 900–1500 palabras. Mejor completo que largo.

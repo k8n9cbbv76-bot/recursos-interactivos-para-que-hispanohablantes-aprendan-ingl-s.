@@ -43,6 +43,14 @@ npm run format && npm run build && npm test && npm run check:links && npm run ch
 npm run test:e2e -- --trace off
 ```
 
+Después del build, busca asteriscos sueltos en las páginas (negritas o cursivas mal escritas que
+se ven en la web; ya pasó en tres temas de gramática y en un artículo). No debe salir nada:
+
+```bash
+for f in $(find dist -name index.html); do sed -e 's/<script.*<\/script>//g' "$f" \
+  | grep -oE '[^<>]{0,25}\*[^<>]{0,25}' | grep -v '_ga_' | sed "s|^|$f: |"; done
+```
+
 Problemas ya conocidos:
 
 - **«Process from config.webServer exited early»**: `astro preview` puede quedarse ejecutándose en
