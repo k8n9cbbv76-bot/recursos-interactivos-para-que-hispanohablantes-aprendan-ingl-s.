@@ -11,7 +11,7 @@ Cómo leer la tabla:
   enlazar también desde el texto.
 - **Prioridad**: ★★★ = mucha búsqueda y poca competencia de calidad en español. Empieza por esos.
 
-Ya escritos como borradores: n.º 21, 41 y 42 (marcados con ✅).
+Ya escritos como borradores: n.º 2, 21, 41 y 42 (marcados con ✅).
 
 Idea extra: los artículos de gramática pueden enlazar también a su **ficha imprimible**
 (`/fichas/gramatica-<tema>/`), que suele buscarse como «ejercicios de … para imprimir».
@@ -21,7 +21,7 @@ Idea extra: los artículos de gramática pueden enlazar también a su **ficha im
 | N.º | Título propuesto                                           | Búsqueda principal                 | Enlaza a                                 | Prioridad |
 | --- | ---------------------------------------------------------- | ---------------------------------- | ---------------------------------------- | --------- |
 | 1   | «There is» y «there are»: usos, preguntas y errores        | there is there are                 | `/test-de-nivel/`                        | ★★        |
-| 2   | «Since» y «for»: la diferencia en 5 minutos                | since y for diferencia             | `/gramatica/present-perfect/`            | ★★★       |
+| 2   | ✅ «Since» y «for»: la diferencia en 5 minutos             | since y for diferencia             | `/gramatica/present-perfect/`            | ★★★       |
 | 3   | Past simple o present perfect: cómo elegir siempre bien    | past simple vs present perfect     | `/gramatica/present-perfect/`            | ★★★       |
 | 4   | «Used to», «be used to» y «get used to»                    | used to be used to get used to     | `/gramatica/pasado-simple-y-continuo/`   | ★★★       |
 | 5   | «Will» o «going to»: reglas y ejemplos                     | will y going to diferencia         | `/gramatica/futuro-will-going-to/`       | ★★        |
