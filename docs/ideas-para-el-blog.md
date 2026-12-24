@@ -11,35 +11,35 @@ Cómo leer la tabla:
   enlazar también desde el texto.
 - **Prioridad**: ★★★ = mucha búsqueda y poca competencia de calidad en español. Empieza por esos.
 
-Ya escritos como borradores: n.º 2, 3, 4, 21, 41 y 42 (marcados con ✅).
+Ya escritos como borradores: n.º 2, 3, 4, 10, 21, 41 y 42 (marcados con ✅).
 
 Idea extra: los artículos de gramática pueden enlazar también a su **ficha imprimible**
 (`/fichas/gramatica-<tema>/`), que suele buscarse como «ejercicios de … para imprimir».
 
 ## Gramática
 
-| N.º | Título propuesto                                           | Búsqueda principal                 | Enlaza a                                 | Prioridad |
-| --- | ---------------------------------------------------------- | ---------------------------------- | ---------------------------------------- | --------- |
-| 1   | «There is» y «there are»: usos, preguntas y errores        | there is there are                 | `/test-de-nivel/`                        | ★★        |
-| 2   | ✅ «Since» y «for»: la diferencia en 5 minutos             | since y for diferencia             | `/gramatica/present-perfect/`            | ★★★       |
-| 3   | ✅ Past simple o present perfect: cómo elegir siempre bien | past simple vs present perfect     | `/gramatica/present-perfect/`            | ★★★       |
-| 4   | ✅ «Used to», «be used to» y «get used to»                 | used to be used to get used to     | `/gramatica/pasado-simple-y-continuo/`   | ★★★       |
-| 5   | «Will» o «going to»: reglas y ejemplos                     | will y going to diferencia         | `/gramatica/futuro-will-going-to/`       | ★★        |
-| 6   | Los adverbios de frecuencia y dónde se colocan             | adverbios de frecuencia inglés     | `/gramatica/presente-simple-y-continuo/` | ★★        |
-| 7   | «Some» y «any»: cuándo usar cada uno                       | some y any                         | `/test-de-nivel/`                        | ★★        |
-| 8   | «Much», «many», «a lot of»: contables e incontables        | much many diferencia               | `/test-de-nivel/`                        | ★★        |
-| 9   | El genitivo sajón (’s) explicado sin líos                  | genitivo sajón                     | `/gramatica/`                            | ★★        |
-| 10  | Comparativos y superlativos: reglas, excepciones y errores | comparativos y superlativos inglés | `/gramatica/`                            | ★★★       |
-| 11  | Las «question tags»: «isn't it?», «don't you?»             | question tags                      | `/gramatica/`                            | ★★        |
-| 12  | Los verbos seguidos de gerundio o infinitivo               | gerundio o infinitivo inglés       | `/gramatica/`                            | ★★★       |
-| 13  | «Wish» e «if only»: expresar deseos y arrepentimiento      | wish if only                       | `/gramatica/condicionales/`              | ★★        |
-| 14  | Las oraciones de relativo: «who», «which», «that», «whose» | relative clauses                   | `/gramatica/`                            | ★★        |
-| 15  | El orden de los adjetivos en inglés (OSASCOMP)             | orden de los adjetivos en inglés   | `/gramatica/`                            | ★★        |
-| 16  | «Must» o «have to»: obligación y prohibición               | must y have to diferencia          | `/gramatica/verbos-modales/`             | ★★★       |
-| 17  | Los tiempos verbales en inglés: tabla resumen con ejemplos | tiempos verbales en inglés         | `/gramatica/`                            | ★★★       |
-| 18  | Preposiciones de tiempo: «in», «on», «at»                  | in on at                           | `/test-de-nivel/`                        | ★★★       |
-| 19  | El present perfect continuous: cuándo usarlo               | present perfect continuous         | `/gramatica/present-perfect/`            | ★★        |
-| 20  | Los condicionales mixtos explicados con ejemplos           | condicionales mixtos               | `/gramatica/condicionales/`              | ★         |
+| N.º | Título propuesto                                              | Búsqueda principal                 | Enlaza a                                 | Prioridad |
+| --- | ------------------------------------------------------------- | ---------------------------------- | ---------------------------------------- | --------- |
+| 1   | «There is» y «there are»: usos, preguntas y errores           | there is there are                 | `/test-de-nivel/`                        | ★★        |
+| 2   | ✅ «Since» y «for»: la diferencia en 5 minutos                | since y for diferencia             | `/gramatica/present-perfect/`            | ★★★       |
+| 3   | ✅ Past simple o present perfect: cómo elegir siempre bien    | past simple vs present perfect     | `/gramatica/present-perfect/`            | ★★★       |
+| 4   | ✅ «Used to», «be used to» y «get used to»                    | used to be used to get used to     | `/gramatica/pasado-simple-y-continuo/`   | ★★★       |
+| 5   | «Will» o «going to»: reglas y ejemplos                        | will y going to diferencia         | `/gramatica/futuro-will-going-to/`       | ★★        |
+| 6   | Los adverbios de frecuencia y dónde se colocan                | adverbios de frecuencia inglés     | `/gramatica/presente-simple-y-continuo/` | ★★        |
+| 7   | «Some» y «any»: cuándo usar cada uno                          | some y any                         | `/test-de-nivel/`                        | ★★        |
+| 8   | «Much», «many», «a lot of»: contables e incontables           | much many diferencia               | `/test-de-nivel/`                        | ★★        |
+| 9   | El genitivo sajón (’s) explicado sin líos                     | genitivo sajón                     | `/gramatica/`                            | ★★        |
+| 10  | ✅ Comparativos y superlativos: reglas, excepciones y errores | comparativos y superlativos inglés | `/gramatica/`                            | ★★★       |
+| 11  | Las «question tags»: «isn't it?», «don't you?»                | question tags                      | `/gramatica/`                            | ★★        |
+| 12  | Los verbos seguidos de gerundio o infinitivo                  | gerundio o infinitivo inglés       | `/gramatica/`                            | ★★★       |
+| 13  | «Wish» e «if only»: expresar deseos y arrepentimiento         | wish if only                       | `/gramatica/condicionales/`              | ★★        |
+| 14  | Las oraciones de relativo: «who», «which», «that», «whose»    | relative clauses                   | `/gramatica/`                            | ★★        |
+| 15  | El orden de los adjetivos en inglés (OSASCOMP)                | orden de los adjetivos en inglés   | `/gramatica/`                            | ★★        |
+| 16  | «Must» o «have to»: obligación y prohibición                  | must y have to diferencia          | `/gramatica/verbos-modales/`             | ★★★       |
+| 17  | Los tiempos verbales en inglés: tabla resumen con ejemplos    | tiempos verbales en inglés         | `/gramatica/`                            | ★★★       |
+| 18  | Preposiciones de tiempo: «in», «on», «at»                     | in on at                           | `/test-de-nivel/`                        | ★★★       |
+| 19  | El present perfect continuous: cuándo usarlo                  | present perfect continuous         | `/gramatica/present-perfect/`            | ★★        |
+| 20  | Los condicionales mixtos explicados con ejemplos              | condicionales mixtos               | `/gramatica/condicionales/`              | ★         |
 
 ## Vocabulario
 
