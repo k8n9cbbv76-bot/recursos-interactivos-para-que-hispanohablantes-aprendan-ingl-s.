@@ -11,7 +11,7 @@ Cómo leer la tabla:
   enlazar también desde el texto.
 - **Prioridad**: ★★★ = mucha búsqueda y poca competencia de calidad en español. Empieza por esos.
 
-Ya escritos como borradores: n.º 2, 3, 4, 10, 21, 41 y 42 (marcados con ✅).
+Ya escritos como borradores: n.º 2, 3, 4, 10, 12, 21, 41 y 42 (marcados con ✅).
 
 Idea extra: los artículos de gramática pueden enlazar también a su **ficha imprimible**
 (`/fichas/gramatica-<tema>/`), que suele buscarse como «ejercicios de … para imprimir».
@@ -31,7 +31,7 @@ Idea extra: los artículos de gramática pueden enlazar también a su **ficha im
 | 9   | El genitivo sajón (’s) explicado sin líos                     | genitivo sajón                     | `/gramatica/`                            | ★★        |
 | 10  | ✅ Comparativos y superlativos: reglas, excepciones y errores | comparativos y superlativos inglés | `/gramatica/`                            | ★★★       |
 | 11  | Las «question tags»: «isn't it?», «don't you?»                | question tags                      | `/gramatica/`                            | ★★        |
-| 12  | Los verbos seguidos de gerundio o infinitivo                  | gerundio o infinitivo inglés       | `/gramatica/`                            | ★★★       |
+| 12  | ✅ Los verbos seguidos de gerundio o infinitivo               | gerundio o infinitivo inglés       | `/gramatica/`                            | ★★★       |
 | 13  | «Wish» e «if only»: expresar deseos y arrepentimiento         | wish if only                       | `/gramatica/condicionales/`              | ★★        |
 | 14  | Las oraciones de relativo: «who», «which», «that», «whose»    | relative clauses                   | `/gramatica/`                            | ★★        |
 | 15  | El orden de los adjetivos en inglés (OSASCOMP)                | orden de los adjetivos en inglés   | `/gramatica/`                            | ★★        |
