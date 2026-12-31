@@ -11,7 +11,7 @@ Cómo leer la tabla:
   enlazar también desde el texto.
 - **Prioridad**: ★★★ = mucha búsqueda y poca competencia de calidad en español. Empieza por esos.
 
-Ya escritos como borradores: n.º 2, 3, 4, 10, 12, 21, 41 y 42 (marcados con ✅).
+Ya escritos como borradores: n.º 2, 3, 4, 10, 12, 16, 21, 41 y 42 (marcados con ✅).
 
 Idea extra: los artículos de gramática pueden enlazar también a su **ficha imprimible**
 (`/fichas/gramatica-<tema>/`), que suele buscarse como «ejercicios de … para imprimir».
@@ -35,7 +35,7 @@ Idea extra: los artículos de gramática pueden enlazar también a su **ficha im
 | 13  | «Wish» e «if only»: expresar deseos y arrepentimiento         | wish if only                       | `/gramatica/condicionales/`              | ★★        |
 | 14  | Las oraciones de relativo: «who», «which», «that», «whose»    | relative clauses                   | `/gramatica/`                            | ★★        |
 | 15  | El orden de los adjetivos en inglés (OSASCOMP)                | orden de los adjetivos en inglés   | `/gramatica/`                            | ★★        |
-| 16  | «Must» o «have to»: obligación y prohibición                  | must y have to diferencia          | `/gramatica/verbos-modales/`             | ★★★       |
+| 16  | ✅ «Must» o «have to»: obligación y prohibición               | must y have to diferencia          | `/gramatica/verbos-modales/`             | ★★★       |
 | 17  | Los tiempos verbales en inglés: tabla resumen con ejemplos    | tiempos verbales en inglés         | `/gramatica/`                            | ★★★       |
 | 18  | Preposiciones de tiempo: «in», «on», «at»                     | in on at                           | `/test-de-nivel/`                        | ★★★       |
 | 19  | El present perfect continuous: cuándo usarlo                  | present perfect continuous         | `/gramatica/present-perfect/`            | ★★        |
